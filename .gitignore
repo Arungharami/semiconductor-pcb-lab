@@ -1,0 +1,5 @@
+.vercel/
+*.kicad_prl
+*-backups/
+~*.lck
+*.bak
