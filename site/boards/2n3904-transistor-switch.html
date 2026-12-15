@@ -13,7 +13,9 @@
 <div class="actions"><span class="tag">Single-sided</span></div>
 <h1>2N3904 Transistor Switch</h1><p class="lead">Switch an LED using a low-side transistor.</p>
 <p>KiCad and CAM kit available. KiCad checks passed. Supervised fabrication and bench validation are pending.</p>
-<div class="actions"><a class="button" href="/downloads/boards/2n3904-transistor-switch.pdf" download>Download lesson PDF</a><a href="/transistor-switch.html">Open illustrated starter lab</a> <a href="/downloads/transistor-switch-kit.zip" download>Download KiCad &amp; CAM kit</a></div>
+<div class="actions"><a class="button" href="/downloads/transistor-switch-kit.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/2n3904-transistor-switch.pdf" download>Download lesson PDF</a><a href="/transistor-switch.html">Open illustrated starter lab</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>J2 shunt header</li><li>Q1 onsemi 2N3904</li><li>D1 red LED</li><li>R1 470 ohm</li><li>R2 4.7k</li><li>R3 100k</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, J2.1, R1.1</td></tr><tr><th scope="row">GND</th><td>J1-, Q1.E, R3.2</td></tr><tr><th scope="row">ENABLE</th><td>J2.2, R2.1</td></tr><tr><th scope="row">BASE</th><td>R2.2, Q1.B, R3.1</td></tr><tr><th scope="row">LED_A</th><td>R1.2, D1.A</td></tr><tr><th scope="row">COL</th><td>D1.K, Q1.C</td></tr></tbody></table></section></div>

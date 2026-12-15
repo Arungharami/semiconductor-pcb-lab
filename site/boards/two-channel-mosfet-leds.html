@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>Two-Channel MOSFET LEDs</h1><p class="lead">Independently control two low-current LED branches.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/two-channel-mosfet-leds.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/two-channel-mosfet-leds-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/two-channel-mosfet-leds.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>J2 two 0-5 V logic inputs</li><li>Q1/Q2 AO3400A</li><li>R1/R2 100k</li><li>R3/R4 470 ohm</li><li>D1/D2 red LEDs</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, R3.1, R4.1</td></tr><tr><th scope="row">GND</th><td>J1-, J2.G, Q1.S, Q2.S, R1.2, R2.2</td></tr><tr><th scope="row">A</th><td>J2.A, Q1.G, R1.1</td></tr><tr><th scope="row">B</th><td>J2.B, Q2.G, R2.1</td></tr><tr><th scope="row">LA</th><td>R3.2, D1.A</td></tr><tr><th scope="row">LB</th><td>R4.2, D2.A</td></tr><tr><th scope="row">DA</th><td>D1.K, Q1.D</td></tr><tr><th scope="row">DB</th><td>D2.K, Q2.D</td></tr></tbody></table></section></div>

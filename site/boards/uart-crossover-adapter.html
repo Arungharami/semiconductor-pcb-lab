@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>UART Crossover Adapter</h1><p class="lead">Cross transmit and receive for two compatible 3.3 V UARTs.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/uart-crossover-adapter.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/uart-crossover-adapter-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/uart-crossover-adapter.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 and J2 three-pin UART headers</li><li>TP1/TP2 pads</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">TX1</th><td>J1.TX, J2.RX, TP1</td></tr><tr><th scope="row">TX2</th><td>J2.TX, J1.RX, TP2</td></tr><tr><th scope="row">GND</th><td>J1.G, J2.G</td></tr></tbody></table></section></div>

@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>Dual Divider Reference</h1><p class="lead">Compare independent 2.5 V and roughly 1.65 V references.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/dual-divider-reference.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/dual-divider-reference-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/dual-divider-reference.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>J2 two-output header</li><li>R1/R2 10k</li><li>R3 20k</li><li>R4 10k</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, R1.1, R3.1</td></tr><tr><th scope="row">HALF</th><td>R1.2, R2.1, J2.A</td></tr><tr><th scope="row">THIRD</th><td>R3.2, R4.1, J2.B</td></tr><tr><th scope="row">GND</th><td>J1-, R2.2, R4.2, J2.G</td></tr></tbody></table></section></div>

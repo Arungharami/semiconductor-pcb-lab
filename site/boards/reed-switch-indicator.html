@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag">Single-sided</span></div>
 <h1>Reed Switch Indicator</h1><p class="lead">Detect a magnet with a normally open reed contact.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/reed-switch-indicator.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/reed-switch-indicator-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/reed-switch-indicator.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>SW1 normally open reed</li><li>R1 1k</li><li>D1 LED</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, SW1.1</td></tr><tr><th scope="row">SW</th><td>SW1.2, R1.1</td></tr><tr><th scope="row">LED</th><td>R1.2, D1.A</td></tr><tr><th scope="row">GND</th><td>J1-, D1.K</td></tr></tbody></table></section></div>

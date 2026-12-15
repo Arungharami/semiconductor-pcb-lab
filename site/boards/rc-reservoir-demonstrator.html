@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag">Single-sided</span></div>
 <h1>RC Reservoir Demonstrator</h1><p class="lead">Watch a capacitor discharge through a known resistor.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/rc-reservoir-demonstrator.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/rc-reservoir-demonstrator-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/rc-reservoir-demonstrator.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>SW1 normally open</li><li>R1 1k</li><li>R2 10k</li><li>C1 100uF rated at least 10 V</li><li>J2 test header</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, SW1.1</td></tr><tr><th scope="row">CHG</th><td>SW1.2, R1.1</td></tr><tr><th scope="row">STORE</th><td>R1.2, R2.1, C1+, J2.S</td></tr><tr><th scope="row">GND</th><td>J1-, R2.2, C1-, J2.G</td></tr></tbody></table></section></div>

@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>SPI Header Adapter</h1><p class="lead">Map four 3.3 V SPI lines and power between connectors.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/spi-header-adapter.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/spi-header-adapter-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/spi-header-adapter.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 controller header</li><li>J2 device header</li><li>R1-R3 33 ohm jump links</li><li>C1 100nF</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">3V3</th><td>J1.V, J2.V, C1.1</td></tr><tr><th scope="row">GND</th><td>J1.G, J2.G, C1.2</td></tr><tr><th scope="row">SCK_IN</th><td>J1.SCK, R1.1</td></tr><tr><th scope="row">SCK_OUT</th><td>R1.2, J2.SCK</td></tr><tr><th scope="row">MOSI_IN</th><td>J1.MOSI, R2.1</td></tr><tr><th scope="row">MOSI_OUT</th><td>R2.2, J2.MOSI</td></tr><tr><th scope="row">CS_IN</th><td>J1.CS, R3.1</td></tr><tr><th scope="row">CS_OUT</th><td>R3.2, J2.CS</td></tr><tr><th scope="row">MISO</th><td>J1.MISO, J2.MISO</td></tr></tbody></table></section></div>

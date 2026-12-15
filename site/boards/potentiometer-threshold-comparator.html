@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>Potentiometer Threshold Comparator</h1><p class="lead">Turn an adjustable threshold into an open-collector logic output.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/potentiometer-threshold-comparator.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/potentiometer-threshold-comparator-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/potentiometer-threshold-comparator.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>U1 LM393 DIP-8</li><li>J1 5 V input</li><li>J2 signal</li><li>J3 output</li><li>RV1 10k</li><li>R1/R2 10k</li><li>C1 100nF</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, U1.8, R1.1, R2.1, C1.1</td></tr><tr><th scope="row">GND</th><td>J1-, J2.G, J3.G, U1.4, U1.6, RV1.1, C1.2</td></tr><tr><th scope="row">HALF_ADJ</th><td>R2.2, RV1.3</td></tr><tr><th scope="row">REF</th><td>RV1.2, U1.2, U1.5</td></tr><tr><th scope="row">IN</th><td>J2.S, U1.3</td></tr><tr><th scope="row">OUT</th><td>U1.1, R1.2, J3.S</td></tr></tbody></table></section></div>

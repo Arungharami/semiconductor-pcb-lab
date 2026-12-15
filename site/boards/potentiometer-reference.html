@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag">Single-sided</span></div>
 <h1>Potentiometer Reference</h1><p class="lead">Create an adjustable voltage.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/potentiometer-reference.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/potentiometer-reference-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/potentiometer-reference.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>J2 output</li><li>RV1 10k linear potentiometer</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, RV1.3</td></tr><tr><th scope="row">OUT</th><td>RV1.2, J2.S</td></tr><tr><th scope="row">GND</th><td>J1-, RV1.1, J2.G</td></tr></tbody></table></section></div>

@@ -17,31 +17,14 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://semiconductor-pcb-design.vercel.app/downloads/kicad/thermistor-divider-kicad.zip)
+>> /Border [ 0 0 0 ] /Rect [ 51 622.75 193.28 636.75 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protomat-s64)
->> /Border [ 0 0 0 ] /Rect [ 51 188 182.16 200 ] /Subtype /Link /Type /Annot
->>
-endobj
-6 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html)
->> /Border [ 0 0 0 ] /Rect [ 196.06 188 343.9 200 ] /Subtype /Link /Type /Annot
->>
-endobj
-7 0 obj
-<<
-/Annots [ 5 0 R 6 0 R ] /Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
+/Annots [ 4 0 R ] /Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 11 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -49,30 +32,54 @@ endobj
 >> /Type /Page
 >>
 endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protomat-s64)
+>> /Border [ 0 0 0 ] /Rect [ 51 188 182.16 200 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html)
+>> /Border [ 0 0 0 ] /Rect [ 196.06 188 343.9 200 ] /Subtype /Link /Type /Annot
+>>
+endobj
 8 0 obj
 <<
-/PageMode /UseNone /Pages 10 0 R /Type /Catalog
+/Annots [ 6 0 R 7 0 R ] /Contents 13 0 R /MediaBox [ 0 0 612 792 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 9 0 obj
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
+endobj
+10 0 obj
 <<
 /Author (Semiconductor PCB Lab) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (\(unspecified\)) /Title (Thermistor Divider) /Trapped /False
 >>
 endobj
-10 0 obj
-<<
-/Count 2 /Kids [ 4 0 R 7 0 R ] /Type /Pages
->>
-endobj
 11 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1105
+/Count 2 /Kids [ 5 0 R 8 0 R ] /Type /Pages
 >>
-stream
-Gatm:gMYb*&:O:SS<j<12J,DCN]o>+f1h^DBrp\`,;Zd:[,fa`QbW!NEa!)X$a:0JO9f1<S2iBq&Vi^a\*n,8S>H#U2[:-in%_*K+hbfN*O3\,\Jp,h;'82t^7j_2grr4k4<L_a%K%>*"-(95#8:;ULIKN;,*!X%#'6P1\:ij%+T\?AR1jtgL%'bJFG#d!Xf>*%2e@\7I\/8nobZ&+OhNb^HRJ`AZT&GdO7Bnhs,DJGiWtBI[\5_%cFl(#^b_mjqbH=gTma56?C`J$k*(:Xo\0hXP;?Hm5/TlAcKDOWl$.23R83GaI])@_d3+H1UWi6pa!^>d04L!k2_\^TU>^8P"@QX2LtL/>e`+!aco^+5.jaMi;NSuNZ</R:"WFf%W_,0m^8@b(;E&Wm=KcjsJG"c!o2PhaW2_DP'gkkJfdJ[mKs,bGQdG<&C`CH)M3VgP>%4:_ghs1`?>A8q]97EqakJ;kA<W?K5>;c8(E!QR'N&0@-6^2nQfSGs_d,ntYf*_Ve^Vq[RpKT"FM&q:F;-qf%bnGfKF7hOh[XSK`h22X4sBmQNTY!Wfg,='qKVdto+k(KAPoDM8;oT6X(A>3YLPlHn@k\$PZhRd(H'9sP1^aRq*9Ng,u#d%W];&..O8?-bJ`9A/9XD>;sB,Z*XCIS.;3cNi!Y)jO'iUa4^j^j[n>o_Eg=V8n'Ja[EHd-$CGjo7GCr(9RXM`XYK<@A@TPGe3(0uZT8`3EN:A!?PIW`EQX'#'OOkg#'S3>YJqNOnW7W1"mf2LI3rnf&IlO8D_fu\h69Z0.0qBtp]j(em&l!@\mPNt%FQ(oI:Y__mBCj$Cb)/8GgMo_b=Lth?nD@Rh"4)Id\uTD>2QCFcW@"uH?E@sY83UDR<?fa0:ku/%>A:(RRYIW(e/m_(I)9/hDQp!525V_-CbnFgCH=e#lga`M(2#14nGuRo9dAp`1k*Z5f$rl%<ORV?7T->=j)q>$8&NhN_t[9Ui[;-'o#%D*Q^W@HSen_R9?kthp<n-E2ea>^a"<Pc[A8O_R#8'3<]>0)iG_'^kfc<KR_K'C9IDEVXDEf*Qr3#0-TjrrXeM2Ni9Kl!<OGh[r]QQ(rI6[Yq??h@SFc~>endstream
 endobj
 12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1165
+>>
+stream
+Gatm:9lJcG&A@sBb[l?A)lk1UNLh%klV3hXBrq$42d2qm[C#._BY46;4/At/Bf8@2"9Kj#+)g#K):"%gM[qQ2@KUS7_jeCH&.84GM!t,#ha3WiSCmRl(P*7?+cQR$7XdV\@61F)&&@dE"$mdgJUmR[#a6)>f84hgR`)@qJE+U'oao)d,6Wa5V,*0t(W<($j;YVMf=]d9Xca,eWdRn<k"j(55lOB.SX]sPiZq+J+!W/FrZ1si6m+gB`<PL11\]P'$befAgikjS2=6<IG'BL+Qq]c@q1f3b:Tr^Mh%dSRq=SQMRuQU_PAG8Kn0:,XN.spZ)0K1KEWbs*">oWTIR>^L',k1IK)uK>%@S+P<\9m]NVrB2^#Q3M2&mGICK@Vu<&H)<g%'kH1Z.3??4+YPgp(&W?(5sLs0)7"X;"kE%e$H_Q-^:^^1"#kJCPr&Ei4.rjC`g?$,+`;#JRD:!Of(,YcO)B.2RjbEG9*]>&:ffjIQZ[n>0rGchh1n(/7f%!En0JTl(r:$ssuap4bVF_4f[jpcWUEnk]^NI]7JY+nGKH$O-Q8hqJD>#sF?bNs$Yu+V5OnpF&oI!`R0TCe3R@i&URkl*B-E[r=\8K4TcJHK/'LJ%UL5mqt82;d]rG!3)6=+23EWWN9m"(h7CQWS@et[7]H[hFgO$-3S.c\coIZ=g>u"4eNoiiWP%*X64O4l^]-i3S)g8`/A;Z'f'c#&e`Hb`m#)aMA4'TKCD&W?Qk/QNiRa2bGpaK0U<e.kpd-kNJ>LP?>)^DfuL.kR[f1!O2_'q6O4XaAFt0cPFhgk1]Dc.&k[mDhWoDo"H"f<SqR[UHd]I__.P:S!Ji\qod/H3LKK?Vo!u!rCc9V@>R,d'9mWf-ZpQJ9_E2h.\7_R4B?td$,OPPK`uSH#kY@bcIsbE.I/5U@=0R9pGc`Sm'<CD`BiF9.4'O$%h#VZNQnjpB/$/.p]YlGJ%dZ8.)nCMWB53B2Vq`#UL2NK_[J+t:!#AX2\qAUrTktcXcb].\Jd[-h(@L7df%a)ZeU"lof^91X>rOY$KjaRT=DC(-9!&g&Vpd:7Ef45ZXP.@n0@DtgDd+b3pt)e/[BA`+h$MV8%=83R7qW%Y!j`!-UH<27=^tX2"&mD`nJr)Js8F]a3k.KtGgdR")U:sFr`'CEr<KmHa3X~>endstream
+endobj
+13 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2521
 >>
@@ -80,30 +87,31 @@ stream
 Gat=,gN)&i&Ui84oNROo"TuDfe>$(]-Y7Y"fM#2.g6Ws:,f]suYVQAYb1GhK$iiVkc.'mVM&-/?4/YmK.&.J@=nl:P7),hfh0hcGPh'']k/j.ETBL0@Of[]OCpp-M[E>Dj"^[Pe77LWJ>\KQZBJuWS(AX-N<:ojX1NOS<UrfXG1;."jZYN0FX4;:r/+[ih_dmuh7+T<YHde512-mBZdalQdA*I#WWD_G7e+t#cs2)cF:Fu&f\\?Ada/5WDI_Q_;b%R3FO<qV6dePY(+HUCo]q/k]brMur!_I+Gp>4V$Bps)mdq__>o)3LUC&T4.MN(VinB,E*)#LhFb[KT.+8C-C4jW``rO%P4qoD*tfi+3BV_n>(*F37`rDOq^kCkP1mj/^k(9R.!n.j:WO'L*L.H2A5'NQ`tUR_u3nT,YKM`hf%=Zk,5_,s$Re'XW3=r&7fL[/MUaU(Oi]<+)TEd^ED7SAmZDWRZEdLnJ+Stpe.7VSk&P:Xh[;;oF!FmFEn5,%]oNfR.4U$:%^/HO@!R8W&Apq%dcF-$&%IJEJYn>k>(CO.b$(HY2hDP]d&P"k8NhV_=(NGqWUaUf*[U:o81kt$(i>@W%jQ1h_e9[3^ie)V#?2,3;cMF.Z8.p7KB`@4>+qaYcRapBqj-t;%"CZC,8Z0q%VhO'2/f$qN<,:p^p![mVYAL1E\&fXumgAqGb%VQ@fq['>HP*:Me.YS[V0CcD.Hol"=LUtH6\d?p(4q\4BAMdRieI/drF^/OTE?1_`5-8q(6K.CIgjieD6p(s\gD\#rXj@Pk=f*JA0;VT/c$oK;_p'iV="8=f=]?0[oF7bC'"Za8j#Ve2#3_K5:>u""KkkNVP:1edVK\jnejUOTDU8dL&_a=.$%3R10E`qqrJM'>JHGMT>bt#Xk#n"tq>b>@c3%J[VY%+!Mq:q)RiWPJ$*3ts\;-3h5Quj4Jd.nZgg`$U)JKA5-E>C!oT>pm!`17lEVZO-K(bA$G81YtQ6oR7<Q.dFM-_]7:]u)]J.taiJ?smVJm[q.I-H]\C7_&QDk>=ncmI>N?CjLW^1kAV:4-Q)/[&D($ab<o)m!YIn4n2p.?KNt%c8G9jJG@]_/,rik<h:E_;hYDp>Eam`,m`O^JMe?`5Yb]J>"k-I;(RpK)a6DPEH1C9*i*KockC<=O.9u$thb5C(A\+gYibD!&4VgmYuXK?\i5V?0*dRWdtlNQ_rS<o#a8jb#jEA0H)3k)lIY;%P/[H/'o#%Jf@NmPV&iUQ"V(OSsT]jD&4fFE*5Ng`tJ<=:;pQ'*R%OC"ep"&!qZ=A*PB1TH#AS#,smD'Y3>$HB9[6Uh3\`/h,+?F-KN4P+YsC8K_YnfE:cG"1h109o_9PHGL(uE.S+:?$WbQJ4?HEH,c_s0ZftM#g*H=b/l:>$ZffWU^VC1j-\SO8q\%9=LSE`O[+0BC)Du<[kePU7M4oW6e<8uLD5CXOP&$aX81CLTGqcJ_rGaN3oV7\=+&O2"+sS/1Tl4Q7K@]B'#nm:J<Z[M41?cS1&M@R^GS+UO1AL>V_Gl0**XbQccCl_QW0IjZ2PPFa,@YA4L7:0nq?D)Dr`hWe1T57(W'J!Alnh?;MN,^!WW,FsFBXdQ7k'ou#tAjWL&cI,N%IC"&8oR%*=$kOU0:]8JiXg0O.h?g5j<Ws`irjil.8C@5#p]r?MBB6:LK[Ro/FInAD#g#&m"k;kt$Ii>"l8$jOW?O@U&5SHfMF%3hOQJTk@)N9uG+eHsAHYC/A3M'SaaBWS!EINO!Btit*-:"lqE%+SgZS'TNP[1m+%b/4VT^LAr3k)Ra_NhVeDNF.^rZn2dO]6/8KG/JM)#JEc2:L468;%n=c_esqLFrDA@K^PTG:6@kp[g_?G+ET`-u4;QU)>(78-[O7%=k[$X,m"OJ)EMSCE@9Z+9*UcMq*+fnCjVE`,=K^Yl)X[)04$qMTm!tF\G/H#OMXS.7AJmcrSQ'KI>kXp*]FK3(=WJ@)'T^[t#o7aF_K7"PFs/[S+2^D\<_q8J7km+Cg`&r)bmPU$A@3GJZTCS:8=T-@B=(9LUd%DL,Iu*O5@(pu:To&#F0aqBIG@n.*GR%H;rFF^\MiYH^E63?46h'.YXQ#[>d6JTpuG6P^*Bd&^^<^@3oC?F@2\E(*=e.H;U8,q/9C'F#n&VVeN/Wo<"86Co"*PU5rbm7S48O%N[111l48,.CN7)[=-Z,8ao2Pb`@Fae)`#TTf8n`3g@AC7(E-$XS"+N!Qa`S1Q+lKbSjH=L)!,maA-`WPMO)<*.8oo;@Qj7.S7_ri^K\QF-Zj0fZ9X2.(Nq0Sa6DNXUaK$I]JoE0I[&IA>Lft88^@RiM:Dql#%q?dFZg%aB$k.K9B`E89alI6e?3r3bp]N<DF46oL`A9="XTj*Q4NcUB'-/cmt=J\PH_0CR>dfd?$HBd8.CdQ/2l2H8(c&+d.A&JdUg!lXXKV!r'r&*VXZ<>%+_>3O7ta:]tmj2^1)c$@.8ahS0(TSMK&JOc'Rs+pWY_aiAa%_`==.!?2%WNFR_T@&-eU~>endstream
 endobj
 xref
-0 13
+0 14
 0000000000 65535 f 
 0000000061 00000 n 
 0000000102 00000 n 
 0000000209 00000 n 
 0000000321 00000 n 
-0000000516 00000 n 
-0000000758 00000 n 
-0000000944 00000 n 
-0000001163 00000 n 
-0000001232 00000 n 
-0000001525 00000 n 
-0000001591 00000 n 
-0000002788 00000 n 
+0000000549 00000 n 
+0000000762 00000 n 
+0000001004 00000 n 
+0000001190 00000 n 
+0000001409 00000 n 
+0000001478 00000 n 
+0000001772 00000 n 
+0000001838 00000 n 
+0000003095 00000 n 
 trailer
 <<
 /ID 
 [<21ee74b12b71a5d67434dab318b25284><21ee74b12b71a5d67434dab318b25284>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 9 0 R
-/Root 8 0 R
-/Size 13
+/Info 10 0 R
+/Root 9 0 R
+/Size 14
 >>
 startxref
-5401
+5708
 %%EOF

@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag">Single-sided</span></div>
 <h1>Button Pull-up</h1><p class="lead">Read an active-low button without a floating input.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/button-pull-up.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/button-pull-up-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/button-pull-up.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>J2 signal header</li><li>R1 10k</li><li>SW1 momentary normally open</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, R1.1</td></tr><tr><th scope="row">SIG</th><td>R1.2, SW1.1, J2.S</td></tr><tr><th scope="row">GND</th><td>J1-, SW1.2, J2.G</td></tr></tbody></table></section></div>

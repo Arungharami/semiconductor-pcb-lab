@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>I2C Pull-up Breakout</h1><p class="lead">Route an externally driven short 3.3 V I2C bus.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/i2c-pull-up-breakout.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/i2c-pull-up-breakout-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/i2c-pull-up-breakout.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 3.3 V controller header</li><li>J2 device header</li><li>R1/R2 4.7k</li><li>C1 100nF</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">3V3</th><td>J1.V, J2.V, C1.1, R1.1, R2.1</td></tr><tr><th scope="row">GND</th><td>J1.G, J2.G, C1.2</td></tr><tr><th scope="row">SDA</th><td>J1.D, J2.D, R1.2</td></tr><tr><th scope="row">SCL</th><td>J1.C, J2.C, R2.2</td></tr></tbody></table></section></div>

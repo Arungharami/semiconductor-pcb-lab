@@ -17,31 +17,14 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://semiconductor-pcb-design.vercel.app/downloads/kicad/pwm-led-input-kicad.zip)
+>> /Border [ 0 0 0 ] /Rect [ 51 622.75 193.28 636.75 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protomat-s64)
->> /Border [ 0 0 0 ] /Rect [ 51 188 182.16 200 ] /Subtype /Link /Type /Annot
->>
-endobj
-6 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html)
->> /Border [ 0 0 0 ] /Rect [ 196.06 188 343.9 200 ] /Subtype /Link /Type /Annot
->>
-endobj
-7 0 obj
-<<
-/Annots [ 5 0 R 6 0 R ] /Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
+/Annots [ 4 0 R ] /Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 11 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -49,30 +32,54 @@ endobj
 >> /Type /Page
 >>
 endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protomat-s64)
+>> /Border [ 0 0 0 ] /Rect [ 51 188 182.16 200 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html)
+>> /Border [ 0 0 0 ] /Rect [ 196.06 188 343.9 200 ] /Subtype /Link /Type /Annot
+>>
+endobj
 8 0 obj
 <<
-/PageMode /UseNone /Pages 10 0 R /Type /Catalog
+/Annots [ 6 0 R 7 0 R ] /Contents 13 0 R /MediaBox [ 0 0 612 792 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 9 0 obj
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
+endobj
+10 0 obj
 <<
 /Author (Semiconductor PCB Lab) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (\(unspecified\)) /Title (PWM LED Input) /Trapped /False
 >>
 endobj
-10 0 obj
-<<
-/Count 2 /Kids [ 4 0 R 7 0 R ] /Type /Pages
->>
-endobj
 11 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1302
+/Count 2 /Kids [ 5 0 R 8 0 R ] /Type /Pages
 >>
-stream
-Gatm;gN)"/'Re;/m$H"n/Z=h[T0@6f-<Ch!gLjq/n>W[@A2ssGJ$s/Q+\?[oSr<n"A81G=09R(Z-pFa/N]$mT&AF\i?l[#g?oG85]S9"&6@@NsQ3YA&?1'`*HFC_!G(,U+m=8ca"ru5NSHS(&4.)[-Tu>i`nA(r&!6"GVDBXm34Tkts1+V";$fZ.5i<E'GIbhg4A.08g?L#iJrWD*qK6&a"E>]&aGJA_Mbkh(ps%*V]A/9$$N)jGl/Q/gtlH40OHYs[mc6kOeUZq1@a!dJ'i,1B)lbO.H_0GfdGWk<;0?04GJ\c\\?5[kf^G\]_m84*/B+>GgL957Npl:)/e)8#I6\>UYNFQCADpPcE4#pR\;E`1F_QqZqLpg/)Te,2F"TiS=o<V!o,$j15jKk.%'aY^P796EZP"%o9#=`3+`%,=jW[KJFJWZ*^9@.G\=7Jg4+VEJ1e.nsJe<&ci$(WLVH*4GCUplErR?I%^(+P>tNjH*\-H:D!.*RnD@thLk1kG/-hN'"@=VYqc:6\SdJ0Zb9ZUFcc0tCpNQs)DEKC<c90^oa51=).9ro??AB#*IQ2Dt%GAnF&WCq[YK2uVXdYlMtO*ZQt4EbU]n7+Lhl8&Su'V5]DI(8-K7E`j`pdAkCE#O!q$;\2M%H(5Y#QDB>fTX#pRM9^'*67VZu._o!'[eASG:V4F5\:`sD5[!##_^%+'Z!&-mU!J*?7J6mNbd2eYq0i41"L^\f/0I6lmBNdf\6BNk-9.'q6c0qrJ7cKkrYIEbesF:E*$g+(Nqerk]"f.ub+lAjA+5(hH7P'F*QD50bWA`8=9DE+L.Cc>#T>@Q5Cts])u4YB]OYAr\5ruP+GsC,/aW<#nZ?\rG(@59r>m"EjLb`lN6IDA-bP#<j0d4hYFA#4*?^KKTun8UN%1ZHJ-Y&/O_Y1qABCn1Sl`aF@a*SFN'S]E%Y.Zh89`;!EF]JpCY8/nE,jVPg@gnm>ZHo7^FSa0?V*0;+!M7/&]p#+FUrDf;HF2529]`Q]ZAL1j`_85=&S0W4N0?b)`('Oj`gcCEY3#,46e@E0U'(I.D?J=MMI=".%[/2.HFU%R7;8J63D0tD/fQDYL]qB8\?a_90t9'\nKSpQJ96.1GUH=.h(`UZ<Tuf+Y2nD7l!Y4e%o]LUYj(Z^<ZS59^?MIpXBNbR&X+mjVFHb)!WkGD(?fq'h,56:ddnZ3&*#E^FDXpq@J??H-Ypa6K,>6WKAR6-kflC)J1#>ilEA`mqYn;X0k\K\nhGQ<!#M:PB\qLGQU:mhkj14E9O4b[?'^u5Cg6%J<U!5nRY/H~>endstream
 endobj
 12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1371
+>>
+stream
+Gatm;gN)"/'Rf-pp.K%=g>GToIJQ?^A4T84Ksif#9c+&h)TtX:8b2W3P!bE[5s6n>%nOdig1t%@/LV0XW;Y"B!(Tu_Hq])HR,.lR]E"g=(f!/!')9t;_+TrI`?D[0&5p#%l')a4i;9a10T&T&J=Fh/9PRF\QY]K#RLh[ecVG29,>(41"9u7f/*J2o`+&qI.lb':ILbDs!(LPMk^R":"/[.LcEkW$7(kF:2Cn!t=oWVn:SJCFZYY>*`/ae1O[*;T>L,n,\RBl)1HZcP-PqE=rTWA]0)J-mmN',V(ehXbNJH>Zd9nqYB(-/"5E&'GdMhdL&<dYGV]e\8MJZn`pkjg`dU9j76\D5$`jRS6[MK1\4#r_Z6EPsL0Q6RcA.MfdTW.O'!?BB42oifbn8aO2&GKA,Or%LceZr&?n=5F=iaP<>2^o4!\`P[nEL-@p*9q>h<a=gUAYEY0`S>'XYBaHAM&oo[FY<*Ti_%+*Y3enCdl]9L<^LdX(%A5$EfK-mi`7P6iI,[gB.D6SJ1TO%0X=7tAi!#_N[%K<i3@H,r4damjBYnZoLghr*[7d0,1H&MkgDmB9\F:dIb,8+/V0k&-O`l^7:&'6.GUhgXsiohIR$Hm$_/CFI"T#0Wo=&/1*BjY?qMe*V>LM"c#Nl+\\^NdrL_a4!I%0u31uoufjjb?$\RY+imO0)M-7VLYU)5H$K8A7P2-4^.^:1C;*^D524u83ZR+2p*JQsT*"YpR]tFj!@@M/Ih&OS:+0uN>e!/39U4u6R-K?6^1'V%>AP0c*7g(Qmju#_:]_9br,^<jFBmVmLCSU[7+=/YMR-fVD"thb4-2#$Gd?hR0ccNL=YfE6s.A.8L8mQ`72gJ)h&.U>2p:Wg2h$`i&<!:c;es>8qr!63`?1oUips$p)&&_ECkn*Th7ib!;lg5%+Ej:%n)l@sIT$m$M*^AN'+^@n5#$EaC3EV(,m^`4DmUX!9,SE"7WAD=<VKNGgD`Vu\h#e<n1)o!^)dF1h[en).3U,r4LfK@T#LqLgN1o&FG&Z7V?+<864!sXGCh-oAMQ>?1Orl"=+qP*QM3TL^TiG;t#bmpUpU1mK0ciB`hV7e`R1L+_GIc"b`_7OeKa6P9ii%V$G1<fQg.jT,"KRq!O#gVb$(<_D+\-lk)Ca2D%DX.[J-3l?Z%TY9nsRmT!k"_.ekUeZqg3R,m.D=m"@m;bS1b$=O;7KX1Jni7.\XTkfh^X%=3L#*C+WM3:G#Co.4[K^>BoRGW1+bQ37!hjlW+r=r';aHM.N7X<MK?N>nl;f^;:fpL"B"_7\5FI.<Or4b`Y-=@c&FLmq\0FMkr$0\nhF&=%9XUn[4MD/)V?Gh0h89OF4:9'5X<?W4WNDFFF7U4E/O~>endstream
+endobj
+13 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2516
 >>
@@ -80,30 +87,31 @@ stream
 Gat=,gN)&i&Ui84oNROo"TuF'd47jbb#Y7h9"$4W010,<NWigp1BULsfB75d!(*!reB2fg(BAkFVbd%8UD,q\r6?ge?gd179h*g#m^JG*P<%HKVX+,cA3HPrZP=ePol@WIi,pnaAG#!D=\\Jkc"9r&@_(JW-%.rBbZp$j1g0QRVO-UjG"Kel]q3MWAY-&4R,!^oaLYJ]Djo+&7H\m0hU:TQ&+m?BBu?S-rYs\nL$ah:?7`GDnoEDJ0cf*Cqq5pe7]U?b"S#c\c<'630k?4,jZLHHP#M30L6Q:dn(l6QVG#3DHHA1;^]/.3?2fVfC?&!jK!@0RXF&Tcp+Z(8:].lp^0E:cpQmM0lm%]4Z_o?c:T=9%*M$gLrMqQXo0Ln1KtXA=\@a[B&RPU(4E=2([#0'l>.NA:45*h;&jNkQFhXc$YO`"Q)Al+DcY1SS[E^')O6]5=l3V0Y]:D*HnU3mi[aq6Igr`3T<,:-rIameR)H0RKI*`%"2QD?k>I?ZejqE%oEI=KQX'5#"NXB8(NUPorJl'ZShC%scmiMbK`fII'7p?2*e)^.%4(P2@FPTt:Hn)'lhO@"e+dk[K_/,,)A:g_][@qT;%_/K/:'/tpj:;8K:$@4.#76\H=b.IdCQMBd:Zb7a'5C.)a1PDXgRs.YFna54`g3uS[M!)0EX89FSC"IZBs(^?2S+jV!siX)clO\1'3IOGY6TtbW1a&pj69tIG0ltH]#A.T$!#,2&.6Eg['_C,B56b`F.#a^lNhq.l*RoG$@i$9$3[C;`8e\FX[Tn=WS.G+a-:-7L%]+[ZX<]RGP)>L(FE7.&s^EcI01t*KWb%"qMnsg!I?*ffC7R1j]`PEV"2lal!5a?o?i;p)Y=)UKJk?.6FSEE#/R%e5C;W)'WB@>,#,@bR:R8l++R)0Gp)IhPTG!knWKnoeUq@)j\0obHPi^j<%s+r1^JNf+2k[+Zr;bsFrZ"Z8!6IITT4D>rhoOCp<qC$"pg*_#o1aM0bdodf5_W@KjG]@Ki9RBG#16hbFaMBrD?M<Q`&f3-Zh;SM6h'GY9A8M1ghXX^9Pfq(V\9Wg-1Q,<\[Ks=*O&2OH!f]?R)o<W^U^>Ch`1[L\BGQa'8-L^k35Tl!fBs;F45iCJ-:q:n*-PZo*73s.c,TUCZQ)$+^uH,9#`IcNtg)B-C`!&)+_Oi=Z%h0a,++XF#Mj6o(C;QSB,QJ/%>d[b[2E_F*sQ=9fG*)C1%VDfCgK/06tlckT*')c0k*:"85j23"r'9EU$X$^V@5X<I.E$%>IDI';fUba%H2U2c=toAs1;G_%U@e6!M[KFf//dFJ+uP\hQ!Qk/$/;$EFYo&JAa)2'c^Hj!f%qPYF'Yqn=bHk<dQVd,Q7UbqcK/*Bd$]rG1tbmrmhFB`8/,kR-M:u"sRkK_2a_$]QVKWA_^/El[md;U^ToprBXbo/H#E"%)&BH\7Yk'9X)XdH9P>Gr*2&p6/C#1gCN%`T.[kVVEl<62,]Lc]86S)+"82*47D"@.SS7qI8\H<DTU18[W>6K=3E]3>P>"V(bg,X"5EWg'M=[9VFaquMe5V<&#$ilLF)e?f!mq+Sc#_LYO7GY?]>/.F!c+t%=.)i;sV5sh3NDB^AD]eLH/nD%2K8-BKAaCc4m\O]S/S?nrM[`1i%Tf>mF*igtG=E42F&XuR!HI;&-Z24iDZfV)oYcSa#G`II-Tkuh'+cdDflnrhXj#Q,Qg(3qtA`I>cV3Rb;ClV6-l"GHL1G!9;?+qROjbQn&8_up>[_m(jNS4I)-osoX?os)&_@96#oFB',MiZis#-*FF*4e*(5K;J+FVMJ`l<+\-VJ(%'<!HaAH&&)#R1R;m4jKMF:o-DAYl?ZPelX>^oRr]#.M?rc.*#h[*M`:/eRA?Td/_uqW1(EjS1BU6&LM=08@[^YBV32$@^4]TOV#])gfC1USmk423ftHPo$OTK1T^Ac$XOV]`7L3q:QEVI<.^G[%jS+W_qY)T#FSt>2pQ8!U1+p*'Cep810Hb7[iWNX?uU$=%6)U\/C<L%E6dk_Q)E>r:HG7NHDAADlT13p,l#j->PduTQT20!T%:r1[B69k\p+[3<&`]lme$D8A@/+lk6>/_Hcm/i'8]Kp(#V15q>m\%Pb8+2:_f;4Y1.K:'MCSRdBLikDcRWg/?>%p#?20"ddk!'X+;6j?CaQGP)^f9\EFHJH0]F`$Q#X*kNVsO)oYIKJIS%/\*M(P&T.?FbR4lXL/#s<e'$LlO@nDP/5IFg<^qAb*>tXRCu4_bH&^=5/Qkld*p6[7rHCp0k_+sj;Wm7?$HhaXkVt.h$@5Z_bBkHem72I#]ep8rSb-/PSQN"5UH"HceFt4b22`es>XDeMD.;]rVfo0m2l!&BWKHoA&NOTZ&LF,6Q4NcUB',$Cmt=J\'A:rI-6m2G(L@(\;T!$-M+tGX&N9581jt(AFHnK0CJ&23rd,8(e+cE_#4(m:V]-\-_;_Oc?SOlM0R,l"k=8L.+rn?lQ`KnaqrX,c3R3[\Ylb<.lb6#QcMe'kZicf~>endstream
 endobj
 xref
-0 13
+0 14
 0000000000 65535 f 
 0000000061 00000 n 
 0000000102 00000 n 
 0000000209 00000 n 
 0000000321 00000 n 
-0000000516 00000 n 
-0000000758 00000 n 
-0000000944 00000 n 
-0000001163 00000 n 
-0000001232 00000 n 
-0000001520 00000 n 
-0000001586 00000 n 
-0000002980 00000 n 
+0000000544 00000 n 
+0000000757 00000 n 
+0000000999 00000 n 
+0000001185 00000 n 
+0000001404 00000 n 
+0000001473 00000 n 
+0000001762 00000 n 
+0000001828 00000 n 
+0000003291 00000 n 
 trailer
 <<
 /ID 
 [<e4f64e6e8abb249045b95db5a1596db2><e4f64e6e8abb249045b95db5a1596db2>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 9 0 R
-/Root 8 0 R
-/Size 13
+/Info 10 0 R
+/Root 9 0 R
+/Size 14
 >>
 startxref
-5588
+5899
 %%EOF

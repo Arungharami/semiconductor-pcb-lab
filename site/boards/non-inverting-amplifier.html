@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>Non-inverting Amplifier</h1><p class="lead">Measure an op-amp gain of two about ground at DC.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/non-inverting-amplifier.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/non-inverting-amplifier-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/non-inverting-amplifier.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>U1 MCP6002 DIP-8</li><li>J1 5 V input</li><li>J2 DC input 0.2-2.0 V</li><li>J3 output</li><li>R1/R2/R3 10k</li><li>C1 100nF</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, U1.8, C1.1</td></tr><tr><th scope="row">GND</th><td>J1-, J2.G, J3.G, U1.4, C1.2, R1.2, R3.2</td></tr><tr><th scope="row">IN</th><td>J2.S, U1.3, U1.5, R3.1</td></tr><tr><th scope="row">FB</th><td>U1.2, R1.1, R2.1</td></tr><tr><th scope="row">OUT</th><td>U1.1, R2.2, J3.S</td></tr><tr><th scope="row">SPARE_FB</th><td>U1.6, U1.7</td></tr></tbody></table></section></div>

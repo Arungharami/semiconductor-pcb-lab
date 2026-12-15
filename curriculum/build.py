@@ -14,8 +14,8 @@ SITE = SOURCE.parent / "site"
 LPKF = "https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protomat-s64"
 KICAD = "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html"
 LIBRARY_NOTE = (
-    "The transistor switch includes a KiCad project and CAM kit. The other lessons are design "
-    "exercises for building your own layout in KiCad. Lab fabrication and powered bench validation are pending."
+    "Every lesson includes an editable KiCad project and a printable PDF. "
+    "Lab fabrication and powered bench validation are pending."
 )
 STYLES = {
     "title": ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=26, leading=29, spaceAfter=10, textColor=colors.HexColor("#0c272b")),
@@ -52,6 +52,12 @@ class Board:
         return "Double-sided" if self.two_layers else "Single-sided"
 
     @property
+    def kicad(self):
+        if self.number == 1:
+            return "/downloads/transistor-switch-kit.zip"
+        return f"/downloads/kicad/{self.slug}-kicad.zip"
+
+    @property
     def cam(self):
         if self.two_layers:
             return "F.Cu + B.Cu + Edge.Cuts + Excellon. Check top-to-bottom registration and continuity across each layer transition."
@@ -65,7 +71,7 @@ class Board:
     def status(self):
         if self.number == 1:
             return "KiCad and CAM kit available. KiCad checks passed. Supervised fabrication and bench validation are pending."
-        return "Design exercise. Create the KiCad layout and get operator approval before fabrication."
+        return "Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication."
 
 
 def records(filename):
@@ -110,6 +116,7 @@ def card(board):
 <span class="tag{css}">{board.layer_label}</span>
 <h3><a href="/boards/{board.slug}.html">{escape(board.name)}</a></h3><p>{escape(board.goal)}</p>
 <div class="actions"><a href="/boards/{board.slug}.html">Open lesson</a>
+<a href="{board.kicad}" download aria-label="Download {escape(board.name, quote=True)} KiCad project">KiCad ZIP</a>
 <a class="button" href="/downloads/boards/{board.slug}.pdf" download aria-label="Download {escape(board.name, quote=True)} PDF">Download PDF</a></div>
 </article>"""
 
@@ -154,13 +161,15 @@ def lesson(board):
     nets = "".join(f'<tr><th scope="row">{escape(net)}</th><td>{escape(pins)}</td></tr>' for net, pins in board.nets)
     kit = ""
     if board.number == 1:
-        kit = '<a href="/transistor-switch.html">Open illustrated starter lab</a> <a href="/downloads/transistor-switch-kit.zip" download>Download KiCad &amp; CAM kit</a>'
+        kit = '<a href="/transistor-switch.html">Open illustrated starter lab</a>'
     return page(board.name, f"""<main class="wrap section">
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag{' two' if board.two_layers else ''}">{board.layer_label}</span></div>
 <h1>{escape(board.name)}</h1><p class="lead">{escape(board.goal)}</p>
 <p>{escape(board.status)}</p>
-<div class="actions"><a class="button" href="/downloads/boards/{board.slug}.pdf" download>Download lesson PDF</a>{kit}</div>
+<div class="actions"><a class="button" href="{board.kicad}" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/{board.slug}.pdf" download>Download lesson PDF</a>{kit}</div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul>{parts}</ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody>{nets}</tbody></table></section></div>
@@ -192,8 +201,8 @@ def pdf(board):
         paragraph(f"SEMICONDUCTOR PCB LAB  /  {board.layer_label.upper()}"),
         paragraph(board.name, "title"), paragraph(board.goal), paragraph(board.status),
     ]
-    if board.number == 1:
-        sections.append(Paragraph('<link href="https://semiconductor-pcb-design.vercel.app/downloads/transistor-switch-kit.zip" color="#125c49">Download the KiCad and CAM kit</link>', STYLES["body"]))
+    project_url = f"https://semiconductor-pcb-design.vercel.app{board.kicad}"
+    sections.append(Paragraph(f'<link href="{project_url}" color="#125c49">Download the KiCad project ZIP</link>', STYLES["body"]))
     sections += [
         paragraph("Parts list", "section"), paragraph(board.parts),
         paragraph("Connection schedule", "section"), paragraph("Join all pins on each row into one net."), table,

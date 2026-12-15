@@ -33,7 +33,14 @@ Open the Gerber and drill files together in KiCad Gerber Viewer. For future boar
 The homepage provides 20 single-sided and 20 double-sided KiCad design exercises
 and a supervised LPKF ProtoMat S64 workflow. Each lesson includes a parts list,
 pin connections, layout guidance, expected bench results, and a printable PDF.
-Only the transistor-switch starter includes a completed KiCad and CAM package.
+Every lesson also links to an editable KiCad 10 project with a routed PCB.
+The starter includes CAM files. The other packages include rule-check reports
+and require lab review before machining. Rebuild them with KiCad 10 installed,
+including the standard footprint libraries and the `pcbnew` Python module.
+
+```sh
+/usr/bin/python3 curriculum/build_kicad.py
+```
 
 Edit the lesson content in `curriculum/boards.txt` and `curriculum/workflow.txt`.
 Run `python curriculum/build.py` with ReportLab installed to regenerate the

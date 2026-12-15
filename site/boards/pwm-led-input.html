@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>PWM LED Input</h1><p class="lead">Observe LED duty cycle using a MOSFET and an external PWM source.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/pwm-led-input.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/pwm-led-input-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/pwm-led-input.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>Q1 AO3400A</li><li>J1 5 V supply</li><li>J2 0-5 V PWM input</li><li>R1 100 ohm</li><li>R2 100k</li><li>R3 470 ohm</li><li>D1 red LED</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, R3.1</td></tr><tr><th scope="row">GND</th><td>J1-, J2.G, Q1.S, R2.2</td></tr><tr><th scope="row">PWM</th><td>J2.S, R1.1</td></tr><tr><th scope="row">GATE</th><td>R1.2, Q1.G, R2.1</td></tr><tr><th scope="row">A</th><td>R3.2, D1.A</td></tr><tr><th scope="row">DRAIN</th><td>D1.K, Q1.D</td></tr></tbody></table></section></div>

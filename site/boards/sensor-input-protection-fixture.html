@@ -12,8 +12,10 @@
 <a href="/#designs">← All PCB designs</a>
 <div class="actions"><span class="tag two">Double-sided</span></div>
 <h1>Sensor Input Protection Fixture</h1><p class="lead">Explore a Schottky clamp for a current-limited test signal.</p>
-<p>Design exercise. Create the KiCad layout and get operator approval before fabrication.</p>
-<div class="actions"><a class="button" href="/downloads/boards/sensor-input-protection-fixture.pdf" download>Download lesson PDF</a></div>
+<p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
+<div class="actions"><a class="button" href="/downloads/kicad/sensor-input-protection-fixture-kicad.zip" download>Download KiCad ZIP</a>
+<a href="/downloads/boards/sensor-input-protection-fixture.pdf" download>Download lesson PDF</a></div>
+<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 bench signal</li><li>J2 protected test output</li><li>J3 3.3 V rail</li><li>R1 10k</li><li>R2 1k rail bleed</li><li>D1/D2 BAT85</li><li>C1 10nF</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">IN</th><td>J1.S, R1.1</td></tr><tr><th scope="row">OUT</th><td>R1.2, D1.A, D2.K, C1.1, J2.S</td></tr><tr><th scope="row">3V3</th><td>J3+, D1.K, R2.1</td></tr><tr><th scope="row">GND</th><td>J1.G, J2.G, J3-, D2.A, C1.2, R2.2</td></tr></tbody></table></section></div>
