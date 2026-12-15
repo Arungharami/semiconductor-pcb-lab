@@ -126,7 +126,7 @@ def home():
     return page("40 PCB designs", f"""<main>
 <section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Beginner PCB design and fabrication</p>
 <h1>Build your first PCB.</h1>
-<p>Work through 20 single-sided and 20 double-sided designs. Every lesson shows what to connect, how to plan the layout, and what to measure on the bench.</p>
+<p>Work through 20 single-sided and 20 double-sided designs. Explore actual KiCad boards, trace each connection, and see what to measure on the bench.</p>
 <div class="actions"><a class="button" href="#designs">Browse 40 designs</a><a href="/workflow.html">Start with the A–Z workflow</a></div></div>
 <figure class="stack" aria-label="Layer comparison">
 <div><strong>Top copper · F.Cu</strong><span>Double-sided only</span></div>
@@ -156,6 +156,40 @@ def workflow_page():
 {references()}</main>""")
 
 
+def board_viewer(board):
+    return f"""<section class="pcb-viewer" data-pcb="{board.slug}" aria-labelledby="pcb-heading">
+<h2 id="pcb-heading">Explore the board</h2>
+<p id="pcb-behavior">Select a part to see what it does and how it connects.</p>
+<div class="pcb-controls" id="pcb-controls" hidden>
+<div class="pcb-buttons" role="group" aria-label="Board view">
+<button type="button" data-layer="assembly" aria-pressed="true">Assembly</button>
+<button type="button" data-layer="front" aria-pressed="false">Front copper</button>
+<button type="button" data-layer="back" aria-pressed="false">Back copper</button>
+</div>
+<div class="pcb-buttons" role="group" aria-label="Zoom">
+<button type="button" data-zoom="-0.35" aria-label="Zoom out">−</button>
+<button type="button" data-zoom="fit">Fit</button>
+<button type="button" data-zoom="0.35" aria-label="Zoom in">+</button>
+</div>
+</div>
+<div class="pcb-workbench">
+<div class="pcb-stage">
+<canvas role="img" aria-label="KiCad board layout. Use the component and net menus to inspect it without the drawing.">The parts list and connection schedule follow this viewer.</canvas>
+<div class="pcb-caption"><div class="pcb-legend" aria-label="Copper colors">
+<span class="pcb-front">Front copper</span><span class="pcb-back">Back copper</span><span class="pcb-highlight">Selected net</span>
+</div><p id="pcb-status">Loading the KiCad layout…</p></div>
+</div>
+<div class="pcb-inspector">
+<label>Component<select id="pcb-part" aria-controls="pcb-part-details" aria-label="Select component"><option>Loading…</option></select></label>
+<label>Connection<select id="pcb-net" aria-describedby="pcb-trace" aria-label="Select net"><option>Loading…</option></select></label>
+<p id="pcb-trace" role="status"></p>
+<div id="pcb-part-details" aria-live="polite">
+<h3 id="pcb-part-title">Select a component</h3><p id="pcb-part-role"></p><p id="pcb-footprint"></p>
+<table id="pcb-pin-table" hidden><thead><tr><th scope="col">Pad</th><th scope="col">Net</th></tr></thead><tbody id="pcb-pins"></tbody></table>
+</div></div>
+</div></section>"""
+
+
 def lesson(board):
     parts = "".join(f"<li>{escape(part)}</li>" for part in board.parts.split("; "))
     nets = "".join(f'<tr><th scope="row">{escape(net)}</th><td>{escape(pins)}</td></tr>' for net, pins in board.nets)
@@ -169,13 +203,14 @@ def lesson(board):
 <p>{escape(board.status)}</p>
 <div class="actions"><a class="button" href="{board.kicad}" download>Download KiCad ZIP</a>
 <a href="/downloads/boards/{board.slug}.pdf" download>Download lesson PDF</a>{kit}</div>
-<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
+{board_viewer(board)}
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul>{parts}</ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody>{nets}</tbody></table></section></div>
 <div class="details-grid"><section class="panel"><h2>Plan the layout</h2><p>{escape(board.layout)}</p><p>{escape(board.cam)}</p></section>
 <section class="panel"><h2>Test the board</h2><p>{escape(board.test)}</p></section></div>
-<h2>Build it step by step</h2>{steps()}{references()}</main>""")
+<h2>Build it step by step</h2>{steps()}{references()}</main>""",
+    '<link rel="stylesheet" href="/board-viewer.css"><script defer src="/board-viewer.js"></script>')
 
 
 def paragraph(text, style="body"):

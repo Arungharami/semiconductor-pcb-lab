@@ -45,3 +45,19 @@ including the standard footprint libraries and the `pcbnew` Python module.
 Edit the lesson content in `curriculum/boards.txt` and `curriculum/workflow.txt`.
 Run `python curriculum/build.py` with ReportLab installed to regenerate the
 static lessons and PDFs.
+
+## Interactive PCB viewer
+
+The lesson viewer presents the board outline, pad positions, component references,
+and copper tracks exported from the distributed KiCad layouts. Each component
+links to its connected nets, and the assembly, front and mirrored back views
+provide different perspectives on the same layout. Every KiCad ZIP includes a
+component guide with the same circuit overview and pin connections.
+
+Edit the explanations in `curriculum/circuit-behavior.txt`. After rebuilding
+the KiCad packages, regenerate viewer data and refresh the guides.
+
+```sh
+/usr/bin/python3 curriculum/build_viewers.py
+python curriculum/build.py
+```

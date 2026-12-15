@@ -4,7 +4,7 @@
 <meta name="description" content="Learn to design, mill, assemble and test printed circuit boards with the Semiconductor PCB Lab.">
 <meta name="robots" content="noindex">
 <title>LED Current Comparison · Semiconductor PCB Lab</title>
-<link rel="stylesheet" href="/catalog.css"></head>
+<link rel="stylesheet" href="/catalog.css"><link rel="stylesheet" href="/board-viewer.css"><script defer src="/board-viewer.js"></script></head>
 <body><header class="top"><div class="wrap nav"><a class="brand" href="/">Semiconductor PCB Lab</a>
 <nav aria-label="Main"><a href="/#designs">Designs</a><a href="/workflow.html">A–Z workflow</a>
 <a href="/transistor-switch.html">KiCad starter kit</a></nav></div></header>
@@ -15,7 +15,37 @@
 <p>Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication.</p>
 <div class="actions"><a class="button" href="/downloads/kicad/led-current-comparison-kicad.zip" download>Download KiCad ZIP</a>
 <a href="/downloads/boards/led-current-comparison.pdf" download>Download lesson PDF</a></div>
-<p>Unzip the package and open the <code>.kicad_pro</code> file in KiCad 10. Use the schematic to confirm connections and the PCB Editor to inspect copper and footprints.</p>
+<section class="pcb-viewer" data-pcb="led-current-comparison" aria-labelledby="pcb-heading">
+<h2 id="pcb-heading">Explore the board</h2>
+<p id="pcb-behavior">Select a part to see what it does and how it connects.</p>
+<div class="pcb-controls" id="pcb-controls" hidden>
+<div class="pcb-buttons" role="group" aria-label="Board view">
+<button type="button" data-layer="assembly" aria-pressed="true">Assembly</button>
+<button type="button" data-layer="front" aria-pressed="false">Front copper</button>
+<button type="button" data-layer="back" aria-pressed="false">Back copper</button>
+</div>
+<div class="pcb-buttons" role="group" aria-label="Zoom">
+<button type="button" data-zoom="-0.35" aria-label="Zoom out">−</button>
+<button type="button" data-zoom="fit">Fit</button>
+<button type="button" data-zoom="0.35" aria-label="Zoom in">+</button>
+</div>
+</div>
+<div class="pcb-workbench">
+<div class="pcb-stage">
+<canvas role="img" aria-label="KiCad board layout. Use the component and net menus to inspect it without the drawing.">The parts list and connection schedule follow this viewer.</canvas>
+<div class="pcb-caption"><div class="pcb-legend" aria-label="Copper colors">
+<span class="pcb-front">Front copper</span><span class="pcb-back">Back copper</span><span class="pcb-highlight">Selected net</span>
+</div><p id="pcb-status">Loading the KiCad layout…</p></div>
+</div>
+<div class="pcb-inspector">
+<label>Component<select id="pcb-part" aria-controls="pcb-part-details" aria-label="Select component"><option>Loading…</option></select></label>
+<label>Connection<select id="pcb-net" aria-describedby="pcb-trace" aria-label="Select net"><option>Loading…</option></select></label>
+<p id="pcb-trace" role="status"></p>
+<div id="pcb-part-details" aria-live="polite">
+<h3 id="pcb-part-title">Select a component</h3><p id="pcb-part-role"></p><p id="pcb-footprint"></p>
+<table id="pcb-pin-table" hidden><thead><tr><th scope="col">Pad</th><th scope="col">Net</th></tr></thead><tbody id="pcb-pins"></tbody></table>
+</div></div>
+</div></section>
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul><li>J1 5 V input</li><li>R1 330 ohm</li><li>R2 1k</li><li>D1/D2 matched red LEDs</li></ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody><tr><th scope="row">5V</th><td>J1+, R1.1, R2.1</td></tr><tr><th scope="row">A1</th><td>R1.2, D1.A</td></tr><tr><th scope="row">A2</th><td>R2.2, D2.A</td></tr><tr><th scope="row">GND</th><td>J1-, D1.K, D2.K</td></tr></tbody></table></section></div>

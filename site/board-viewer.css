@@ -1,0 +1,27 @@
+.pcb-viewer{margin-block:32px;padding:clamp(14px,3vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--white)}
+.pcb-viewer h2{font-size:clamp(1.65rem,4vw,2.55rem)}
+#pcb-behavior{max-width:75ch;color:var(--muted)}
+.pcb-controls,.pcb-buttons,.pcb-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pcb-controls{justify-content:space-between;margin:20px 0 12px}
+.pcb-viewer [hidden]{display:none}
+.pcb-buttons button,.pcb-net-link,.pcb-inspector select{font:inherit;min-height:40px;border:1px solid #a8c0bb;border-radius:8px;background:#fff;color:var(--ink);padding:6px 11px}
+.pcb-buttons button,.pcb-net-link{cursor:pointer}
+.pcb-buttons button[aria-pressed=true],.pcb-net-link[aria-pressed=true]{background:#16483f;color:#fff;border-color:#16483f}
+.pcb-viewer button:focus-visible{outline:3px solid #208669;outline-offset:3px}
+.pcb-workbench{display:grid;grid-template-columns:minmax(0,2fr) minmax(248px,1fr);gap:12px;align-items:start}
+.pcb-stage{min-width:0;background:#081e22;color:#e7f6f5;border-radius:12px;overflow:hidden}
+.pcb-stage canvas{display:block;width:100%;height:clamp(255px,40vw,510px);cursor:crosshair;background-image:radial-gradient(#305055 1px,transparent 1px);background-size:18px 18px}
+.pcb-caption{padding:12px 14px;border-top:1px solid #325052;font-size:.85rem}
+.pcb-caption p{margin:6px 0 0;color:#bfd7d5}
+.pcb-legend{column-gap:14px}
+.pcb-legend span::before{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;content:"";background:var(--copper)}
+.pcb-front{--copper:#72e7cb}.pcb-back{--copper:#f4af76}.pcb-highlight{--copper:#fff5ab}
+.pcb-inspector{min-width:0;background:#f4f8f7;border:1px solid var(--line);border-radius:12px;padding:14px}
+.pcb-inspector label{display:grid;gap:5px;font-weight:750;margin-bottom:10px}
+.pcb-inspector select{width:100%;font-weight:400}
+#pcb-trace,#pcb-footprint{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+#pcb-part-details{border-top:1px solid var(--line);padding-top:14px}
+#pcb-part-role{font-size:.94rem}
+.pcb-inspector td,.pcb-inspector th{padding:5px}
+.pcb-net-link{padding:5px 8px;min-height:34px;font-size:.86rem}
+@media(max-width:740px){.pcb-workbench{grid-template-columns:1fr}}
