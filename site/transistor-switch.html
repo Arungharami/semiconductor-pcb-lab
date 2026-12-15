@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual lab notebook for designing, milling, assembling and testing a single-sided 2N3904 PCB.">
+  <meta name="robots" content="noindex">
+  <title>Semiconductor PCB Lab · Transistor Switch</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script defer src="./lab.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap header"><a class="brand" href="/"><span class="mark" aria-hidden="true">⌗</span> Semiconductor PCB Lab</a><nav aria-label="Main"><a href="#design">Design</a><a href="#workflow">Workflow</a><a href="#files">Files</a></nav></div></header>
+  <main id="top" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Arun Kumar Gharami · Lab review draft</p>
+        <h1>Build a transistor<br>switch PCB.</h1>
+        <p class="lede">Start with a 2N3904 and one LED. Follow the signal from a KiCad schematic to a single layer of copper, then inspect, assemble and test the board.</p>
+        <p class="actions"><a class="button" href="#workflow">Explore the workflow</a><a class="text-link" href="#files">Get the design files ↓</a></p>
+      </div>
+      <figure class="hero-board">
+        <img src="./board-perspective.svg" width="660" height="450" alt="Isometric drawing of the single-sided board with copper traces and component footprints">
+        <figcaption><span>TRANSISTOR SWITCH · REV 0.1</span><span>40 × 32 mm</span></figcaption>
+      </figure>
+    </section>
+    <dl class="spec"><div><dt>Supply</dt><dd>5 V DC</dd></div><div><dt>Routing</dt><dd>Bottom copper</dd></div><div><dt>Holes</dt><dd>15 component holes</dd></div><div><dt>Verification</dt><dd>KiCad checks passed</dd></div></dl>
+
+    <section id="design" aria-labelledby="design-title">
+      <div class="section-head"><div><p class="eyebrow">Circuit &amp; layout</p><h2 id="design-title">Read the board</h2></div><p>With the J2 shunt fitted, base current turns Q1 on and lights D1. Remove the shunt and R3 pulls the base to ground.</p></div>
+      <fieldset class="design-view">
+        <legend>Drawing view</legend>
+        <input type="radio" name="view" id="schematic" checked><label for="schematic">Schematic</label>
+        <input type="radio" name="view" id="components"><label for="components">Component side</label>
+        <input type="radio" name="view" id="copper"><label for="copper">Copper side</label>
+        <figure class="view schematic"><img src="./schematic.png" alt="Schematic with J1 power, J2 enable, R2 base resistor, R3 pull-down, and R1 and D1 feeding the NPN collector"><figcaption>R1 limits LED current. R2 limits base current. R3 holds Q1 off with J2 open.</figcaption></figure>
+        <figure class="view components"><img src="./board-components.svg" alt="40 by 32 millimeter layout viewed from the component side, with bottom traces shown through the board"><figcaption>Look at the blank side during assembly. The illustration shows the bottom routes through the board for reference.</figcaption></figure>
+        <figure class="view copper"><img src="./board-copper.svg" alt="Mirrored underside layout with the pin 1 pads on the opposite side of the drawing from the component view"><figcaption>Look directly at the copper face during soldering. This mirrored drawing is a reference. Use the original Gerber and drill files in CAM.</figcaption></figure>
+      </fieldset>
+      <div class="details">
+        <article><h3>Parts</h3><table><thead><tr><th>Ref.</th><th>Part</th></tr></thead><tbody>
+          <tr><td>J1</td><td>2-position Phoenix MKDS 1,5/2-5.08 terminal</td></tr><tr><td>J2</td><td>2.54 mm two-pin header and removable shunt</td></tr><tr><td>R1–R3</td><td>470 Ω, 4.7 kΩ, 100 kΩ · ¼ W axial</td></tr><tr><td>D1</td><td>3 mm red LED · pad 1 cathode</td></tr><tr><td>Q1</td><td>onsemi 2N3904 TO-92 · pads 1/E, 2/B, 3/C</td></tr>
+        </tbody></table></article>
+        <article><h3>Expected bench results</h3><p>For a red LED near 2.0 V forward drop and Q1 near 0.2 V collector–emitter in saturation, the LED current estimate is <strong>(5 − 2.0 − 0.2) / 470 ≈ 6 mA</strong>.</p><table><thead><tr><th>J2</th><th>LED</th><th>Q1 collector</th></tr></thead><tbody><tr><td>Open</td><td>Off</td><td>Record reading if useful. LED path does not provide a firm pull-up.</td></tr><tr><td>Shunted</td><td>On</td><td>Expect a low voltage. Measure it and the drop across R1.</td></tr></tbody></table></article>
+      </div>
+    </section>
+
+    <section id="workflow" aria-labelledby="flow-title">
+      <div class="section-head"><div><p class="eyebrow">Design to bench</p><h2 id="flow-title">Six steps through the lab</h2></div><p>Use the illustrated steps for review. Use the lab’s S64 procedure and a trained operator for the first machine session.</p></div>
+      <div class="workflow">
+        <details open><summary><span>01</span> Draw the circuit</summary><div class="step"><div class="diagram"><b>5 V</b><i>→</i><b>R1 + LED</b><i>→</i><b>Q1 + GND</b></div><div><p>Open <code>hardware/transistor-switch.kicad_pro</code> in KiCad 10. Open its schematic, trace the LED path and verify the onsemi E–B–C pin mapping and the LED cathode. Run ERC. Measure the actual component leads and verify that the footprint pitch and holes fit.</p><p class="check">Checkpoint · ERC and pinout reviewed.</p></div></div></details>
+        <details open><summary><span>02</span> Place and route the board</summary><div class="step"><div class="diagram"><b>Place through-hole parts</b><i>↓</i><b>Route B.Cu</b><i>↓</i><b>Check Edge.Cuts</b></div><div><p>Use a 40 × 32 mm outline, 0.80 mm traces, at least 0.50 mm copper separation and 0.65 mm copper-to-edge clearance. Route every connection on B.Cu without vias. Run DRC with schematic parity. Populate the blank face and solder on the copper face.</p><p class="check">Checkpoint · DRC, connectivity and schematic parity pass.</p></div></div></details>
+        <details open><summary><span>03</span> Export and inspect CAM files</summary><div class="step"><div class="diagram"><b>B.Cu → Bottom copper</b><b>Edge.Cuts → Outline</b><b>Excellon → Unplated drills</b></div><div><p>Plot B.Cu and Edge.Cuts as Gerbers. Export metric Excellon with the same origin. In KiCad Gerber Viewer check the closed outline and 15 drill hits centered on pads. Import those three files into the installed CircuitPro PM version with the lab’s single-sided bottom-layer template.</p><p class="check">Checkpoint · All layers align at 40 × 32 mm. J1 pin 1 and D1 cathode match the expected physical orientation.</p></div></div></details>
+        <details open><summary><span>04</span> Plan and supervise the first cut</summary><div class="step"><div class="diagram"><b>Approved stock</b><i>↓</i><b>Scrap coupon</b><i>↓</i><b>Isolation · Drill · Outline last</b></div><div><p>Ask the operator to confirm the installed CircuitPro version, approved single-sided laminate and backing, hold-down, extraction, enclosure and tool inventory. Review the imported dimensions, drill list, mirroring and previews together. Confirm that CAM handles the bottom-side orientation once for all aligned layers. Validate isolation and hole fit on scrap before release. Let the operator choose tools, settings, origin and the program’s phase order, with the outline cut last.</p><p class="check">Checkpoint · Operator signs off on the CAM preview and coupon.</p></div></div></details>
+        <details open><summary><span>05</span> Inspect and assemble</summary><div class="step"><div class="diagram"><b>Inspect copper</b><i>↓</i><b>Check continuity</b><i>↓</i><b>Fit and solder</b></div><div><p>With the board off the machine and unpowered, check for burrs or copper bridges. Check continuity between pads on each expected net and isolation between adjacent nets, especially J1 +5 V and ground. Check actual hole fit. Fit resistors, LED, transistor and connectors from the component side. Confirm polarity and pinout before soldering.</p><p class="check">Checkpoint · No supply short. Polarity and joints inspected.</p></div></div></details>
+        <details open><summary><span>06</span> Power, measure and archive</summary><div class="step"><div class="diagram"><b>J2 open → LED off</b><b>J2 shunted → LED on</b><b>V across R1 ÷ 470 Ω</b></div><div><p>Start with J2 open and a current-limited 5 V bench supply set to about 20 mA. Confirm the LED is off. Switch power off, fit the shunt, then power on and confirm the LED lights. Record supply current, collector voltage and LED current estimated from the drop across R1. If current limit engages or the behavior differs, power off and check the orientation, solder joints and net continuity.</p><p class="check">Checkpoint · Save measurements, setup, photos and any changes under the board revision.</p></div></div></details>
+      </div>
+    </section>
+
+    <section id="equipment" aria-labelledby="equipment-title">
+      <div class="section-head"><div><p class="eyebrow">Equipment</p><h2 id="equipment-title">Two fabrication paths</h2></div></div>
+      <div class="details">
+        <article><h3>LPKF ProtoMat S64</h3><p>The S64 mills isolation around copper traces, drills holes and routes the outline. Use this route for the first through-hole board. Keep the enclosure and extraction in use per the lab procedure. Use the installed CircuitPro version and the manual for the S64.</p><p><a href="https://www.lpkfusa.com/products-technologies/pcb-prototyping-equipment/products/lpkf-protomat-s64">Manufacturer overview ↗</a> · <a href="https://highperformancerf.com/wp-content/uploads/2025/04/4566-manual-protomat-sx4-series-v2-0-en.pdf">S64/S104 manual ↗</a></p></article>
+        <article><h3>BotFactory and older machines</h3><p>The second photo shows the BotFactory brand. Verify the model on its nameplate. For each older machine record its model, software, working condition, approved materials, consumables, manual and operator. If the BotFactory is serviceable, start with a supported printed coupon and measure resistance and adhesion before adapting this through-hole design.</p><p><a href="https://engineering.nyu.edu/about/our-engineers/innovators/botfactory">BotFactory background ↗</a></p></article>
+      </div>
+    </section>
+
+    <section id="files" aria-labelledby="files-title">
+      <div class="section-head"><div><p class="eyebrow">Revision 0.1</p><h2 id="files-title">Files for lab review</h2></div><p>The first supervised milling, CircuitPro import and powered bench test are pending. Review the package with Professor Petrie before fabrication.</p></div>
+      <div class="file-list">
+        <a href="./downloads/transistor-switch-kit.zip" download><strong>KiCad &amp; CAM kit</strong><span>ZIP · editable design, artwork, drill data and log template ↓</span></a>
+        <a href="./downloads/transistor-switch-schematic.pdf"><strong>KiCad schematic</strong><span>PDF · reference circuit ↗</span></a>
+        <a href="./downloads/lab-log.md" download><strong>Lab record template</strong><span>Markdown · reuse for future boards ↓</span></a>
+      </div>
+      <p class="sources"><a href="https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf">onsemi 2N3904 datasheet</a> · <a href="https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html">KiCad 10 PCB Editor documentation</a></p>
+    </section>
+  </main>
+  <footer class="wrap">Semiconductor PCB Lab · Arun Kumar Gharami · Design for lab review</footer>
+</body>
+</html>

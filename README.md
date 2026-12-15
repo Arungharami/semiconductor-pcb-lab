@@ -27,3 +27,14 @@ Open the Gerber and drill files together in KiCad Gerber Viewer. For future boar
 ## Run the guide
 
 `python3 -m http.server 8000 --directory site` serves the guide at `http://localhost:8000`. Vercel uses the repository's `vercel.json` to publish the static `site` directory. The project contains no lab photos or student records.
+
+## PCB design library
+
+The homepage provides 20 single-sided and 20 double-sided KiCad design exercises
+and a supervised LPKF ProtoMat S64 workflow. Each lesson includes a parts list,
+pin connections, layout guidance, expected bench results, and a printable PDF.
+Only the transistor-switch starter includes a completed KiCad and CAM package.
+
+Edit the lesson content in `curriculum/boards.txt` and `curriculum/workflow.txt`.
+Run `python curriculum/build.py` with ReportLab installed to regenerate the
+static lessons and PDFs.
