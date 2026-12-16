@@ -15,6 +15,7 @@ import tempfile
 from uuid import NAMESPACE_URL, uuid5
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from devices import DEVICES, device, symbol_graphics
 import pcbnew as pcb
 
 HERE = Path(__file__).resolve().parent
@@ -151,7 +152,11 @@ def schematic(slug, title, parts):
     library, symbols = [], []
     font = "(font (size 1.27 1.27))"
     for index, part in enumerate(parts):
-        symbol_name = f"Lesson_{part.ref}"
+        model = device(part.value)
+        if model:
+            for i,label in enumerate(DEVICES[model][2].split(),1):
+                part.pins[str(i)] = label
+        symbol_name = f"{model or 'Lesson'}_{part.ref}"
         lib_id = f"Lesson:{symbol_name}"
         pins = sorted(part.pins, key=int)
         half = (len(pins) + 1) * 1.27
@@ -160,7 +165,7 @@ def schematic(slug, title, parts):
             f'(property "Reference" {quote(re.match("[A-Z]+", part.ref).group())} (at 2.54 {half+2.54} 0) (effects {font}))',
             f'(property "Value" {quote(symbol_name)} (at 2.54 {half+5.08} 0) (effects {font}))',
             f'(property "Footprint" {quote(part.footprint)} (at 0 0 0) (effects {font} (hide yes)))',
-            f'(symbol "{symbol_name}_0_1" (rectangle (start 0 {half}) (end 20.32 {-half}) (stroke (width 0.254) (type default)) (fill (type background))))',
+            f'(symbol "{symbol_name}_0_1" {symbol_graphics(part, half)})',
             f'(symbol "{symbol_name}_1_1"',
         ]
         x, y = 50.8 + (index % 4) * 91.44, 48.26 + (index // 4) * 68.58
@@ -201,7 +206,7 @@ def schematic(slug, title, parts):
 
 
 def segment(board, net, a, b, layer):
-    if a == b:
+    if math.dist(a,b) < 0.000001:
         return
     track = pcb.PCB_TRACK(board)
     track.SetStart(point_mm(*a))
@@ -289,19 +294,36 @@ def layout(slug, two, parts, seed):
     shape.SetLayer(pcb.Edge_Cuts)
     board.Add(shape)
     placement = list(parts)
-    if seed:
+    ic = next((p for p in parts if p.ref=="U1"),None)
+    positions = {}
+    if ic:
+        # Pin 8 or 14 is at the upper right of the DIP. Bypass the rail there.
+        positions = {"U1":(28,27), "J1":(6,8), "J2":(6,31), "J3":(6,53),
+                     "C1":(40,18), "R1":(52,28), "R2":(52,39), "R3":(19,56),
+                     "D1":(72,53), "RV1":(30,59), "SW1":(15,59), "C2":(14,28)}
+        if slug=="555-pulse-generator":
+            positions.update(C1=(16,33), C2=(47,48), C3=(40,18), R1=(51,26), R2=(51,36), J2=(6,48))
+        elif slug=="schmitt-rc-button":
+            positions.update(C2=(15,28), R1=(9,18), R2=(10,41), J2=(5,51), SW1=(45,59))
+        elif slug=="led-logic-and-indicator":
+            positions.update(R1=(11,19), R2=(10,47), R3=(51,49), J2=(5,30))
+        elif slug=="inverting-logic-probe":
+            positions.update(R1=(11,18),J3=(56,30))
+    elif seed:
         rng.shuffle(placement)
     for index, part in enumerate(placement):
         fp = load_footprint(part.footprint)
         fp.SetReference(part.ref)
         fp.SetValue(part.value)
-        fp.Reference().SetVisible(False)
+        fp.Reference().SetVisible(True)
         fp.Value().SetVisible(False)
         path = pcb.KIID_PATH()
         for identity in (root_id, key(slug, part.ref)):
             path.push_back(pcb.KIID(identity))
         fp.SetPath(path)
         origin = point_mm((11 + index % columns * 31)*spacing, (10 + index // columns * 31)*spacing)
+        if positions:
+            origin=point_mm(*(coordinate*spacing for coordinate in positions[part.ref]))
         fp.SetPosition(origin)
         board.Add(fp)
         if not two and part.ref.startswith("Q"):
@@ -332,6 +354,16 @@ def layout(slug, two, parts, seed):
         pins = locations[net]
         if len(pins) < 2:
             continue
+        if ic:
+            # Prefer a short chain from the bypass to the supply pin.
+            def rank(pin):
+                return (pin[2] != ("C3" if slug=="555-pulse-generator" else "C1"),pin[2]!="U1")
+            remaining=sorted(pins,key=rank)
+            pins=[remaining.pop(0)]
+            while remaining:
+                nxt=min(remaining,key=lambda item:math.dist(pins[-1][0],item[0]))
+                remaining.remove(nxt)
+                pins.append(nxt)
         if slug == "two-layer-registration-coupon" and net == "LOOP":
             pins.sort(key=lambda pin: ("TP1", "V1", "V2", "TP2").index(pin[2]))
         for subindex, (a, b) in enumerate(pairwise(pins)):
@@ -381,7 +413,7 @@ def project_file(slug):
 
 def package(number, slug, row, output):
     global GRID
-    GRID = 0.3175 if slug == "two-channel-mosfet-leds" else 0.635
+    GRID = 0.3175 if slug in {"two-channel-mosfet-leds","schmitt-rc-button"} else 0.635
     parts = parts_for(row)
     with tempfile.TemporaryDirectory(prefix=slug+"-") as tmp:
         working = Path(tmp)
@@ -409,7 +441,7 @@ def package(number, slug, row, output):
         if netlist.returncode:
             return f"Netlist export failed: {netlist.stderr}"
         last = ""
-        for seed in range(45):
+        for seed in range(12 if any(p.ref=="U1" for p in parts) else 45):
             board, issue = layout(slug, number > 20, parts, seed)
             if not board:
                 last = issue
