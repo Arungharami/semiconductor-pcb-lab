@@ -1,22 +1,44 @@
 const search = document.querySelector("#board-search");
-const track = document.querySelector("#board-track");
 const count = document.querySelector("#result-count");
 const cards = [...document.querySelectorAll("[data-board]")];
+const filters = [...document.querySelectorAll("[data-filter]")];
+const empty = document.querySelector("#empty");
+const params = new URLSearchParams(location.search);
+let track = filters.find(button => button.dataset.filter === params.get("layers"))?.dataset.filter || "all";
+search.value = params.get("q") || "";
 
 function updateResults() {
   const words = search.value.toLowerCase().trim().split(/\s+/);
   let visible = 0;
-
-  for (const card of cards) {
-    const matchesTrack = track.value === "all" || card.dataset.track === track.value;
-    const matchesSearch = words.every((word) => card.dataset.board.includes(word));
-    card.hidden = !(matchesTrack && matchesSearch);
-    visible += Number(!card.hidden);
+  for (const filter of filters) {
+    filter.setAttribute("aria-pressed", String(filter.dataset.filter === track));
   }
-
-  count.textContent = visible ? `${visible} of ${cards.length} designs` : "No designs match. Try a different search or layer filter.";
+  for (const card of cards) {
+    const matchesTrack = track === "all" || card.dataset.track === track;
+    card.hidden = !matchesTrack || !words.every(word => card.dataset.board.includes(word));
+    if (!card.hidden) visible++;
+  }
+  count.textContent = visible + (visible === 1 ? " design" : " designs");
+  empty.hidden = visible > 0;
+  const url = new URL(location.href);
+  if (track === "all") url.searchParams.delete("layers");
+  else url.searchParams.set("layers", track);
+  if (search.value) url.searchParams.set("q", search.value);
+  else url.searchParams.delete("q");
+  if (url.href !== location.href) history.replaceState(null, "", url);
 }
 
+for (const filter of filters) {
+  filter.addEventListener("click", () => {
+    track = filter.dataset.filter;
+    updateResults();
+  });
+}
+empty.querySelector("button").addEventListener("click", () => {
+  track = "all";
+  search.value = "";
+  updateResults();
+  search.focus();
+});
 search.addEventListener("input", updateResults);
-track.addEventListener("change", updateResults);
 updateResults();

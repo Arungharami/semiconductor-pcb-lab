@@ -1,5 +1,7 @@
 """Generate the static PCB catalog and matching PDF lessons. Requires ReportLab."""
 import re
+import json
+from preview import generate
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -92,9 +94,9 @@ def page(title, body, script=""):
 <meta name="robots" content="noindex">
 <title>{escape(title)} · Semiconductor PCB Lab</title>
 <link rel="stylesheet" href="/catalog.css">{script}</head>
-<body><header class="top"><div class="wrap nav"><a class="brand" href="/">Semiconductor PCB Lab</a>
-<nav aria-label="Main"><a href="/#designs">Designs</a><a href="/workflow.html">A–Z workflow</a>
-<a href="/transistor-switch.html">KiCad starter kit</a></nav></div></header>
+<body><header class="top"><div class="wrap nav"><a class="brand" href="/"><i class="chip" aria-hidden="true"></i>Semiconductor PCB Lab</a>
+<nav aria-label="Main"><a href="/#designs">Design library</a><a href="/workflow.html">Build guide</a>
+<a href="/transistor-switch.html">Starter lab</a></nav></div></header>
 {body}<footer><div class="wrap">Semiconductor PCB Lab · LPKF ProtoMat S64 &amp; KiCad</div></footer></body></html>"""
 
 
@@ -110,34 +112,45 @@ def references():
 
 
 def card(board):
+    data = json.loads((SITE / "board-data" / f"{board.slug}.json").read_text())
     index = f"{board.name} {board.goal} {board.parts}".lower()
-    css = " two" if board.two_layers else ""
+    lesson_url = f"/boards/{board.slug}.html"
     return f"""<article class="card" data-board="{escape(index, quote=True)}" data-track="{board.track}">
-<span class="tag{css}">{board.layer_label}</span>
-<h3><a href="/boards/{board.slug}.html">{escape(board.name)}</a></h3><p>{escape(board.goal)}</p>
-<div class="actions"><a href="/boards/{board.slug}.html">Open lesson</a>
-<a href="{board.kicad}" download aria-label="Download {escape(board.name, quote=True)} KiCad project">KiCad ZIP</a>
-<a class="button" href="/downloads/boards/{board.slug}.pdf" download aria-label="Download {escape(board.name, quote=True)} PDF">Download PDF</a></div>
+<a href="{lesson_url}" class="card-main">
+<div class="preview"><img src="/previews/{board.slug}.svg" alt="" loading="lazy" width="320" height="204">
+<span class="tag {board.track}">{board.layer_label}</span></div>
+<div class="card-copy"><h3>{escape(board.name)}</h3><p>{escape(board.goal)}</p>
+<small>{len(data["parts"])} components &nbsp; · &nbsp; {len(board.nets)} nets</small></div></a>
+<div class="card-actions"><a class="open" href="{lesson_url}">Open board <span aria-hidden="true">↗</span></a>
+<a href="{board.kicad}" download aria-label="Download {escape(board.name, quote=True)} KiCad ZIP">KiCad ZIP</a>
+<a href="/downloads/boards/{board.slug}.pdf" download aria-label="Download {escape(board.name, quote=True)} PDF">PDF</a></div>
 </article>"""
 
 
 def home():
     cards = "".join(card(board) for board in BOARDS)
-    return page("40 PCB designs", f"""<main>
-<section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Beginner PCB design and fabrication</p>
-<h1>Build your first PCB.</h1>
-<p>Work through 20 single-sided and 20 double-sided designs. Explore actual KiCad boards, trace each connection, and see what to measure on the bench.</p>
-<div class="actions"><a class="button" href="#designs">Browse 40 designs</a><a href="/workflow.html">Start with the A–Z workflow</a></div></div>
-<figure class="stack" aria-label="Layer comparison">
-<div><strong>Top copper · F.Cu</strong><span>Double-sided only</span></div>
-<div><strong>Laminate</strong><span>Insulating core</span></div>
-<div><strong>Bottom copper · B.Cu</strong><span>Both tracks</span></div>
-<figcaption>On a double-sided milled board, a wire stitch can connect copper on the two faces.</figcaption></figure>
-</div></section>
-<section class="wrap section" id="designs"><h2>PCB design library</h2><p class="lead">{LIBRARY_NOTE}</p>
-<div class="filters" role="search" aria-label="Filter PCB designs"><label>Search designs<input id="board-search" type="search" placeholder="Try LED, 555, UART or sensor"></label>
-<label>Copper layers<select id="board-track"><option value="all">All designs</option><option value="single">Single-sided</option><option value="double">Double-sided</option></select></label></div>
-<p id="result-count" role="status">40 designs</p><div class="grid">{cards}</div>
+    return page("PCB design studio", f"""<main class="wrap">
+<section class="hero"><div class="intro-copy">
+<p class="kicker">Interactive electronics lab</p>
+<h1>PCB design studio</h1>
+<p>Explore 40 KiCad boards. Trace connections, learn what each part does, and try your own layout.</p>
+<div class="actions"><a class="button" href="/boards/2n3904-transistor-switch.html">Open starter board <span aria-hidden="true">↗</span></a>
+<a class="ghost" href="/workflow.html">Build guide</a></div></div>
+<a class="featured" href="/boards/2n3904-transistor-switch.html" aria-label="Explore the transistor switch">
+<img src="/previews/2n3904-transistor-switch.svg" width="480" height="350" alt="Assembled transistor switch illustration">
+<span>2N3904 transistor switch &nbsp;·&nbsp; 40 × 32 mm</span></a></section>
+<section id="designs" class="section"><div class="library-head"><h2>Design library</h2>
+<div class="filters" role="search" aria-label="Filter PCB designs">
+<label class="search"><input id="board-search" aria-label="Search designs and parts" type="search" placeholder="Search boards or components"></label>
+</div></div>
+<div class="toolbar"><div class="switch" role="group" aria-label="Copper layers">
+<button type="button" data-filter="all" aria-pressed="true">All boards</button>
+<button type="button" data-filter="single" aria-pressed="false">Single-sided</button>
+<button type="button" data-filter="double" aria-pressed="false">Double-sided</button>
+</div><span id="result-count" role="status">40 designs</span></div>
+<div id="empty" hidden><h3>No matching boards</h3><button type="button" class="button">Clear filters</button></div>
+<div class="grid">{cards}</div>
+<p class="fine">Illustrations show component placement and routing. Verify footprints and machining settings with your lab operator before fabrication. Physical testing is pending.</p>
 </section></main>""", '<script defer src="/catalog.js"></script>')
 
 
@@ -158,13 +171,15 @@ def workflow_page():
 
 def board_viewer(board):
     return f"""<section class="pcb-viewer" data-pcb="{board.slug}" aria-labelledby="pcb-heading">
-<h2 id="pcb-heading">Explore the board</h2>
+<h2 id="pcb-heading">Board explorer</h2>
 <p id="pcb-behavior">Select a part to see what it does and how it connects.</p>
 <div class="pcb-controls" id="pcb-controls" hidden>
 <div class="pcb-buttons" role="group" aria-label="Board view">
-<button type="button" data-layer="assembly" aria-pressed="true">Assembly</button>
+<button type="button" data-layer="assembly" aria-pressed="true">Layout</button>
+<button type="button" data-layer="preview" aria-pressed="false">Illustration</button>
 <button type="button" data-layer="front" aria-pressed="false">Front copper</button>
 <button type="button" data-layer="back" aria-pressed="false">Back copper</button>
+<button type="button" data-layer="edit" aria-pressed="false">Redesign</button>
 </div>
 <div class="pcb-buttons" role="group" aria-label="Zoom">
 <button type="button" data-zoom="-0.35" aria-label="Zoom out">−</button>
@@ -174,12 +189,22 @@ def board_viewer(board):
 </div>
 <div class="pcb-workbench">
 <div class="pcb-stage">
+<img class="board-art" src="/previews/{board.slug}.svg" alt="Illustration of the original component placement" hidden>
 <canvas role="img" aria-label="KiCad board layout. Use the component and net menus to inspect it without the drawing.">The parts list and connection schedule follow this viewer.</canvas>
 <div class="pcb-caption"><div class="pcb-legend" aria-label="Copper colors">
 <span class="pcb-front">Front copper</span><span class="pcb-back">Back copper</span><span class="pcb-highlight">Selected net</span>
 </div><p id="pcb-status">Loading the KiCad layout…</p></div>
 </div>
 <div class="pcb-inspector">
+<section id="edit-tools" hidden><h3>Redesign placement</h3>
+<p>Drag a component or select it below and use the arrows. Each step moves it 0.5 mm.</p>
+<div class="nudge" role="group" aria-label="Move selected component">
+<button data-move="-1,0" aria-label="Move left">←</button><button data-move="0,-1" aria-label="Move up">↑</button>
+<button data-move="0,1" aria-label="Move down">↓</button><button data-move="1,0" aria-label="Move right">→</button></div>
+<div class="edit-actions"><button id="undo" disabled>Undo</button><button id="reset" disabled>Reset</button></div>
+<p id="edit-message" role="status"></p>
+<button id="export" class="button" disabled>Download PCB draft</button>
+<p>Drafts keep pad connections and remove copper tracks. Save in a copy of the KiCad project, reroute, then run DRC. Changes last until you leave this page.</p></section>
 <label>Component<select id="pcb-part" aria-controls="pcb-part-details" aria-label="Select component"><option>Loading…</option></select></label>
 <label>Connection<select id="pcb-net" aria-describedby="pcb-trace" aria-label="Select net"><option>Loading…</option></select></label>
 <p id="pcb-trace" role="status"></p>
@@ -198,19 +223,18 @@ def lesson(board):
         kit = '<a href="/transistor-switch.html">Open illustrated starter lab</a>'
     return page(board.name, f"""<main class="wrap section">
 <a href="/#designs">← All PCB designs</a>
-<div class="actions"><span class="tag{' two' if board.two_layers else ''}">{board.layer_label}</span></div>
-<h1>{escape(board.name)}</h1><p class="lead">{escape(board.goal)}</p>
-<p>{escape(board.status)}</p>
-<div class="actions"><a class="button" href="{board.kicad}" download>Download KiCad ZIP</a>
-<a href="/downloads/boards/{board.slug}.pdf" download>Download lesson PDF</a>{kit}</div>
+<div class="lesson-head"><div><p class="kicker">{board.layer_label}</p>
+<h1>{escape(board.name)}</h1><p class="lead">{escape(board.goal)}</p></div>
+<div class="actions"><a class="button" id="project-zip" href="{board.kicad}" download>KiCad ZIP ↓</a>
+<a class="ghost" href="/downloads/boards/{board.slug}.pdf" download>PDF ↓</a>{kit}</div></div>
 {board_viewer(board)}
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul>{parts}</ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody>{nets}</tbody></table></section></div>
 <div class="details-grid"><section class="panel"><h2>Plan the layout</h2><p>{escape(board.layout)}</p><p>{escape(board.cam)}</p></section>
 <section class="panel"><h2>Test the board</h2><p>{escape(board.test)}</p></section></div>
-<h2>Build it step by step</h2>{steps()}{references()}</main>""",
-    '<link rel="stylesheet" href="/board-viewer.css"><script defer src="/board-viewer.js"></script>')
+<h2>Build it step by step</h2><p class="fine">{escape(board.status)} Unzip the package and open its .kicad_pro file in KiCad 10.</p>{steps()}{references()}</main>""",
+    '<link rel="stylesheet" href="/board-viewer.css"><script defer src="/placement.js"></script><script defer src="/board-viewer.js"></script>')
 
 
 def paragraph(text, style="body"):
@@ -264,6 +288,7 @@ def main():
     assert len(BOARDS) == len({board.slug for board in BOARDS}) == 40
     for folder in (SITE / "boards", SITE / "downloads" / "boards"):
         folder.mkdir(parents=True, exist_ok=True)
+    generate(BOARDS)
     (SITE / "index.html").write_text(home())
     (SITE / "workflow.html").write_text(workflow_page())
     for board in BOARDS:
