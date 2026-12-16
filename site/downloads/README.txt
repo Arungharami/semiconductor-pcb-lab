@@ -1,4 +1,2 @@
-KiCad & CAM kit · Transistor Switch 0.1
-Open hardware/transistor-switch.kicad_pro in KiCad 10.
-Read hardware/cam/README.md before reviewing the files in CircuitPro.
-Use docs/lab-log.md to record setup and measurements.
+Extract a board ZIP and open START-HERE.txt for the KiCad project, layout PDF and CircuitPro PM file map.
+The cam/ folder is specific to the routed board supplied with that kit.

@@ -44,7 +44,7 @@ def relative(position, origin):
 
 
 def short_net(item):
-    return item.GetNetname().lstrip("/") if item.GetNetCode() > 0 else ""
+    return item.GetNetname().lstrip("/") if item.GetNetCode() > 0 and not item.GetNetname().startswith("unconnected-") else ""
 
 
 def behavior_data():

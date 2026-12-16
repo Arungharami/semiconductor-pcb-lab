@@ -34,8 +34,9 @@ The homepage provides 20 single-sided and 20 double-sided KiCad design exercises
 and a supervised LPKF ProtoMat S64 workflow. Each lesson includes a parts list,
 pin connections, layout guidance, expected bench results, and a printable PDF.
 Every lesson also links to an editable KiCad 10 project with a routed PCB.
-The starter includes CAM files. The other packages include rule-check reports
-and require lab review before machining. Rebuild them with KiCad 10 installed,
+All 40 build kits include the original routed KiCad project, a START-HERE file,
+layout sheets, a schematic, rule-check reports and a cam/ directory with
+Gerber copper, outline and metric Excellon data for operator review. Rebuild them with KiCad 10 installed,
 including the standard footprint libraries and the `pcbnew` Python module.
 
 ```sh
@@ -43,7 +44,7 @@ including the standard footprint libraries and the `pcbnew` Python module.
 ```
 
 Edit the lesson content in `curriculum/boards.txt` and `curriculum/workflow.txt`.
-Run `python curriculum/build.py` with ReportLab installed to regenerate the
+Run `python curriculum/build.py` with ReportLab, PyMuPDF and KiCad CLI 10 installed to regenerate the
 static lessons and PDFs.
 
 ## Interactive PCB viewer

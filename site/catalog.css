@@ -135,3 +135,26 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 }
 @media(max-width:660px){.grid{grid-template-columns:1fr}.card-actions{gap:14px}.brand{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kit-hint{font-size:.96rem;color:var(--muted);max-width:78ch;margin:14px 0}
+.fabricate{padding:26px 0 12px;scroll-margin-top:8px}
+.fabricate .lesson-head{margin:0 0 14px}
+.fabricate>p{max-width:83ch;color:var(--muted)}
+.fab-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:20px;align-items:start;margin-top:22px}
+.fab-grid p,.fab-grid table,.fab-grid li{font-size:.92rem;overflow-wrap:anywhere}
+.fab-grid code{font-size:.86rem;background:#eef4f5;padding:4px;border-radius:4px}
+.fab-grid .fab-size{color:var(--green);font-size:1.03rem;font-weight:650}
+.check-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.check-title output{color:var(--green);font-weight:700}
+.fab-grid progress{width:100%;height:9px;accent-color:var(--green);margin:14px 0}
+.fab-grid ol{list-style:none;padding:0;margin:0}
+.fab-grid li{border-bottom:1px solid var(--line)}
+.fab-grid label{display:flex;align-items:flex-start;gap:12px;padding:13px 0;cursor:pointer;color:var(--muted)}
+.fab-grid input{margin:2px 0;width:19px;height:19px;flex:none;accent-color:var(--green)}
+.fab-grid label strong{display:block;font-size:1rem;color:var(--ink);margin-bottom:3px}
+.fab-grid input:checked+span strong{color:var(--green)}
+.fab-grid .save-state{font-size:.82rem;color:var(--muted);margin:14px 0 5px}
+.clear-checks{background:none;border:0;text-decoration:underline;padding:6px 0;color:var(--green);font-size:.87rem}
+.quick-start{padding-inline-start:22px;max-width:75ch}
+.quick-start li{padding:6px}
+.from-scratch{margin-top:36px}
+@media(max-width:850px){.fab-grid{grid-template-columns:1fr}.fab-grid .panel{padding:16px}}

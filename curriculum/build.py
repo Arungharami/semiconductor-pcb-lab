@@ -6,27 +6,15 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Table, TableStyle
+from tempfile import TemporaryDirectory
+from fabrication import (dimensions, drill_summary, export_all, holes, instructions,
+                         layer_map, pcb_handoff, read_data, write_package)
+from print_guide import guide
 
 SOURCE = Path(__file__).resolve().parent
 SITE = SOURCE.parent / "site"
 LPKF = "https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protomat-s64"
 KICAD = "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html"
-LIBRARY_NOTE = (
-    "Every lesson includes an editable KiCad project and a printable PDF. "
-    "Lab fabrication and powered bench validation are pending."
-)
-STYLES = {
-    "title": ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=26, leading=29, spaceAfter=10, textColor=colors.HexColor("#0c272b")),
-    "section": ParagraphStyle("section", fontName="Helvetica-Bold", fontSize=13, leading=16, spaceBefore=12, spaceAfter=4, textColor=colors.HexColor("#125c49")),
-    "body": ParagraphStyle("body", fontName="Helvetica", fontSize=10, leading=14, spaceAfter=6, alignment=TA_LEFT),
-    "cell": ParagraphStyle("cell", fontName="Helvetica", fontSize=9, leading=12),
-}
-
-
 @dataclass(frozen=True)
 class Board:
     number: int
@@ -63,7 +51,7 @@ class Board:
     def cam(self):
         if self.two_layers:
             return "F.Cu + B.Cu + Edge.Cuts + Excellon. Check top-to-bottom registration and continuity across each layer transition."
-        return "B.Cu + Edge.Cuts + Excellon. Mount through-hole parts on the blank face and solder on the copper face."
+        return "B.Cu + Edge.Cuts + Excellon. Fit through-hole parts from the blank face and any surface-mount parts on the copper face."
 
     @property
     def nets(self):
@@ -73,7 +61,7 @@ class Board:
     def status(self):
         if self.number == 1:
             return "KiCad and CAM kit available. KiCad checks passed. Supervised fabrication and bench validation are pending."
-        return "Editable KiCad schematic and routed PCB available. Review part fit and obtain operator approval before fabrication."
+        return "KiCad layout and CAM files checked digitally. Supervised machining and physical testing are pending."
 
 
 def records(filename):
@@ -122,7 +110,7 @@ def card(board):
 <div class="card-copy"><h3>{escape(board.name)}</h3><p>{escape(board.goal)}</p>
 <small>{len(data["parts"])} components &nbsp; · &nbsp; {len(board.nets)} nets</small></div></a>
 <div class="card-actions"><a class="open" href="{lesson_url}">Open board <span aria-hidden="true">↗</span></a>
-<a href="{board.kicad}" download aria-label="Download {escape(board.name, quote=True)} KiCad ZIP">KiCad ZIP</a>
+<a href="{board.kicad}" download aria-label="Download {escape(board.name, quote=True)} KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/{board.slug}.pdf" download aria-label="Download {escape(board.name, quote=True)} PDF">PDF</a></div>
 </article>"""
 
@@ -133,9 +121,9 @@ def home():
 <section class="hero"><div class="intro-copy">
 <p class="kicker">Interactive electronics lab</p>
 <h1>PCB design studio</h1>
-<p>Explore 40 KiCad boards. Trace connections, learn what each part does, and try your own layout.</p>
+<p>Choose a board, inspect the layout and download a complete KiCad kit for your supervised ProtoMat S64 session.</p>
 <div class="actions"><a class="button" href="/boards/2n3904-transistor-switch.html">Open starter board <span aria-hidden="true">↗</span></a>
-<a class="ghost" href="/workflow.html">Build guide</a></div></div>
+<a class="ghost" href="/workflow.html">How to make a PCB</a></div></div>
 <a class="featured" href="/boards/2n3904-transistor-switch.html" aria-label="Explore the transistor switch">
 <img src="/previews/2n3904-transistor-switch.svg" width="480" height="350" alt="Assembled transistor switch illustration">
 <span>2N3904 transistor switch &nbsp;·&nbsp; 40 × 32 mm</span></a></section>
@@ -143,6 +131,7 @@ def home():
 <div class="filters" role="search" aria-label="Filter PCB designs">
 <label class="search"><input id="board-search" aria-label="Search designs and parts" type="search" placeholder="Search boards or components"></label>
 </div></div>
+<p class="kit-hint">Each build kit includes the editable KiCad project, a printable layout guide and the copper, outline and drill files for CircuitPro PM.</p>
 <div class="toolbar"><div class="switch" role="group" aria-label="Copper layers">
 <button type="button" data-filter="all" aria-pressed="true">All boards</button>
 <button type="button" data-filter="single" aria-pressed="false">Single-sided</button>
@@ -164,12 +153,22 @@ def workflow_page():
 <a href="/boards/2n3904-transistor-switch.html">Open the starter lesson</a></section>
 <section class="panel"><h2>Double-sided</h2><p>Export both copper layers, the outline and drill data. Prove flip registration on a coupon and plan how each connection crosses between layers.</p>
 <a href="/boards/two-layer-registration-coupon.html">Open the registration coupon</a></section></div>
-<h2>From schematic to bench</h2>{steps()}
+<h2>Use a finished layout</h2>
+<ol class="quick-start">
+<li><strong>Choose your board.</strong> Download its build kit and extract the ZIP. Open START-HERE.txt for the correct KiCad project and file map.</li>
+<li><strong>Check the physical parts.</strong> Open Build-guide.pdf. Print the fit sheet at 100%, measure its 20 mm bar, and compare pin spacing with your parts.</li>
+<li><strong>Prepare the S64 job.</strong> Take the full kit to the operator. Import the files in cam/ into the installed CircuitPro PM template. Compare the overlay with the drawings before the scrap trial.</li>
+<li><strong>Finish the board.</strong> Follow the checklist for your board through machining, inspection, assembly and testing. Keep a record of measurements.</li>
+</ol>
+<a class="button" href="/#designs">Choose a build kit</a>
+<h2 class="from-scratch">Design or modify a board</h2>
+<p>If you move any part, reroute the PCB in KiCad, rerun electrical and design checks and regenerate the manufacturing files. The kit’s cam/ folder matches only the original layout.</p>{steps()}
 <div class="note">Machine setup and machining require a trained lab operator using the installed CircuitPro version and the local lab procedure.</div>
 {references()}</main>""")
 
 
 def board_viewer(board):
+    front_button = '<button type="button" data-layer="front" aria-pressed="false">Front copper</button>' if board.two_layers else ''
     return f"""<section class="pcb-viewer" data-pcb="{board.slug}" aria-labelledby="pcb-heading">
 <h2 id="pcb-heading">Board explorer</h2>
 <p id="pcb-behavior">Select a part to see what it does and how it connects.</p>
@@ -177,8 +176,9 @@ def board_viewer(board):
 <div class="pcb-buttons" role="group" aria-label="Board view">
 <button type="button" data-layer="assembly" aria-pressed="true">Layout</button>
 <button type="button" data-layer="preview" aria-pressed="false">Illustration</button>
-<button type="button" data-layer="front" aria-pressed="false">Front copper</button>
+{front_button}
 <button type="button" data-layer="back" aria-pressed="false">Back copper</button>
+<button type="button" data-layer="drills" aria-pressed="false">Drill map</button>
 <button type="button" data-layer="edit" aria-pressed="false">Redesign</button>
 </div>
 <div class="pcb-buttons" role="group" aria-label="Zoom">
@@ -204,7 +204,7 @@ def board_viewer(board):
 <div class="edit-actions"><button id="undo" disabled>Undo</button><button id="reset" disabled>Reset</button></div>
 <p id="edit-message" role="status"></p>
 <button id="export" class="button" disabled>Download PCB draft</button>
-<p>Drafts keep pad connections and remove copper tracks. Save in a copy of the KiCad project, reroute, then run DRC. Changes last until you leave this page.</p></section>
+<p>Drafts keep pad connections and remove copper tracks. Save in a copy of the KiCad project, reroute, then run DRC. Export new Gerbers and drills for this draft. The build kit matches the original layout. Changes last until you leave this page.</p></section>
 <label>Component<select id="pcb-part" aria-controls="pcb-part-details" aria-label="Select component"><option>Loading…</option></select></label>
 <label>Connection<select id="pcb-net" aria-describedby="pcb-trace" aria-label="Select net"><option>Loading…</option></select></label>
 <p id="pcb-trace" role="status"></p>
@@ -213,6 +213,37 @@ def board_viewer(board):
 <table id="pcb-pin-table" hidden><thead><tr><th scope="col">Pad</th><th scope="col">Net</th></tr></thead><tbody id="pcb-pins"></tbody></table>
 </div></div>
 </div></section>"""
+
+
+def fabrication_panel(board):
+    data = read_data(board)
+    layer_rows = ''.join(f'<tr><td><code>{name}</code></td><td>{role}</td></tr>' for name, role in layer_map(board))
+    tasks = ''.join(
+        f'<li><label><input type="checkbox"><span><strong>{index}. {title}</strong>{escape(body)}</span></label></li>'
+        for index,(title,body) in enumerate(instructions(board,data),1)
+    )
+    face = ''
+    if board.two_layers:
+        contacts=pcb_handoff(data)
+        face=f'<p><strong>Top-side contacts to inspect</strong><br>{escape(contacts)}. Check access on both faces before fitting headers or sockets. A drilled hole alone cannot join the copper layers.</p>'
+    if board.slug == 'push-button-mosfet-switch':
+        face='<p><strong>Back-mounted part</strong><br>Fit Q1 on the copper face. Have the operator check the fine SOT-23 pad spacing on scrap first.</p>'
+    return f"""<section id="fabricate" class="fabricate" aria-labelledby="fab-title">
+<div class="lesson-head"><div><p class="kicker">LPKF ProtoMat S64</p><h2 id="fab-title">Make this board</h2></div>
+<div class="actions"><a class="button" href="{board.kicad}" download>Download build kit ↓</a>
+<a class="ghost" href="/downloads/boards/{board.slug}.pdf" target="_blank" rel="noopener">View layout PDF ↗</a></div></div>
+<p>Extract the ZIP and read <strong>START-HERE.txt</strong>. Print the fit sheet in <strong>Build-guide.pdf</strong> at actual size. Use the <strong>cam/</strong> folder for the original routed board.</p>
+<div class="fab-grid"><div><section class="panel">
+<h3>Check the import</h3><p class="fab-size">{dimensions(data)} · {sum(holes(data).values())} holes</p>
+<table><thead><tr><th>File in cam/</th><th>CircuitPro layer</th></tr></thead><tbody>{layer_rows}</tbody></table>
+<p><strong>Drill sizes and counts</strong><br>{drill_summary(data)}</p>
+<p>Use metric units and one shared origin. Compare the overlay with the layout PDF. Apply the machine’s orientation step only once.</p>
+{face}
+<p class="fine">Operator review and a scrap trial come before machining. If you change the layout, export new CAM files from KiCad.</p>
+</section></div>
+<section class="panel" data-checklist="{board.slug}"><div class="check-title"><h3>Build checklist</h3><output aria-live="polite">0 / 8</output></div>
+<progress max="8" value="0" aria-label="Build checklist completion"></progress>
+<ol>{tasks}</ol><p class="save-state"></p><button type="button" class="clear-checks">Clear checklist</button></section></div></section>"""
 
 
 def lesson(board):
@@ -225,75 +256,35 @@ def lesson(board):
 <a href="/#designs">← All PCB designs</a>
 <div class="lesson-head"><div><p class="kicker">{board.layer_label}</p>
 <h1>{escape(board.name)}</h1><p class="lead">{escape(board.goal)}</p></div>
-<div class="actions"><a class="button" id="project-zip" href="{board.kicad}" download>KiCad ZIP ↓</a>
-<a class="ghost" href="/downloads/boards/{board.slug}.pdf" download>PDF ↓</a>{kit}</div></div>
+<div class="actions"><a class="button" id="project-zip" href="{board.kicad}" download>KiCad + CAM ZIP ↓</a>
+<a class="ghost" href="/downloads/boards/{board.slug}.pdf" download>Layout PDF ↓</a><a class="ghost" href="#fabricate">Make this board ↓</a>{kit}</div></div>
 {board_viewer(board)}
+{fabrication_panel(board)}
 <div class="details-grid"><section class="panel"><h2>Parts list</h2><ul>{parts}</ul></section>
 <section class="panel"><h2>Connection schedule</h2><p>Join all pins on each row into one net.</p>
 <table><thead><tr><th scope="col">Net</th><th scope="col">Pins to connect</th></tr></thead><tbody>{nets}</tbody></table></section></div>
 <div class="details-grid"><section class="panel"><h2>Plan the layout</h2><p>{escape(board.layout)}</p><p>{escape(board.cam)}</p></section>
 <section class="panel"><h2>Test the board</h2><p>{escape(board.test)}</p></section></div>
-<h2>Build it step by step</h2><p class="fine">{escape(board.status)} Unzip the package and open its .kicad_pro file in KiCad 10.</p>{steps()}{references()}</main>""",
-    '<link rel="stylesheet" href="/board-viewer.css"><script defer src="/placement.js"></script><script defer src="/board-viewer.js"></script>')
+<h2>Design your own version</h2><p class="fine">{escape(board.status)} Unzip the package and open its .kicad_pro file in KiCad 10.</p>{steps()}{references()}</main>""",
+    '<link rel="stylesheet" href="/board-viewer.css"><script defer src="/checklist.js"></script><script defer src="/placement.js"></script><script defer src="/board-viewer.js"></script>')
 
 
-def paragraph(text, style="body"):
-    return Paragraph(escape(text), STYLES[style])
-
-
-def pdf(board):
-    path = SITE / "downloads" / "boards" / f"{board.slug}.pdf"
-    document = SimpleDocTemplate(str(path), pagesize=(612, 792), rightMargin=45,
-        leftMargin=45, topMargin=39, bottomMargin=42, title=board.name,
-        author="Semiconductor PCB Lab", invariant=True)
-    table = Table(
-        [[paragraph("Net", "cell"), paragraph("Pins to connect", "cell")]]
-        + [[paragraph(net, "cell"), paragraph(pins, "cell")] for net, pins in board.nets],
-        colWidths=[115, 407], repeatRows=1,
-    )
-    table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#d7efe6")),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f1f7f5")]),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-    ]))
-    sections = [
-        paragraph(f"SEMICONDUCTOR PCB LAB  /  {board.layer_label.upper()}"),
-        paragraph(board.name, "title"), paragraph(board.goal), paragraph(board.status),
-    ]
-    project_url = f"https://semiconductor-pcb-design.vercel.app{board.kicad}"
-    sections.append(Paragraph(f'<link href="{project_url}" color="#125c49">Download the KiCad project ZIP</link>', STYLES["body"]))
-    sections += [
-        paragraph("Parts list", "section"), paragraph(board.parts),
-        paragraph("Connection schedule", "section"), paragraph("Join all pins on each row into one net."), table,
-        paragraph("Placement, routing and CAM", "section"), paragraph(board.layout), paragraph(board.cam),
-        paragraph("Expected bench results", "section"), paragraph(board.test),
-        PageBreak(), paragraph("A–Z fabrication workflow", "title"),
-    ]
-    for number, (title, body) in enumerate(WORKFLOW, 1):
-        sections.append(Paragraph(f"<b>{number}. {escape(title)}.</b> {escape(body)}", STYLES["body"]))
-    sections.append(Paragraph(f'<link href="{LPKF}" color="#125c49">LPKF ProtoMat S64 overview</link> &nbsp;·&nbsp; <link href="{KICAD}" color="#125c49">KiCad PCB Editor documentation</link>', STYLES["body"]))
-
-    def footer(canvas, doc):
-        canvas.setStrokeColor(colors.HexColor("#d7e2df"))
-        canvas.line(45, 33, 567, 33)
-        canvas.setFont("Helvetica", 9)
-        canvas.setFillColor(colors.HexColor("#4c6368"))
-        canvas.drawString(45, 20, board.name)
-        canvas.drawRightString(567, 20, str(doc.page))
-
-    document.build(sections, onFirstPage=footer, onLaterPages=footer)
-
-
-def main():
-    assert len(BOARDS) == len({board.slug for board in BOARDS}) == 40
-    for folder in (SITE / "boards", SITE / "downloads" / "boards"):
-        folder.mkdir(parents=True, exist_ok=True)
+def build_site():
     generate(BOARDS)
     (SITE / "index.html").write_text(home())
     (SITE / "workflow.html").write_text(workflow_page())
     for board in BOARDS:
         (SITE / "boards" / f"{board.slug}.html").write_text(lesson(board))
-        pdf(board)
+
+
+def main():
+    assert len(BOARDS) == len({board.slug for board in BOARDS}) == 40
+    with TemporaryDirectory() as tmp:
+        export_all(BOARDS,Path(tmp))
+        for board in BOARDS:
+            folder=Path(tmp)/board.slug
+            write_package(board,folder,guide(board,folder))
+    build_site()
 
 
 if __name__ == "__main__":

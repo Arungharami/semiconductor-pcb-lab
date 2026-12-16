@@ -193,7 +193,7 @@ function useLayer(value) {
   canvas.hidden = preview;
   illustration.hidden = !preview;
   viewer.querySelector(".pcb-stage").classList.toggle("editing", editing);
-  viewer.querySelector(".pcb-legend").hidden = preview || editing;
+  viewer.querySelector(".pcb-legend").hidden = preview || editing || layer === "drills";
   viewer.querySelector("#edit-tools").hidden = !editing;
   viewer.querySelector("[data-zoom]").parentElement.hidden = preview || editing;
   inspector.hidden = preview;
@@ -201,11 +201,16 @@ function useLayer(value) {
   inspector.scrollTop = 0;
   applyPlacement();
   for (const button of layerButtons) button.setAttribute("aria-pressed", String(button.dataset.layer === layer));
-  render();
+  update();
+}
+
+function visiblePad(pad) {
+  if (layer === "drills") return pad.hole[0] > 0;
+  return layer === "assembly" || layer === "edit" || pad.layers.includes(layer);
 }
 
 function eligible(part) {
-  return layer === "assembly" || layer === "edit" || part.pads.some(pad => pad.layers.includes(layer));
+  return part.pads.some(visiblePad);
 }
 
 function selectPart(ref, net = "") {
@@ -231,6 +236,7 @@ function update() {
     number.textContent = pad.name && pad.name !== pad.pin ? `${pad.pin} · ${pad.name}` : pad.pin;
     const connection = row.insertCell();
 
+    if (layer === "drills") number.textContent += pad.hole[0] ? " · Ø" + pad.hole[0] + " mm" : " · SMD";
     if (pad.net) {
       const button = document.createElement("button");
       button.type = "button";
@@ -318,10 +324,18 @@ function render() {
       context.strokeRect(sx, sy, pw * scale, ph * scale);
     }
     for (const pad of component.pads) {
-      if (layer !== "assembly" && layer !== "edit" && !pad.layers.includes(layer)) continue;
+      if (!visiblePad(pad)) continue;
       context.save();
       context.translate(...screen(...pad.at));
       context.rotate(-pad.angle * Math.PI / 180 * inverse);
+      if (layer === "drills") {
+        context.beginPath();
+        context.arc(0, 0, pad.hole[0] * scale / 2, 0, 2 * Math.PI);
+        context.fillStyle = isSelected || (selectedNet && pad.net === selectedNet) ? colors.selected : "#bbefe4";
+        context.fill();
+        context.restore();
+        continue;
+      }
       const [rx, ry] = pad.size.map(value => Math.max(value * scale / 2, 1.5));
       context.fillStyle = selectedNet && selectedNet === pad.net ? colors.selected : "#e6cca2";
       context.globalAlpha = selectedNet && selectedNet !== pad.net ? 0.36 : 1;
@@ -343,11 +357,16 @@ function render() {
     context.textBaseline = "bottom";
     context.fillText(component.ref, sx + pw * scale / 2, sy - 3);
   }
+  if (layer === "drills") {
+    const count = board.parts.flatMap(part => part.pads).filter(visiblePad).length;
+    readout.textContent = count + " holes · Front view · Select a part for hole diameters";
+    return;
+  }
   if (layer === "edit") {
     readout.textContent = "Placement draft · Dashed lines show connections · 0.5 mm steps";
     return;
   }
-  readout.textContent = `${w.toFixed(1)} × ${h.toFixed(1)} mm · ${layer === "back" ? "Mirrored underside view" : layer === "front" ? "Front copper" : "Front view with both copper layers"} · ${Math.round(zoom * 100)}%`;
+  readout.textContent = `${w} × ${h} mm · ${layer === "back" ? "Mirrored underside view" : layer === "front" ? "Front copper" : "Front view with routed copper"} · ${Math.round(zoom * 100)}%`;
 }
 
 function activateAt(event) {
@@ -359,7 +378,7 @@ function activateAt(event) {
   const parts = board.parts.filter(eligible);
   for (const part of parts) {
     for (const pad of part.pads) {
-      if (layer !== "assembly" && layer !== "edit" && !pad.layers.includes(layer)) continue;
+      if (!visiblePad(pad)) continue;
       const [px, py] = screen(...pad.at);
       if (Math.hypot(px - x, py - y) <= Math.max(6, Math.max(...pad.size) * scale / 2)) {
         selectPart(part.ref, pad.net);
