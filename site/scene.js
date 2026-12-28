@@ -32,7 +32,7 @@ function mountBoard(root,data,select){
     const ratio=Math.min(devicePixelRatio||1,2);
     surface.width=W*ratio;surface.height=H*ratio;
     gl.viewport(0,0,surface.width,surface.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const fit=scale*Math.min(W/(Math.abs(cos(yaw))*w+Math.abs(sin(yaw))*h+5),H/(Math.abs(cos(tilt))*(Math.abs(sin(yaw))*w+Math.abs(cos(yaw))*h)+Math.abs(sin(tilt))*(explode?32:13)+6));
+    const fit=scale*1.035*Math.min(W/(Math.abs(cos(yaw))*w+Math.abs(sin(yaw))*h+5),H/(Math.abs(cos(tilt))*(Math.abs(sin(yaw))*w+Math.abs(cos(yaw))*h)+Math.abs(sin(tilt))*(explode?32:13)+6));
     const project=([x,y,z])=>{
       x-=w/2;y-=h/2;z-=explode?4:1.8;
       const u=x*cos(yaw)-y*sin(yaw),v=x*sin(yaw)+y*cos(yaw);
@@ -56,7 +56,7 @@ function mountBoard(root,data,select){
     const barrel=(x,y,z,r,d,c)=>prism(Array.from({length:16},(_,i)=>[x+r*cos(i*PI/8),y+r*sin(i*PI/8)]),z,z+d,c);
     const highlight=0xffee76, metal=0xd4dbe1, body=0x293444;
     const copper=n=>net&&n===net?highlight:net?0x925b43:0xf1a264;
-    const show=side=>['All copper',side==='front'?'Front only':'Bottom only'].includes($('.metal').value);
+    const show=side=>(side!=='front'||data.tracks.some(t=>t[5]==='front'))&&['All copper',side==='front'?'Front only':'Bottom only'].includes($('.metal').value);
     const level=side=>(side==='front'?1:-1)*(explode?4:.84);
     for(const [x,y,u,b,t,side,n] of data.tracks)if(show(side)){
       const dist=Math.hypot(u-x,b-y)||1,dx=-(b-y)*t/(2*dist),dy=(u-x)*t/(2*dist),z=level(side);
@@ -114,7 +114,7 @@ function mountBoard(root,data,select){
     }
     const count=v.length/7;
     const alpha=+$('.opacity').value/100;
-    box(w/2,h/2,-.8,w,h,1.6,$('.mask').checked?0x137457:0xc09350,alpha);
+    box(w/2,h/2,-.8,w,h,1.6,$('.mask').checked?0x137457:0xb48242,alpha);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW);
     gl.drawArrays(gl.TRIANGLES,0,count);
     if(alpha<1)gl.depthMask(false);

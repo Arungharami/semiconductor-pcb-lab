@@ -23,6 +23,7 @@ function crossProbe(part){
   for(const el of document.querySelectorAll('[data-ref],[data-signal]')){
     const {ref,signal}=el.dataset;
     el.setAttribute('aria-pressed',String(signal?signal===selectedNet:ref===selectedPart));
+    if(el.parentElement.classList.contains("circuit-art"))el.classList.toggle("connected",Boolean(selectedNet&&board.parts.find(p=>p.ref===ref)?.pads.some(p=>p.net===selectedNet)));
   }
   if(layer==='model'){
     syncScene??=mountBoard(viewer.querySelector('.scene'),original,ref=>selectPart(ref));
@@ -51,7 +52,7 @@ function initStudio(nets){
     for(const b of tree.querySelectorAll('button'))b.hidden=!b.textContent.toLowerCase().includes(e.target.value.toLowerCase());
   };
   const diagram=$('#wiring');
-  diagram.append('Pin schematic · Select a label to follow the net. ');
+  diagram.append('KiCad schematic · Select a label to follow the net. ');
   const pdf=button(diagram,'KiCad schematic PDF ↓');
   pdf.onclick=()=>{$('#entry').value='schematic.pdf';$('[data-kit]').click();};
   for(const p of board.parts){
@@ -63,6 +64,8 @@ function initStudio(nets){
     }
     diagram.append(card);
   }
+  electricalDrawing(diagram).catch(console.error);
+  fabricationMap(board);
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
@@ -120,4 +123,62 @@ function initStudio(nets){
   inspector.append(ruler);
   viewer.addEventListener('click',()=>{if(ruler.open)ruler.ontoggle();});
   canvas.addEventListener('lostpointercapture',()=>{if(ruler.open)ruler.ontoggle();});
+}
+
+async function electricalDrawing(root){
+  const slug=viewer.dataset.pcb;
+  const response=await fetch('/targets.json');
+  if(!response.ok)return;
+  const areas=(await response.json())[slug];
+  const scroll=document.createElement('div');
+  scroll.id='drawing-scroll';
+  const zoomButton=document.createElement('button');
+  zoomButton.textContent='Enlarge drawing';
+  zoomButton.onclick=()=>zoomButton.textContent=scroll.classList.toggle('large')?'Fit drawing':'Enlarge drawing';
+  const art=document.createElement('div');
+  art.className='circuit-art';
+  const img=new Image();
+  img.loading='lazy';img.alt='Electrical schematic exported from KiCad. Select parts by reference below.';
+  img.src='/circuits/'+slug+'.svg';art.append(img);
+  for(const [ref,[x,y,w,h]] of Object.entries(areas)){
+    const b=document.createElement('button');b.dataset.ref=ref;
+    b.setAttribute('aria-label','Inspect schematic symbol '+ref);
+    Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+    art.append(b);
+  }
+  scroll.append(art);
+  root.insertBefore(zoomButton,root.querySelector('.symbol'));
+  root.insertBefore(scroll,root.querySelector('.symbol'));
+  crossProbe(board.parts.find(p=>p.ref===selectedPart));
+}
+function fabricationMap(data){
+  const panel=document.querySelector('.fab-grid .panel');
+  const map=document.createElement('div');map.id='cam-map';
+  panel.querySelector('.fab-size').after(map);
+  const [w,h]=data.size;
+  function show(mode){
+    const flip=mode==='back', drill=mode==='drills';
+    const side=s=>s===mode||mode==='overlay';
+    let svg='<svg role="img" aria-label="Copper and hole alignment preview" viewBox="-1 -1 '+(w+2)+' '+(h+2)+'"><g transform="'+(flip?'translate('+w+' 0) scale(-1 1)':'translate(0 0)')+'"><rect width="'+w+'" height="'+h+'" fill="#122c39" stroke="#8eb4c4" stroke-width=".16"/>';
+    for(const [x,y,a,b,t,s] of data.tracks)if(side(s)){
+      svg+='<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+(s==='back'?'#f4af76':'#72e7cb')+'" stroke-width="'+t+'" stroke-linecap="round"/>';
+    }
+    for(const part of data.parts)for(const pad of part.pads){
+      const [x,y]=pad.at;
+      const circle=(r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+      if(!drill&&pad.layers.some(side))svg+=circle(Math.min(...pad.size)/2,pad.net?'#f9d29a':'#ff7b97');
+      if(pad.hole[0])svg+=circle(pad.hole[0]/2,drill?'#87e3d8':'#04101d');
+    }
+    map.innerHTML=svg+'</g></svg><small>'+({back:'Mirrored bottom face',front:'Front copper',drills:'Drill centers from above',overlay:'Top view · teal front / copper bottom'})[mode]+' · Illustrative</small>';
+  }
+  show('overlay');
+  for(const b of panel.querySelectorAll('[data-open]')){
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      show(b.dataset.open);
+      for(const option of panel.querySelectorAll('[data-open]'))option.setAttribute('aria-pressed',String(b===option));
+    });
+  }
+  const full=document.createElement('button');full.textContent='Inspect in studio ↑';full.dataset.open='overlay';
+  panel.append(full);
 }

@@ -115,3 +115,22 @@ textarea{display:block;width:100%;resize:vertical;margin:6px 0}
 #bom button{padding:6px}
 #quiz select,#quiz button{margin-top:8px}
 }
+.search input[type=search]{padding-left:44px}
+#tree{line-height:1.32}
+@media(max-width:1020px){.parts{max-height:none}#tree{margin:6px 0;align-items:center}#tree button{min-height:40px;flex:none}}
+.circuit-art{background:#fff;display:block;width:100%;position:relative;overflow:hidden;border-radius:8px;margin:12px 0}
+.circuit-art img{display:block;width:100%;height:auto}
+.circuit-art button{position:absolute;border-radius:3px;border:2px solid transparent;background:transparent;min-height:0;padding:0}
+.circuit-art button:hover,.circuit-art button[aria-pressed=true]{background:#12c6ac14;box-shadow:inset 0 0 0 2px #0c9487}
+.circuit-art button.connected{border-color:#d67513}
+#drawing-scroll{overflow:auto}
+#drawing-scroll.large .circuit-art{min-width:960px}
+.pcb-stage #wiring button{margin:3px 0}
+#cam-map{margin-top:10px;background:#0c1d31;border-radius:9px;padding:8px}
+#cam-map svg{display:block;width:100%;height:190px}
+#cam-map small{display:block;text-align:center;color:#adcec9}
+@media(max-height:840px){.fab-grid>div{position:static}}
+.pcb-stage #wiring .circuit-art button{margin:0}
+.fab-grid td button[aria-pressed=true]{color:white}
+#drawing-scroll{margin-top:9px}
+#drawing-scroll img{min-height:100px}

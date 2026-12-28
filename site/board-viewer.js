@@ -267,7 +267,7 @@ function update() {
 function render() {
   if (!board) return;
   if(layer==="model"||layer==="schematic"){
-    readout.textContent=layer==="model"?"Assembly illustration · Dimensions from the original board":"Pin schematic · Equal net names are electrically connected.";
+    readout.textContent=layer==="model"?"Assembly illustration · Dimensions from the original board":"KiCad schematic · Equal net names are electrically connected.";
     return;
   }
   if (layer === "preview") {

@@ -32,9 +32,9 @@ def scene(b):
 <select aria-label="Copper" class="metal"><option>All copper</option><option>Bottom only</option>{'<option>Front only</option>' if b.two_layers else ''}<option>Hide copper</option></select>
 <label><input type="checkbox" class="only"> Isolate</label><label><input type="checkbox" class="text" checked> Labels</label>
 <label><input type="checkbox" class="mask"> Finished look</label>
-<label>Board opacity <input type="range" min="0" max="100" value="100" class="opacity"></label>
+<label>Board opacity <input type="range" min="0" max="100" value="64" class="opacity"></label>
 <label>Parts installed <input type="range" min="0" max="{len(read_data(b)['parts'])}" value="{len(read_data(b)['parts'])}" class="sequence"></label></div></details>
-<small>Illustrative bodies on KiCad pad positions · Drag to orbit, Shift + drag to pan.</small></div>'''
+<small>Illustrative bodies · Translucent board reveals copper · Drag to orbit, Shift + drag to pan.</small></div>'''
 
 def options(boards):
     return ''.join(f'<option value="{b.slug}">{e(b.name)}</option>' for b in boards)

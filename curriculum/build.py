@@ -81,7 +81,7 @@ def page(title, body, script=""):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Learn to design, mill, assemble and test printed circuit boards with the FAU Semiconductor Virtual PCB Laboratory.">
-<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex">
 <title>{escape(title)} · {portal.PROJECT}</title>
 <link rel="stylesheet" href="/catalog.css"><script defer src="/academy.js"></script>{script}<link rel="stylesheet" href="/academy.css"></head>
 <body>{portal.navigation()}<div id="main"></div>
@@ -231,7 +231,7 @@ def fabrication_panel(board):
 <a class="ghost" href="/downloads/boards/{board.slug}.pdf" target="_blank" rel="noopener">View layout PDF ↗</a></div></div>
 <p>Extract the ZIP and read <strong>START-HERE.txt</strong>. Print the fit sheet in <strong>Build-guide.pdf</strong> at actual size. Use the <strong>cam/</strong> folder for the original routed board.</p>
 <div class="fab-grid"><div><section class="panel">
-<h3>CircuitPro PM file map</h3><p>Choose a file to inspect its geometry. The overlay shows where copper should remain and holes should align. Isolation gaps depend on the operator’s toolpath.</p><button data-open="overlay">Inspect overlay ↑</button><p class="fab-size">{dimensions(data)} · {sum(holes(data).values())} holes</p>
+<h3>CircuitPro PM file map</h3><p>Select a file to preview its layer. The overlay shows where copper should remain and holes should align. Isolation gaps depend on the operator’s toolpath.</p><button data-open="overlay">Show overlay</button><p class="fab-size">{dimensions(data)} · {sum(holes(data).values())} holes</p>
 <table><thead><tr><th>File in cam/</th><th>CircuitPro layer</th></tr></thead><tbody>{layer_rows}</tbody></table>
 <p><strong>Drill sizes and counts</strong><br>{drill_summary(data)}</p>
 <p>Use metric units and one shared origin. Compare the overlay with the layout PDF. Apply the machine’s orientation step only once.</p>
@@ -271,6 +271,8 @@ def lesson(board):
 
 
 def build_site():
+    from circuits import generate_circuits
+    generate_circuits(BOARDS)
     generate(BOARDS)
     (SITE/'labs.json').write_text(json.dumps([meta(b) for b in BOARDS],ensure_ascii=False))
     for key,(title,content) in portal.extra_pages(BOARDS).items():

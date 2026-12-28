@@ -20,7 +20,7 @@ fs.mkdirSync(out,{recursive:true});
  };
  if(process.env.BEFORE!=='skip'){await tab.goto(old);await shot('before');}
  tab.on('pageerror',e=>{console.error(e);errors.push(e.message);});
- tab.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ tab.on('console',m=>{if(m.type()==='error')errors.push(m.text()+' '+m.location().url);});
  tab.on('response',r=>{if(r.status()>=400)errors.push(r.url());});
  const boards=JSON.parse(fs.readFileSync('site/labs.json'));
  const url=b=>'/boards/'+b.slug+'.html';
@@ -32,7 +32,7 @@ fs.mkdirSync(out,{recursive:true});
    await tab.fill('#board-search','NE555');assert.equal(await tab.locator('.card:visible').count(),1);
    await open(url(boards[0])+'#studio');await shot('studio-'+width);
    await tab.click('[data-layer=model]');
-   if(width===1440)await shot('model');
+   if(width===1440){await shot('model');await tab.click('[data-layer=schematic]');await tab.waitForSelector('.circuit-art img');await shot('schematic');}
    await tab.click('[data-layer=edit]');
    await tab.focus('.pcb-stage>canvas');await tab.keyboard.press('ArrowLeft');
    await tab.click('#theme');
