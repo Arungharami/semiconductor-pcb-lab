@@ -5,7 +5,7 @@ const old=process.env.BEFORE||'http://127.0.0.1:8071';
 const out=process.env.SHOTS||'screenshots';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
- const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({executablePath:fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined,args:['--enable-unsafe-swiftshader']});
  try{
  const tab=await browser.newPage({viewport:{width:1440,height:900}});
  tab.setDefaultTimeout(7000);

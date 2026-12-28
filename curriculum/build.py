@@ -80,10 +80,10 @@ def page(title, body, script=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn to design, mill, assemble and test printed circuit boards with the Semiconductor PCB Lab.">
+<meta name="description" content="Learn to design, mill, assemble and test printed circuit boards with the FAU Semiconductor Virtual PCB Laboratory.">
 <meta name="robots" content="noindex">
 <title>{escape(title)} · {portal.PROJECT}</title>
-<link rel="stylesheet" href="/catalog.css">{script}<link rel="stylesheet" href="/academy.css"><script defer src="/academy.js"></script></head>
+<link rel="stylesheet" href="/catalog.css"><script defer src="/academy.js"></script>{script}<link rel="stylesheet" href="/academy.css"></head>
 <body>{portal.navigation()}<div id="main"></div>
 {body}<footer><div class="wrap">{portal.CREDITS}</div></footer></body></html>"""
 
