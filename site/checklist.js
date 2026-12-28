@@ -1,6 +1,6 @@
 const checklist = document.querySelector("[data-checklist]");
 const boxes = [...checklist.querySelectorAll("input")];
-const key = "s64-review-v1:" + checklist.dataset.checklist;
+const key = "pcb:steps:" + checklist.dataset.checklist;
 const storageHint = checklist.querySelector(".save-state");
 
 function refreshChecklist() {
