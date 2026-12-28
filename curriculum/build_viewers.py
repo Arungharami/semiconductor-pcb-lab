@@ -103,6 +103,7 @@ def layout_data(board, summary, notes, pin_names):
             "ref": ref, "value": value, "role": notes.get(ref, DESCRIPTIONS[category]),
             "footprint": f"{fp.GetFPID().GetLibNickname()} · {fp.GetFPID().GetLibItemName()}",
             "side": LAYER_LABEL[fp.GetLayer()],
+            "anchor": relative(fp.GetPosition(), origin),
             "box": [*relative(bounds.GetOrigin(), origin), *point(bounds.GetSize())],
             "pads": [pad_data(pad, origin, pin_names, ref) for pad in sorted(fp.Pads(), key=lambda pad: pad.GetNumber()) if pad.GetNumber()],
         })
@@ -167,7 +168,7 @@ def main():
             data = layout_data(board, *notes[slug], pins)
             assert data["parts"] and data["tracks"] and all(part["pads"] for part in data["parts"])
             (output / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
-            add_guide(package, entry, row[0], data)
+            # Build guides are generated during packaging in resources.py.
 
 
 if __name__ == "__main__":
