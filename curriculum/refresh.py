@@ -9,18 +9,46 @@ from attribution import PROJECT, FACULTY, RESEARCH, REVISION
 
 
 def tidy_pcb(body):
+    """Split axis-aligned runs at all collinear endpoints and emit each span once."""
+    from collections import defaultdict
+    from decimal import Decimal
+    from uuid import uuid5,NAMESPACE_URL
+    segments=re.compile(r'^\t\(segment\n.*?^\t\)\n',re.M|re.S)
+    cuts=defaultdict(set)
     seen=set()
-    def keep(match):
+    def parse(track):
+        a,b=[tuple(map(Decimal,p.split())) for p in re.findall(r'\((?:start|end) ([^)]*)\)',track)]
+        kind=tuple(re.findall(r'\((?:width|layer|net) ([^)]*)\)',track))
+        axis=0 if a[1]==b[1] else 1 if a[0]==b[0] else None
+        return a,b,kind,axis
+    for match in segments.finditer(body):
+        a,b,kind,axis=parse(match.group())
+        if axis is not None:
+            cuts[kind,axis,a[1-axis]].update([a[axis],b[axis]])
+    def clean(match):
         track=match.group()
-        start,end=re.findall(r'\((?:start|end) ([^)]*)\)',track)
-        layer=re.search(r'\(layer "([^"]+)"',track)[1]
-        net=re.search(r'\(net "([^"]+)"',track)[1]
-        key=layer,net,*sorted((start,end))
-        if start==end or key in seen:
+        a,b,kind,axis=parse(track)
+        if max(abs(x-y) for x,y in zip(a,b))<Decimal('0.000002'):
             return ''
-        seen.add(key)
-        return track
-    return re.sub(r'^\t\(segment\n.*?^\t\)\n',keep,body,flags=re.S|re.M)
+        points=[a,b]
+        if axis is not None:
+            lo,hi=sorted([a[axis],b[axis]])
+            line=cuts[kind,axis,a[1-axis]]
+            points=[(v,a[1]) if axis==0 else (a[0],v) for v in sorted(line,reverse=a[axis]>b[axis]) if lo<=v<=hi]
+        pieces=[]
+        for start,end in zip(points,points[1:]):
+            key=kind,*sorted([start,end])
+            if key in seen: continue
+            seen.add(key)
+            piece=track
+            if (start,end)!=(a,b):
+                for label,point in [('start',start),('end',end)]:
+                    piece=re.sub(r'\('+label+r' [^)]*\)','('+label+' '+' '.join(format(v,'f') for v in point)+')',piece)
+                uid=str(uuid5(NAMESPACE_URL,piece))
+                piece=re.sub(r'\(uuid "[^"]*"\)','(uuid "'+uid+'")',piece)
+            pieces.append(piece)
+        return ''.join(pieces)
+    return segments.sub(clean,body)
 
 
 def refresh(number,slug,row):

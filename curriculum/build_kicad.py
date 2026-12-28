@@ -160,8 +160,9 @@ def schematic(slug, title, parts):
         lib_id = f"Lesson:{symbol_name}"
         pins = sorted(part.pins, key=int)
         half = (len(pins) + 1) * 1.27
+        hide_names = " (hide yes)" if part.ref.rstrip("0123456789") in ("R","D","C","SW") else ""
         body = [
-            f'(symbol {quote(lib_id)} (pin_names (offset 0.508)) (in_bom yes) (on_board yes)',
+            f'(symbol {quote(lib_id)} (pin_names (offset 0.508){hide_names}) (in_bom yes) (on_board yes)',
             f'(property "Reference" {quote(re.match("[A-Z]+", part.ref).group())} (at 2.54 {half+2.54} 0) (effects {font}))',
             f'(property "Value" {quote(symbol_name)} (at 2.54 {half+5.08} 0) (effects {font}))',
             f'(property "Footprint" {quote(part.footprint)} (at 0 0 0) (effects {font} (hide yes)))',

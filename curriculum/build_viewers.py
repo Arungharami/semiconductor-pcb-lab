@@ -5,7 +5,7 @@ import re
 from tempfile import TemporaryDirectory
 import subprocess
 from xml.etree import ElementTree
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZipFile
 
 import pcbnew as pcb
 
@@ -115,33 +115,6 @@ def layout_data(board, summary, notes, pin_names):
     return {"size": dimensions, "summary": summary, "parts": parts, "tracks": tracks}
 
 
-def add_guide(package, entry, title, data):
-    lines = [
-        f"# {title}", "", data["summary"], "",
-        "Open the included .kicad_pro project in KiCad 10. Match the references below to the schematic and PCB Editor.",
-        "Pads on the same net are electrically connected in the design.", "",
-    ]
-    for part in data["parts"]:
-        lines += [f'## {part["ref"]} — {part["value"]}', "", part["role"], "",
-                  f'Footprint: {part["footprint"]}.', ""]
-        for pad in {pad["pin"]: pad for pad in part["pads"]}.values():
-            label = f' ({pad["name"]})' if pad["name"] and pad["name"] != pad["pin"] else ""
-            lines.append(f'- Pad {pad["pin"]}{label} → {pad["net"] or "Unconnected"}')
-        lines.append("")
-    guide = "\n".join(lines).encode()
-    with TemporaryDirectory() as temp:
-        copy = Path(temp) / package.name
-        with ZipFile(package) as before, ZipFile(copy, "w", ZIP_DEFLATED) as after:
-            if entry in before.namelist() and before.read(entry) == guide:
-                return
-            for item in before.infolist():
-                if item.filename != entry:
-                    after.writestr(item, before.read(item))
-            info = ZipInfo(entry, date_time=(2026, 1, 1, 0, 0, 0))
-            after.writestr(info, guide, compress_type=ZIP_DEFLATED)
-        package.write_bytes(copy.read_bytes())
-
-
 def main():
     notes = behavior_data()
     output = SITE / "board-data"
@@ -151,7 +124,6 @@ def main():
         with TemporaryDirectory() as temp:
             source = ROOT / "hardware" / "transistor-switch.kicad_pcb"
             package = SITE / "downloads" / "transistor-switch-kit.zip"
-            entry = "COMPONENT-GUIDE.md"
             if number == 1:
                 netlist = Path(temp) / "connectivity.xml"
                 subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
@@ -159,7 +131,6 @@ def main():
                 pins = symbol_pin_names(netlist.read_bytes())
             else:
                 package = SITE / "downloads" / "kicad" / f"{slug}-kicad.zip"
-                entry = f"{slug}/COMPONENT-GUIDE.md"
                 source = Path(temp) / f"{slug}.kicad_pcb"
                 with ZipFile(package) as archive:
                     source.write_bytes(archive.read(f"{slug}/{source.name}"))

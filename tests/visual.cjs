@@ -42,7 +42,18 @@ fs.mkdirSync(out,{recursive:true});
  for(const f of ['about','compare','learn','components','downloads','progress','workflow','transistor-switch'])await open('/'+f+'.html');
  for(const b of boards){
    await open(url(b));
+   await tab.waitForSelector('.circuit-art img',{state:'attached'});
    await tab.evaluate(async()=>{
+     const img=document.querySelector('.circuit-art img');
+     await img.decode();
+     const cv=document.createElement('canvas');cv.width=512;cv.height=400;
+     const ctx=cv.getContext('2d');
+     ctx.drawImage(img,0,0,512,400);
+     const pixels=ctx.getImageData(0,0,512,400).data;
+     let ink=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>0)ink++;
+     if(ink<300)throw Error('Empty circuit '+location.pathname+' '+ink);
+     if(document.querySelectorAll('.circuit-art button').length!==document.querySelectorAll('#bom tbody tr').length)throw Error('Missing schematic target');
+
      for(const btn of document.querySelectorAll('[data-layer]')) btn.click();
      for(const btn of document.querySelectorAll('[data-open]')) btn.click();
      for(const btn of document.querySelectorAll('#tree button')) btn.click();
@@ -57,7 +68,10 @@ fs.mkdirSync(out,{recursive:true});
       await tab.locator('#model input').first().evaluate(el=>{if(el.type==='checkbox')el.click();else el.stepUp();el.dispatchEvent(new Event('input',{bubbles:true}));});
       assert(!/NaN|undefined/.test(await tab.innerText('#response')));
    }
-   if(b.number===26){await tab.goto(base+url(b)+'#bench');await shot('timer');}
+   if([9,10,26].includes(b.number)){
+     const [draft]=await Promise.all([tab.waitForEvent('download'),tab.click('#model button')]);assert.equal(await draft.failure(),null);
+   }
+   if(b.number===26){await tab.goto(base+url(b)+'#bench');await shot('timer');await tab.click('[data-layer=schematic]');await tab.locator('#studio').evaluate(el=>el.scrollIntoView());await shot('timer-circuit');}
  }
  await open(url(boards[0]));
  await tab.click('[data-layer=edit]');await tab.selectOption('#pcb-part','R1');

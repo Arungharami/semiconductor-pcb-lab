@@ -138,8 +138,9 @@ async function electricalDrawing(root){
   const art=document.createElement('div');
   art.className='circuit-art';
   const img=new Image();
-  img.loading='lazy';img.alt='Electrical schematic exported from KiCad. Select parts by reference below.';
+  img.fetchPriority='low';img.alt='Electrical schematic exported from KiCad. Select parts by reference below.';
   img.src='/circuits/'+slug+'.svg';art.append(img);
+  await img.decode();
   for(const [ref,[x,y,w,h]] of Object.entries(areas)){
     const b=document.createElement('button');b.dataset.ref=ref;
     b.setAttribute('aria-label','Inspect schematic symbol '+ref);

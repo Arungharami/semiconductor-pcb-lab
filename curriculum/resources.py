@@ -67,6 +67,14 @@ def meta(board):
 
 def extras(board,folder,manual):
     data=read_data(board)
+    component=next(folder.rglob('COMPONENT-GUIDE.md'),next(folder.rglob('*.kicad_pcb')).parent/'COMPONENT-GUIDE.md')
+    sections=[CREDIT,'# '+board.name,data['summary'],'Match the pins below with the schematic and board in KiCad 10. Confirm parts against the supplier package before fabrication.']
+    for p in data['parts']:
+        name=device(p['value'])
+        vendor,url,_=DEVICES.get(name,('Verify stocked part','',''))
+        sections.extend(['## '+p['ref']+' · '+p['value'],p['role'],p['footprint']+' · '+p['side'],guidance(p),vendor+' '+url])
+        sections.append('\n'.join('- Pad '+pin['pin']+' ('+pin['name']+') → '+(pin['net'] or 'Unconnected') for pin in p['pads']))
+    component.write_text('\n\n'.join(sections))
     refs=folder/'sheets'
     refs.mkdir(exist_ok=True)
     names=['Placement','Pin-map','Circuit','Top-copper','Bottom-copper','Fit-and-drill','Checklist','Assembly','Testing']

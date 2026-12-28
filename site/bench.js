@@ -97,6 +97,7 @@ function initBench(data){
     read();
   }
   model.oninput=calculate;calculate();
+  if(rc||number===26)parameterExport(number,model);
   const exercise=document.createElement('details');
   exercise.innerHTML='<summary>Virtual breadboard · separate LED exercise</summary><p>Connect 5 V through 1 kΩ to row A and ground to row B. Pick a row for each LED lead. Assume a 2 V forward drop.</p><div class="actions"><label>Anode <select><option>A</option><option>B</option></select></label><label>Cathode <select><option>A</option><option>B</option></select></label><output></output></div>';
   const [plus,minus]=exercise.querySelectorAll('select');
@@ -124,5 +125,31 @@ function initBench(data){
   $('#record').onclick=()=>{
     const lines=[document.querySelector('footer').innerText,document.querySelector('h1').textContent+' · Rev 2.0',new Date().toISOString(),'Student checklist · self-reported',...[...document.querySelectorAll('[data-checklist] li')].map(row=>(row.querySelector('input').checked?'[x] ':'[ ] ')+row.querySelector('strong').textContent),'Exercise score '+labRead(quizKey,0)+'/2',...Array.from(new FormData(form),([k,v])=>k+'\n'+(v||'Pending'))];
     saveLabFile(slug+'-lab-report.txt',lines.join('\n\n'));
+  };
+}
+
+function parameterExport(number,root){
+  const exportButton=document.createElement('button');
+  exportButton.textContent='Download KiCad project with these values ↓';
+  const status=document.createElement('p');status.setAttribute('role','status');
+  status.textContent='Includes current placement edits. This draft requires footprint review, routing and new rule checks. Original manufacturing files stay separate.';
+  root.append(exportButton,status);
+  exportButton.onclick=async()=>{
+    if(![...root.querySelectorAll('input')].every(el=>el.value&&el.reportValidity())){status.textContent='Check each input before exporting.';return;}
+    const value=id=>String(Number(document.getElementById(id).value));
+    const values=number===26?{R1:value('ra')+'k',R2:value('rb')+'k',C1:value('cap')+'uF'}:
+      {R1:value('res')+'k',C1:value('cap')+'nF'+(number===9?' nonpolar':'')};
+    const slug=viewer.dataset.pcb,snapshot=new Map(offsets);
+    exportButton.disabled=true;
+    try{
+      const r=await fetch(document.querySelector('#project-zip').href);
+      if(!r.ok)throw Error();
+      const files=await parameterFiles(await r.arrayBuffer(),slug,values,snapshot);
+      const text=[document.querySelector('footer').innerText,'UNROUTED STUDENT DRAFT',slug,JSON.stringify(values),'Open the .kicad_pro in KiCad 10. Check the new ratings, package fit and schematic. Reroute traces and check ERC, DRC and schematic parity. Generate fresh Gerbers and Excellon for operator review. Do not reuse original CAM.'].join('\n\n');
+      files.push(['READ-FIRST.txt',new TextEncoder().encode(text)]);
+      saveLabFile(slug+'-unrouted-draft.zip',collection(files));
+      status.textContent='Unrouted draft prepared. Read READ-FIRST.txt before editing in KiCad.';
+    }catch{status.textContent='Cannot prepare this draft. Use the original kit and edit component values in KiCad.';}
+    finally{exportButton.disabled=false;}
   };
 }

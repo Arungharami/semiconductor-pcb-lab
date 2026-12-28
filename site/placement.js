@@ -50,3 +50,29 @@ function makeDraft(source, offsets) {
   }
   return output;
 }
+
+// Only called for the supplied numbered R/C timing networks.
+function replaceValues(source,values){
+  for(const [ref,value] of Object.entries(values)){
+    if(!/^[RC]\d+$/.test(ref)||!/^\d+(?:\.\d+)?(?:k|uF|nF)(?: nonpolar)?$/.test(value))throw Error('Unsupported value');
+    const refTag='(property "Reference" "'+ref+'"';
+    const start=source.indexOf(refTag);
+    if(start<0||start!==source.lastIndexOf(refTag))throw Error('Ambiguous reference');
+    const end=source.indexOf('(property "Value" "',start);
+    if(end<start||end-start>1200)throw Error('Unexpected property order');
+    source=source.slice(0,end)+source.slice(end).replace(/^\(property "Value" "[^"]*"/,'(property "Value" "'+value+'"');
+  }
+  return source;
+}
+async function parameterFiles(buffer,slug,values,moves){
+  const files=[],encode=new TextEncoder();
+  for(const suffix of ['.kicad_pro','.kicad_sch','.kicad_pcb','lesson.kicad_sym','sym-lib-table','fp-lib-table']){
+    let body=await readBoardFile(buffer,suffix);
+    if(suffix==='.kicad_pcb')body=makeDraft(body,moves);
+    if(['.kicad_sch','.kicad_pcb'].includes(suffix)){
+      body=replaceValues(body,values).replace(/\(rev "2.0"\)/g,'(rev "DRAFT")');
+    }
+    files.push([suffix.startsWith('.')?slug+suffix:suffix,encode.encode(body)]);
+  }
+  return files;
+}
