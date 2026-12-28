@@ -1,5 +1,5 @@
 const viewer = document.querySelector("[data-pcb]");
-const canvas = viewer.querySelector("canvas");
+const canvas = viewer.querySelector(".pcb-stage > canvas");
 const context = canvas.getContext("2d");
 const partPicker = viewer.querySelector("#pcb-part");
 const netPicker = viewer.querySelector("#pcb-net");
@@ -31,6 +31,7 @@ let drag;
 let exporting = false;
 
 function editStatus(note) {
+  viewer.querySelector("#redo").disabled=!redoStack.length;
   undo.disabled = !undoStack.length;
   reset.disabled = !offsets.size;
   download.disabled = !offsets.size || exporting;
@@ -42,24 +43,16 @@ function editStatus(note) {
 function applyPlacement() {
   board = layer === "edit" ? structuredClone(original) : original;
   if (layer === "edit") {
-    for (const part of board.parts) {
-      const [dx,dy] = offsets.get(part.ref) || [0,0];
-      part.box[0] += dx;
-      part.box[1] += dy;
-      for (const pad of part.pads) {
-        pad.at[0] += dx;
-        pad.at[1] += dy;
-      }
-    }
+    board.parts=original.parts.map(p=>placed(p,...(offsets.get(p.ref)||[0,0])));
     editStatus();
   }
   render();
 }
 
-function movePart(ref, x, y) {
+function movePart(ref, x, y, turns=offsets.get(ref)?.[2]||0) {
   const source = original.parts.find(item => item.ref === ref);
   if (!source) return editStatus("Choose a component first.");
-  const [ox,oy,w,h] = source.box;
+  const [ox,oy,w,h] = placed(source,0,0,turns).box;
   const left = ox + x;
   const top = oy + y;
   if (left < 0 || top < 0 || left+w > board.size[0] || top+h > board.size[1]) {
@@ -70,14 +63,15 @@ function movePart(ref, x, y) {
     return item.ref !== ref && left < a+width && left+w > a && top < b+height && top+h > b;
   });
   if (collision) return editStatus("Move away from " + collision.ref + " to avoid overlap.");
-  if (x || y) offsets.set(ref,[x,y]);
+  if (x || y || turns) offsets.set(ref,[x,y,turns]);
   else offsets.delete(ref);
   applyPlacement();
 }
 
 function rememberMove(ref, previous) {
   const current = offsets.get(ref) || [0,0];
-  if (previous[0] === current[0] && previous[1] === current[1]) return;
+  if (previous[0] === current[0] && previous[1] === current[1] && (previous[2]||0)===(current[2]||0)) return;
+  redoStack.length=0;
   undoStack.push({ref, previous});
   editStatus();
 }
@@ -125,10 +119,13 @@ for (const button of viewer.querySelectorAll("[data-move]")) {
 undo.addEventListener("click", () => {
   const last = undoStack.pop();
   if (!last) return;
-  movePart(last.ref,...last.previous);
+  redoStack.push({ref:last.ref,previous:offsets.get(last.ref)||[0,0,0]});
+  if(last.previous.some(Boolean))offsets.set(last.ref,last.previous);else offsets.delete(last.ref);
+  applyPlacement();
   selectPart(last.ref);
 });
 reset.addEventListener("click", () => {
+  redoStack.length=0;
   undoStack.length = 0;
   offsets.clear();
   applyPlacement();
@@ -190,12 +187,15 @@ function useLayer(value) {
   zoom = 1;
   const preview = layer === "preview";
   const editing = layer === "edit";
-  canvas.hidden = preview;
+  const special = layer==="model"||layer==="schematic";
+  viewer.querySelector("#three").hidden=layer!=="model";
+  viewer.querySelector("#wiring").hidden=layer!=="schematic";
+  canvas.hidden = preview||special;
   illustration.hidden = !preview;
   viewer.querySelector(".pcb-stage").classList.toggle("editing", editing);
-  viewer.querySelector(".pcb-legend").hidden = preview || editing || layer === "drills";
+  viewer.querySelector(".pcb-legend").hidden = preview || special || editing || layer === "drills";
   viewer.querySelector("#edit-tools").hidden = !editing;
-  viewer.querySelector("[data-zoom]").parentElement.hidden = preview || editing;
+  viewer.querySelector("[data-zoom]").parentElement.hidden = preview || special || editing;
   inspector.hidden = preview;
   viewer.querySelector(".pcb-workbench").classList.toggle("illustrating", preview);
   inspector.scrollTop = 0;
@@ -206,7 +206,7 @@ function useLayer(value) {
 
 function visiblePad(pad) {
   if (layer === "drills") return pad.hole[0] > 0;
-  return layer === "assembly" || layer === "edit" || pad.layers.includes(layer);
+  return layer === "overlay" || layer === "assembly" || layer === "edit" || pad.layers.includes(layer);
 }
 
 function eligible(part) {
@@ -223,18 +223,29 @@ function selectPart(ref, net = "") {
 
 function update() {
   const part = board.parts.find(item => item.ref === selectedPart);
+  crossProbe(part);
   partTitle.textContent = part ? `${part.ref} · ${part.value}` : "Select a component";
-  partRole.textContent = part?.role ?? "Choose a part by reference or click its footprint on the board.";
+  partRole.textContent = part?.ref.startsWith('U') ? board.summary : part?.role ?? "Choose a part by reference or click its footprint on the board.";
   footprint.textContent = part ? `${part.footprint} · ${part.side === "front" ? "Front placement" : "Back placement"}` : "";
   pinRows.replaceChildren();
   viewer.querySelector("#pcb-pin-table").hidden = !part;
 
+  let explanation=viewer.querySelector('#pin-use');
+  if(!explanation){
+    explanation=document.createElement('div');
+    explanation.id='pin-use';
+    viewer.querySelector('#pcb-pin-table').after(explanation);
+  }
+  explanation.textContent='';
   const byPin = new Map(part?.pads.map(pad => [pad.pin, pad]));
   for (const pad of byPin.values()) {
     const row = pinRows.insertRow();
     const number = row.insertCell();
     number.textContent = pad.name && pad.name !== pad.pin ? `${pad.pin} · ${pad.name}` : pad.pin;
     const connection = row.insertCell();
+    const note=document.createElement('div');
+    note.textContent=pad.pin+' · '+pinPurpose(part,pad);
+    if(!selectedNet||selectedNet===pad.net)explanation.append(note);
 
     if (layer === "drills") number.textContent += pad.hole[0] ? " · Ø" + pad.hole[0] + " mm" : " · SMD";
     if (pad.net) {
@@ -265,6 +276,10 @@ function update() {
 
 function render() {
   if (!board) return;
+  if(layer==="model"||layer==="schematic"){
+    readout.textContent=layer==="model"?"Assembly illustration · Dimensions from the original board":"KiCad schematic · Equal net names are electrically connected.";
+    return;
+  }
   if (layer === "preview") {
     readout.textContent = "Original placement · Illustrative components and traces";
     return;
@@ -295,7 +310,7 @@ function render() {
   context.fillRect(x, y, w * scale, h * scale);
   context.strokeRect(x, y, w * scale, h * scale);
 
-  const visibleTrack = ([,,,,,side]) => layer === "assembly" || side === layer;
+  const visibleTrack = ([,,,,,side]) => layer === "overlay" || layer === "assembly" || side === layer;
   const paintTrack = ([x1,y1,x2,y2,thickness,side,net]) => {
     context.strokeStyle = selectedNet && net === selectedNet ? colors.selected : colors[side];
     context.globalAlpha = selectedNet ? (net === selectedNet ? 1 : 0.22) : (layer === "assembly" && side === "back" ? 0.75 : 1);
@@ -307,7 +322,15 @@ function render() {
     context.stroke();
   };
   const tracks = layer === "edit" ? [] : board.tracks.filter(visibleTrack);
-  if (layer === "edit") drawAirwires(screen);
+  if(layer==="edit" && document.querySelector("#air").checked)drawAirwires(screen);
+  if(layer==="edit" && document.querySelector("#ghost").checked){
+    context.save();context.setLineDash([3,4]);context.strokeStyle="#ffb44f";
+    for(const p of original.parts){
+      const [a,b,c,d]=p.box;
+      context.strokeRect(...screen(a,b),c*scale,d*scale);
+    }
+    context.restore();
+  }
   for (const track of tracks.filter(track => !selectedNet || track[6] !== selectedNet)) paintTrack(track);
   if (selectedNet) for (const track of tracks.filter(track => track[6] === selectedNet)) paintTrack(track);
   context.globalAlpha = 1;
@@ -337,7 +360,7 @@ function render() {
         continue;
       }
       const [rx, ry] = pad.size.map(value => Math.max(value * scale / 2, 1.5));
-      context.fillStyle = selectedNet && selectedNet === pad.net ? colors.selected : "#e6cca2";
+      context.fillStyle = selectedNet && selectedNet === pad.net ? colors.selected : !pad.net ? "#ff7b97" : "#e6cca2";
       context.globalAlpha = selectedNet && selectedNet !== pad.net ? 0.36 : 1;
       context.beginPath();
       if (pad.shape === "ellipse") context.ellipse(0, 0, rx, ry, 0, 0, 2 * Math.PI);
@@ -364,6 +387,11 @@ function render() {
   }
   if (layer === "edit") {
     readout.textContent = "Placement draft · Dashed lines show connections · 0.5 mm steps";
+    return;
+  }
+  if(layer==="overlay"){
+    const unconnected=board.parts.flatMap(p=>p.pads.filter(pin=>!pin.net||pin.net.startsWith("unconnected-")).map(pin=>p.ref+"."+pin.pin));
+    readout.textContent=w+" × "+h+" mm · Top registration view. Dark gaps indicate isolation. Toolpaths require CircuitPro. Unconnected pads · "+(unconnected.join(", ")||"none");
     return;
   }
   readout.textContent = `${w} × ${h} mm · ${layer === "back" ? "Mirrored underside view" : layer === "front" ? "Front copper" : "Front view with routed copper"} · ${Math.round(zoom * 100)}%`;
@@ -418,7 +446,10 @@ async function loadBoard() {
   });
   sizeObserver = new ResizeObserver(render);
   sizeObserver.observe(canvas);
-  selectPart(board.parts[0].ref);
+  initStudio(nets);
+  const request=new URLSearchParams(location.search).get("part");
+  selectPart(board.parts.find(p=>p.ref===request)?.ref||board.parts[0].ref);
+  initBench(original);
 }
 
 loadBoard().catch(error => {

@@ -1,5 +1,11 @@
 """Printable layout, copper, fit and process sheets for the board library."""
 import fitz
+from attribution import PROJECT,FACULTY,RESEARCH,INSTITUTION,REVISION
+from resources import guidance,CALCULATIONS
+from devices import device, DEVICES
+from reportlab.graphics import renderPDF
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.units import mm
@@ -124,16 +130,17 @@ def guide(board,folder):
     path=SITE/'downloads/boards'/f'{board.slug}.pdf'
     c=Canvas(str(path),pagesize=(612,792),pageCompression=1,invariant=1)
     c.setTitle(board.name+' | PCB build guide')
-    c.setAuthor('Semiconductor PCB Lab')
-    pages=7 if board.two_layers else 6
+    c.setAuthor(FACULTY+' / '+RESEARCH)
+    pages=9 if board.two_layers else 8
     def header(title,caption):
-        text(c,42,753,'SEMICONDUCTOR PCB LAB     /     '+board.layer_label.upper(),9,GREEN,BOLD)
+        text(c,42,753,PROJECT+'   /   '+board.layer_label+'   /   Rev '+REVISION,9,GREEN,BOLD)
         text(c,42,713,title,min(25,526/stringWidth(title,BOLD,1)),INK,BOLD)
         block(c,42,688,caption,528,11,14,MUTED)
         c.setStrokeColor(HexColor('#c5d5dc'))
         c.setLineWidth(.6)
         c.line(42,43,570,43)
-        text(c,42,25,board.name,9,MUTED)
+        text(c,42,26,FACULTY,7.5,MUTED)
+        text(c,42,14,RESEARCH,7.5,MUTED)
         text(c,516,25,f'{c.getPageNumber()}   /   {pages}',9,GREEN,BOLD)
     header(board.name,board.goal)
     panel(c,42,279,528,368)
@@ -142,7 +149,11 @@ def guide(board,folder):
     text(c,324,256,dimensions(data)+f"    /    {sum(holes(data).values())} holes",10,INK,BOLD)
     block(c,42,235,'Numbers identify pads. Boxes show approximate footprint extents. A dashed box marks a part mounted on the back. Use the fit sheet for scale.',size=10,color=MUTED)
     text(c,42,184,'How the circuit works',15,INK,BOLD)
-    block(c,42,163,data['summary'])
+    block(c,42,163,data['summary'],444,10.5,13)
+    qr=QrCodeWidget('https://semiconductor-pcb-design.vercel.app/boards/'+board.slug+'.html',barWidth=70,barHeight=70)
+    diagram=Drawing(70,70)
+    diagram.add(qr)
+    renderPDF.draw(diagram,c,500,51)
     text(c,42,97,'Download KiCad + CAM files',11,GREEN,BOLD)
     c.linkURL('https://semiconductor-pcb-design.vercel.app'+board.kicad,(42,93,204,112))
     text(c,42,73,'Original routed design   /   Supervised CAM review and physical testing pending',9,MUTED)
@@ -217,6 +228,31 @@ def guide(board,folder):
     assert y>88,(board.slug,'checklist overflow',y)
     text(c,42,95,'Operator / date  ________________________     Board revision  _______________',10)
     text(c,42,68,'Measured result  _________________________________________________________',10)
+    c.showPage()
+    header('Assembly and inspection','Prerequisites: identify polarity, read pad numbers and use a meter with power removed. Start with the lowest parts. Confirm top-face access before fitting tall connectors.')
+    y=634
+    order=sorted(data['parts'],key=lambda p:(not p['ref'].startswith(('TP','V','R')),p['ref'].startswith('J')))
+    for part in order:
+        text(c,42,y,part['ref']+'   '+part['value'],10,GREEN,BOLD)
+        y=block(c,42,y-14,guidance(part),528,9.5,12)-16
+    text(c,42,y-6,'Reference material',12,INK,BOLD)
+    y-=26
+    for name,url in [('KiCad 10 PCB Editor','https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html'),
+                     ('LPKF ProtoMat S64','https://www.lpkfusa.com/products-technologies/pcb-prototyping-equipment/products/lpkf-protomat-s64')]+[(model,DEVICES[model][1]) for model in sorted(set(device(p['value']) for p in order)-{''})]:
+        text(c,42,y,name+'   /   Open reference',9,GREEN,BOLD)
+        c.linkURL(url,(42,y-3,260,y+10))
+        y-=16
+    assert y>40
+    c.showPage()
+    header('Testing worksheet','Record your own observations. Include units and instrument settings. Unperformed checks remain pending.')
+    text(c,42,630,'Predicted behavior',14,GREEN,BOLD)
+    y=block(c,42,610,board.test)
+    block(c,42,y-8,CALCULATIONS.get(board.number,'For numerical readings calculate absolute error = |observed - predicted|. For switch or logic states compare each expected state with the observation.'))
+    for i,label in enumerate(['Test point and reference','Instrument, range and stimulus','Expected reading or state','Measured value and units','Difference and possible cause','Troubleshooting and repeat test','Instructor review and date']):
+        base=486-i*57
+        text(c,42,base,label,10,INK,BOLD)
+        c.line(42,base-29,568,base-29)
+    block(c,42,78,INSTITUTION,528,8,11,MUTED)
     c.showPage()
     c.save()
     insert_schematic(path,folder/'schematic.pdf',board,data)

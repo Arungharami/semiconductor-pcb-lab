@@ -13,3 +13,4 @@ section:not(.intro){margin-bottom:4.5rem;scroll-margin-top:1.5rem}.section-head{
 .button,.details article,.view img,.design-view{border-radius:12px}
 .header a.brand{letter-spacing:-.035em}
 .hero-board{border-radius:18px}
+@media print{footer.wrap{display:block;font-size:9pt;break-inside:avoid}}

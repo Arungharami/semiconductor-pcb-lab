@@ -1,0 +1,139 @@
+:root{--deep:#0b2039;--paper:#f2f6fa;--green:#006a65;--line:#d6e0ea;--mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Consolas,monospace}
+:root.night{color-scheme:dark;--ink:#eff6fc;--paper:#091726;--white:#12263b;--muted:#b8cbdb;--green:#62e6ce;--line:#354d63}
+html{scroll-padding-top:16px}
+body{overflow-wrap:anywhere}
+.skip{position:absolute;top:-80px;background:var(--white);padding:10px;z-index:20}.skip:focus{top:0}
+.wrap{width:min(1390px,94%)}
+.top,.card,.panel,details,.ghost,.pcb-inspector,.pcb-inspector select,.pcb-buttons button,.pcb-net-link,.search input,.nudge button,.edit-actions button{background:var(--white)}
+.top{position:relative;z-index:9}
+.nav{min-height:68px;gap:18px}
+.nav nav{gap:22px;margin-left:auto}
+.brand{font-size:1.05rem;line-height:1.22}
+.chip{flex:none}
+.nav nav a,.card-actions a,.card small{color:var(--muted)}
+.menu{position:relative;margin:0;padding:0;border-radius:9px}
+.menu summary{padding:8px 12px;list-style:none;white-space:nowrap}
+.menu div{position:absolute;top:115%;right:0;width:min(300px,90vw);border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:0 12px 36px #00182e26;padding:9px;max-height:75vh;overflow:auto}
+.menu a,#entries a{display:block;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none}
+.menu a:hover,#entries a:hover{background:var(--paper)}
+button,select,input:not([type=checkbox]),textarea{max-width:100%;border-radius:8px;border:1px solid var(--line);background:var(--white);padding:8px 12px;min-height:40px;color:var(--ink);font:inherit}
+button{font-weight:600;font-size:.91rem}
+button:hover:not(:disabled){border-color:#2fafa3}
+input[type=checkbox]{width:18px;height:18px;accent-color:#087d71;vertical-align:middle}
+button[aria-pressed=true],.button,.night .pcb-buttons button[aria-pressed=true],.pcb-buttons [data-layer=edit][aria-pressed=true]{background:#086961;color:white}
+#theme{font-size:1.1rem;padding:4px 11px}
+.hero{grid-template-columns:minmax(0, .91fr) minmax(0,1.09fr);background:#0b2039;border-radius:18px;margin-top:24px}
+.hero h1{font-size:clamp(2.3rem,4vw,3.9rem);max-width:13ch}
+.hero .quick a,#demo a{color:#afeddf;font-size:.9rem}
+.hero .quick{margin-bottom:0!important}
+.intro-copy{padding:clamp(22px,3.5vw,52px)}
+#demo{padding:14px 24px 12px 0;min-width:0}
+#demo .actions,.scene .actions{gap:6px}
+#demoRole{font-size:.86rem;min-height:2.8em;color:#b9d6e9;margin:6px 0}
+.scene{color:#ebf5ff;min-width:0}
+.viewport{height:clamp(270px,24vw,385px);position:relative;overflow:hidden}
+.viewport img,.viewport canvas,.pcb-stage .viewport canvas,.labels{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.viewport canvas{touch-action:none;cursor:grab}
+.labels{pointer-events:none}
+.labels button{position:absolute;transform:translate(-50%,-105%);pointer-events:auto;border:1px solid #a7d6dc99;color:#fff;background:#091b30ed;min-height:24px;padding:2px 6px;font:600 12px var(--mono);border-radius:4px}
+.labels .hot{background:#fcea8e;color:#152335;z-index:2}
+.scene .camera button,.scene select,#demo select{background:#173650;color:#e5f7ff;border:1px solid #42627b;font-size:.8rem;padding:6px 10px;min-height:34px}
+.scene .camera button[aria-pressed=true]{color:#0a2030;background:#88efda}
+.scene details{margin:5px 0;padding:4px 0;background:none;border:none;color:#e0f3ff;font-size:.85rem}
+.scene details summary{color:#9aeadb}
+.scene details .actions{margin-block:10px}.scene label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.scene small{display:block;color:#bed2e3;font-size:.76rem;margin-bottom:9px}
+.scene.expanded{position:fixed;inset:0;z-index:40;padding:20px;background:#0b2039;overflow:auto}
+.scene.expanded .viewport{height:70vh}
+body:has(.expanded) .hero{isolation:auto;overflow:visible}
+body:has(.expanded) .top{z-index:0}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.paths a{background:var(--white);text-decoration:none;font-weight:700;padding:16px 20px;border-left:3px solid var(--line)}
+.paths a:hover{border-left-color:#11998b}
+.paths small{display:block;color:var(--muted);font-weight:400}
+.section{padding-top:28px}
+h1{font-size:clamp(2rem,3.4vw,3.2rem)}
+main>h1{margin-bottom:24px}
+.lesson-head{gap:14px;margin:14px 0 22px}
+.jump{padding:12px 0;border-block:1px solid var(--line);gap:20px}
+.jump a{font-size:.92rem;font-weight:600;text-decoration:none}
+.jump a:hover{text-decoration:underline}
+.pcb-viewer{padding:18px;margin:18px 0}
+.pcb-viewer h2{font-size:1.55rem}
+#pcb-behavior{margin:8px 0 12px;max-width:100ch}
+.pcb-workbench{grid-template-columns:minmax(155px, .62fr) minmax(0,2.35fr) minmax(245px,1fr)}
+.parts{overflow:auto;max-height:580px;font-size:.9rem;min-width:0}
+.parts input,#tree button{width:100%;text-align:left}
+#tree strong{display:block;color:var(--muted);padding-top:12px;font-size:.78rem}
+#tree button{font: .83rem var(--mono);padding:7px 5px;border-color:transparent;min-height:34px}
+.pcb-inspector{padding:15px}
+#edit-tools label:has(input){display:flex;align-items:center}
+#edit-tools #edit-message{color:var(--green)}
+#edit-tools button,#edit-tools select{margin:4px 0}
+#three,#wiring{padding:14px}
+#three .viewport{height:350px}.expanded .viewport,#three .expanded .viewport{height:70vh}
+#wiring{max-height:510px;overflow:auto;background:radial-gradient(#395674 1px,transparent 1px) 0 0/18px 18px;font-size:.86rem}
+.symbol{display:inline-grid;vertical-align:top;min-width:44%;margin:8px 4px;max-width:96%;border-radius:8px;overflow:hidden;border:1px solid #436b7e}
+.symbol button{border:none;border-radius:0;background:#0b263e;color:#efd2a8;text-align:left;font: .86rem var(--mono)}
+.symbol button:first-child{background:#26475e;color:#fff}
+.symbol button[aria-pressed=true],.symbol button:hover{background:#ffea96;color:#14253b}
+.hot{background:#1db9ac29}
+main>.panel,main>.fabricate{margin:22px 0}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.columns>*{min-width:0}
+.columns img{display:block;max-width:100%;height:230px}
+.columns div>select{width:100%}
+.columns h3,#bench h3{font-size:1.05rem}
+#bench .actions,#files .actions,#bench details,#notes,.compare,#entries,#partFilter{margin:16px 0}
+#model,#meter,#quiz{padding:18px;border-radius:12px;margin-bottom:16px;background:var(--paper)}
+#bench output,#quiz output{display:block;white-space:pre-wrap;font: .94rem/1.65 var(--mono);margin:10px 0}
+#bench input[type=number]{width:106px}
+#waves svg{display:block;max-width:680px;width:100%;margin:8px 0 18px;background:linear-gradient(#24435b 1px,transparent 1px),linear-gradient(90deg,#24435b 1px,transparent 1px),#0b2039;background-size:24px 24px;border-radius:9px}
+.led:before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:#874448;margin-right:10px}.led.on:before{background:#ff4242;box-shadow:0 0 10px red}
+textarea{display:block;width:100%;resize:vertical;margin:6px 0}
+.fab-grid li details{padding:10px 14px;background:var(--paper)}
+.fab-grid li details button,.fab-grid .panel>button{margin-top:12px}
+.fab-grid td button{font: .8rem var(--mono);padding:5px;min-height:34px}
+.fab-grid input:checked+strong{color:var(--green)}
+.fab-grid li:has(input:checked){border-left:3px solid var(--green);padding-left:9px}
+#entries{padding-top:10px;background:var(--white)}
+.night .note,.night .switch button:hover{background:#173950}
+.night .switch button[aria-pressed=true]{background:#125d59}
+.night .preview{background:#1d3547}
+.night input::placeholder{color:#b4c9d7}
+@media(min-width:950px){.fab-grid>div{position:sticky;top:12px}}
+@media(max-width:1020px){.nav nav{display:none}.pcb-workbench{grid-template-columns:minmax(0,1.8fr) minmax(238px,1fr)}.parts{grid-column:1/-1;max-height:132px}.parts input{width:55%;margin-left:10px}#tree{display:flex;overflow:auto;gap:8px}#tree button{width:auto;white-space:nowrap}#tree strong{display:none}.hero{grid-template-columns:.9fr 1.1fr}}
+@media(max-width:760px){
+.wrap{width:calc(100% - 28px)}.nav{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:6px}.nav .actions{flex-wrap:nowrap;gap:4px}.brand{font-size:.9rem;gap:6px}.chip{display:none}
+.hero,.paths,.columns,.details-grid,.pcb-workbench{grid-template-columns:minmax(0,1fr)}
+.intro-copy{padding:23px 18px 0}.hero h1{max-width:100%;font-size:2.12rem}
+#demo{padding:8px 14px}.paths a{padding:10px 14px}.paths small{font-size:.82rem}
+.jump{gap:12px}.panel,.pcb-viewer,#meter,#quiz,#model{padding:12px}
+.pcb-inspector{max-height:none}.scene .camera button{padding:6px 8px}
+.pcb-stage>canvas,#three .viewport{height:310px}
+.fab-grid td,.fab-grid th,#bom td,#bom th{padding:6px 3px;font-size:.83rem}
+#bom button{padding:6px}
+#quiz select,#quiz button{margin-top:8px}
+}
+.search input[type=search]{padding-left:44px}
+#tree{line-height:1.32}
+@media(max-width:1020px){.parts{max-height:none}#tree{margin:6px 0;align-items:center}#tree button{min-height:40px;flex:none}}
+.circuit-art{background:#fff;display:block;width:100%;position:relative;overflow:hidden;border-radius:8px;margin:12px 0}
+.circuit-art img{display:block;width:100%;height:auto}
+.circuit-art button{position:absolute;border-radius:3px;border:2px solid transparent;background:transparent;min-height:0;padding:0}
+.circuit-art button:hover,.circuit-art button[aria-pressed=true]{background:#12c6ac14;box-shadow:inset 0 0 0 2px #0c9487}
+.circuit-art button.connected{border-color:#d67513}
+#drawing-scroll{overflow:auto}
+#drawing-scroll.large .circuit-art{min-width:960px}
+.pcb-stage #wiring button{margin:3px 0}
+#cam-map{margin-top:10px;background:#0c1d31;border-radius:9px;padding:8px}
+#cam-map svg{display:block;width:100%;height:190px}
+#cam-map small{display:block;text-align:center;color:#adcec9}
+@media(max-height:840px){.fab-grid>div{position:static}}
+.pcb-stage #wiring .circuit-art button{margin:0}
+.fab-grid td button[aria-pressed=true]{color:white}
+#drawing-scroll{margin-top:9px}
+#drawing-scroll img{min-height:100px}
+#drawing-scroll:not(.large) .circuit-art{max-width:calc(362px * var(--ratio,1.15));margin-inline:auto}
+#drawing-scroll img{min-height:0}
+#pin-use{padding:10px 0;color:var(--muted);font-size:.85rem}

@@ -112,12 +112,12 @@ def prepare_project(source, board):
     body=body.replace('(attr exclude_from_pos_files exclude_from_bom)','(attr exclude_from_pos_files)')
     # Carry the schematic's explicitly unused IC outputs through to PCB parity.
     netlist = (source.parent / 'connectivity.xml').read_text()
-    for pin in re.findall(r'name="unconnected-\(U1-Pad(\d+)\)"',netlist):
+    for unused,pin in re.findall(r'name="(unconnected-\(U1-[^-()]*-?Pad(\d+)\))"',netlist):
         def pin_net(match):
             pad=match.group()
             if '(net "' in pad:
                 return pad
-            return pad.replace('(uuid "', f'(net "unconnected-(U1-Pad{pin})")\n\t\t\t(uuid "')
+            return pad.replace('(uuid "', f'(net "{unused}")\n\t\t\t(uuid "')
         body=re.sub(r'\t\t\(pad "'+pin+r'" thru_hole [^\n]*\n(?:\t{3}[^\n]*\n)*\t\t\)', pin_net, body)
     if board.slug=='potentiometer-reference':
         body=body.replace('(gr_rect\n\t\t(start 0 0)', '(gr_rect\n\t\t(start -2 0)')
@@ -142,7 +142,7 @@ def export(board, workspace):
     package=SITE / board.kicad.lstrip('/')
     with ZipFile(package) as archive:
         for item in archive.namelist():
-            if item.endswith('/') or '/cam/' in item or item.startswith('cam/') or Path(item).name in ('Build-guide.pdf','START-HERE.txt','drill-report.txt','schematic.pdf'):
+            if item.startswith('sheets/') or item.endswith('/') or '/cam/' in item or item.startswith('cam/') or Path(item).name in ('Build-guide.pdf','START-HERE.txt','drill-report.txt','schematic.pdf'):
                 continue
             archive.extract(item,folder)
     source,=folder.rglob('*.kicad_pcb')
@@ -224,6 +224,8 @@ def write_package(board, folder, pdf):
     (folder/'START-HERE.txt').write_text('\n'.join(lines)+'\n')
     if board.number==1:
         (folder/'README.md').write_text('# Transistor switch\n\nOpen START-HERE.txt for the current file list and lab workflow.\n')
+    from resources import extras
+    extras(board,folder,pdf)
     target=SITE/board.kicad.lstrip('/')
     stage=target.with_suffix('.zip.tmp')
     with ZipFile(stage,'w',ZIP_DEFLATED) as z:

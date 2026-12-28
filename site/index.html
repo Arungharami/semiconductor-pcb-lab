@@ -1,394 +1,401 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn to design, mill, assemble and test printed circuit boards with the Semiconductor PCB Lab.">
-<meta name="robots" content="noindex">
-<title>PCB design studio · Semiconductor PCB Lab</title>
-<link rel="stylesheet" href="/catalog.css"><script defer src="/catalog.js"></script></head>
-<body><header class="top"><div class="wrap nav"><a class="brand" href="/"><i class="chip" aria-hidden="true"></i>Semiconductor PCB Lab</a>
-<nav aria-label="Main"><a href="/#designs">Design library</a><a href="/workflow.html">Build guide</a>
-<a href="/transistor-switch.html">Starter lab</a></nav></div></header>
+<meta name="description" content="Learn to design, mill, assemble and test printed circuit boards with the FAU Semiconductor Virtual PCB Laboratory.">
+<link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex">
+<title>PCB design studio · FAU Semiconductor Virtual PCB Laboratory</title>
+<link rel="stylesheet" href="/catalog.css"><script defer src="/academy.js"></script><script defer src="/catalog.js"></script><script defer src="/scene.js"></script><link rel="stylesheet" href="/academy.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav">
+<a class="brand" href="/"><i class="chip" aria-hidden="true"></i>FAU Semiconductor Virtual PCB Laboratory</a>
+<nav aria-label="Main"><a href="/#designs">PCB library</a><a href="/boards/2n3904-transistor-switch.html#fabricate">S64 workflow</a><a href="/progress.html">My progress</a></nav>
+<div class="actions"><button id="theme" aria-label="Toggle dark theme">◐</button><details class="menu"><summary>Menu ☰</summary><div><a href="/">Home</a><a href="/learn.html">Learning path</a><a href="/#designs">PCB library</a><a href="/boards/2n3904-transistor-switch.html#studio">Design studio</a><a href="/boards/2n3904-transistor-switch.html#bench">Virtual electronics bench</a><a href="/components.html">Component library</a><a href="/boards/2n3904-transistor-switch.html#fabricate">Manufacturing lab</a><a href="/downloads.html">Downloads</a><a href="/progress.html">My lab progress</a><a href="/about.html">About and research</a></div></details></div>
+</div></header><div id="main"></div>
 <main class="wrap">
-<section class="hero"><div class="intro-copy">
-<p class="kicker">Interactive electronics lab</p>
-<h1>PCB design studio</h1>
-<p>Choose a board, inspect the layout and download a complete KiCad kit for your supervised ProtoMat S64 session.</p>
-<div class="actions"><a class="button" href="/boards/2n3904-transistor-switch.html">Open starter board <span aria-hidden="true">↗</span></a>
-<a class="ghost" href="/workflow.html">How to make a PCB</a></div></div>
-<a class="featured" href="/boards/2n3904-transistor-switch.html" aria-label="Explore the transistor switch">
-<img src="/previews/2n3904-transistor-switch.svg" width="480" height="350" alt="Assembled transistor switch illustration">
-<span>2N3904 transistor switch &nbsp;·&nbsp; 40 × 32 mm</span></a></section>
+<section class="hero"><div class="intro-copy"><p class="kicker">PCB studio &nbsp; / &nbsp; 01 of 40</p>
+<h1>Build a transistor switch.</h1><p>Explore the circuit, switch on the LED and follow the board from KiCad to a supervised ProtoMat S64 session.</p>
+<div class="actions"><a class="button" href="/boards/2n3904-transistor-switch.html">Start My First PCB →</a><a class="ghost" href="#designs">Explore all 40 designs</a></div>
+<p class="quick"><a href="/boards/2n3904-transistor-switch.html#studio">Open design studio</a> · <a href="/boards/2n3904-transistor-switch.html#fabricate">Learn the S64 workflow</a> · <a href="/downloads/transistor-switch-kit.zip" download>Download starter kit</a></p>
+</div><div id="demo"><div class="scene" data-scene="2n3904-transistor-switch"><div class="viewport"><img src="/previews/2n3904-transistor-switch.svg" alt="Illustration of 2N3904 Transistor Switch"><canvas hidden aria-label="Illustrative 3D assembly. Drag to orbit, shift-drag to pan, or use controls."></canvas><div class="labels"></div></div>
+<div class="actions camera"><button data-cam="iso">Reset</button><button data-cam="top">Top</button><button data-cam="bottom">Bottom</button><button data-cam="orbit">Orbit</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button data-cam="explode" aria-pressed="false">Explode</button><button data-cam="full">Fullscreen</button></div>
+<details><summary>Layers, labels and assembly</summary><div class="actions">
+<select aria-label="Copper" class="metal"><option>All copper</option><option>Bottom only</option><option>Hide copper</option></select>
+<label><input type="checkbox" class="only"> Isolate</label><label><input type="checkbox" class="text" checked> Labels</label>
+<label><input type="checkbox" class="mask"> Finished look</label>
+<label>Board opacity <input type="range" min="0" max="100" value="64" class="opacity"></label>
+<label>Parts installed <input type="range" min="0" max="7" value="7" class="sequence"></label></div></details>
+<small>Illustrative bodies · Translucent board reveals copper · Drag to orbit, Shift + drag to pan.</small></div><div class="actions"><select id="demoPart" aria-label="Inspect a part"></select><select id="demoNet" aria-label="Highlight net"></select><a href="/boards/2n3904-transistor-switch.html#bench">Try the circuit ↗</a></div><p id="demoRole" aria-live="polite"></p></div></section>
+<div class="paths"><a href="/?level=Beginner#designs">01 &nbsp; Beginner <small>Polarity, assembly and continuity</small></a><a href="/?level=Intermediate#designs">02 &nbsp; Intermediate <small>Timing, measurement and two layers</small></a><a href="/?level=Advanced#designs">03 &nbsp; Advanced <small>Logic, interfaces and research</small></a></div>
 <section id="designs" class="section"><div class="library-head"><h2>Design library</h2>
 <div class="filters" role="search" aria-label="Filter PCB designs">
 <label class="search"><input id="board-search" aria-label="Search designs and parts" type="search" placeholder="Search boards or components"></label>
 </div></div>
 <p class="kit-hint">Each build kit includes the editable KiCad project, a printable layout guide and the copper, outline and drill files for CircuitPro PM.</p>
-<div class="toolbar"><div class="switch" role="group" aria-label="Copper layers">
+<div class="actions"><select id="level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><select id="topic" aria-label="Topic"><option value="">All topics</option><option>LED circuits</option><option>Sensors</option><option>Analog electronics</option><option>Digital logic</option><option>Communication</option><option>Power distribution</option><option>Testing and calibration</option></select><a href="/compare.html">Compare boards ⇄</a><a href="/learn.html">Learning path</a></div><div class="toolbar"><div class="switch" role="group" aria-label="Copper layers">
 <button type="button" data-filter="all" aria-pressed="true">All boards</button>
 <button type="button" data-filter="single" aria-pressed="false">Single-sided</button>
 <button type="button" data-filter="double" aria-pressed="false">Double-sided</button>
 </div><span id="result-count" role="status">40 designs</span></div>
 <div id="empty" hidden><h3>No matching boards</h3><button type="button" class="button">Clear filters</button></div>
-<div class="grid"><article class="card" data-board="2n3904 transistor switch switch an led using a low-side transistor. j1 5 v input; j2 shunt header; q1 onsemi 2n3904; d1 red led; r1 470 ohm; r2 4.7k; r3 100k" data-track="single">
+<div class="grid"><article class="card" data-board="2n3904 transistor switch switch an led using a low-side transistor. j1 5 v input; j2 shunt header; q1 onsemi 2n3904; d1 red led; r1 470 ohm; r2 4.7k; r3 100k close j2 and current through r2 drives q1. q1 connects the led branch to ground through its collector and emitter. open j2 and r3 holds the base low. led circuits d1 red led j1 5 v in j2 enable shunt q1 2n3904 r1 470 r2 4.7k r3 100k" data-track="single" data-level="Beginner" data-topics="LED circuits">
 <a href="/boards/2n3904-transistor-switch.html" class="card-main">
 <div class="preview"><img src="/previews/2n3904-transistor-switch.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>2N3904 Transistor Switch</h3><p>Switch an LED using a low-side transistor.</p>
-<small>7 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Beginner · 40 × 32 mm<br>7 parts · 15 holes · 5 V IN<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/2n3904-transistor-switch.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/transistor-switch-kit.zip" download aria-label="Download 2N3904 Transistor Switch KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/2n3904-transistor-switch.pdf" download aria-label="Download 2N3904 Transistor Switch PDF">PDF</a></div>
-</article><article class="card" data-board="power indicator learn polarity and size an led resistor. j1 5 v input; r1 1k; d1 red led" data-track="single">
+</article><article class="card" data-board="power indicator learn polarity and size an led resistor. j1 5 v input; r1 1k; d1 red led the 5 v supply drives current through r1 and the led. the led lights when forward biased, with the current set by the resistor and the led voltage drop. led circuits power distribution d1 red led j1 5 v input r1 1k" data-track="single" data-level="Beginner" data-topics="LED circuits,Power distribution">
 <a href="/boards/power-indicator.html" class="card-main">
 <div class="preview"><img src="/previews/power-indicator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Power Indicator</h3><p>Learn polarity and size an LED resistor.</p>
-<small>3 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>3 parts · 6 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/power-indicator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/power-indicator-kicad.zip" download aria-label="Download Power Indicator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/power-indicator.pdf" download aria-label="Download Power Indicator PDF">PDF</a></div>
-</article><article class="card" data-board="button pull-up read an active-low button without a floating input. j1 5 v input; j2 signal header; r1 10k; sw1 momentary normally open" data-track="single">
+</article><article class="card" data-board="button pull-up read an active-low button without a floating input. j1 5 v input; j2 signal header; r1 10k; sw1 momentary normally open r1 keeps sig high when the button is released. pressing the button connects sig to ground, producing an active-low output. digital logic j1 5 v input j2 signal header r1 10k sw1 momentary normally open" data-track="single" data-level="Beginner" data-topics="Digital logic">
 <a href="/boards/button-pull-up.html" class="card-main">
 <div class="preview"><img src="/previews/button-pull-up.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Button Pull-up</h3><p>Read an active-low button without a floating input.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 10 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/button-pull-up.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/button-pull-up-kicad.zip" download aria-label="Download Button Pull-up KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/button-pull-up.pdf" download aria-label="Download Button Pull-up PDF">PDF</a></div>
-</article><article class="card" data-board="button pull-down read an active-high button. j1 5 v input; j2 signal header; r1 10k; sw1 momentary normally open" data-track="single">
+</article><article class="card" data-board="button pull-down read an active-high button. j1 5 v input; j2 signal header; r1 10k; sw1 momentary normally open r1 keeps sig low when the button is released. pressing the button connects sig to 5 v. digital logic j1 5 v input j2 signal header r1 10k sw1 momentary normally open" data-track="single" data-level="Beginner" data-topics="Digital logic">
 <a href="/boards/button-pull-down.html" class="card-main">
 <div class="preview"><img src="/previews/button-pull-down.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Button Pull-down</h3><p>Read an active-high button.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 10 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/button-pull-down.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/button-pull-down-kicad.zip" download aria-label="Download Button Pull-down KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/button-pull-down.pdf" download aria-label="Download Button Pull-down PDF">PDF</a></div>
-</article><article class="card" data-board="divider reference use two resistors to produce half the supply. j1 5 v input; j2 output test header; r1 10k; r2 10k" data-track="single">
+</article><article class="card" data-board="divider reference use two resistors to produce half the supply. j1 5 v input; j2 output test header; r1 10k; r2 10k equal resistors share the supply voltage. the unloaded midpoint sits near half the input. analog electronics testing and calibration j1 5 v input j2 output test header r1 10k r2 10k" data-track="single" data-level="Beginner" data-topics="Analog electronics,Testing and calibration">
 <a href="/boards/divider-reference.html" class="card-main">
 <div class="preview"><img src="/previews/divider-reference.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Divider Reference</h3><p>Use two resistors to produce half the supply.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/divider-reference.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/divider-reference-kicad.zip" download aria-label="Download Divider Reference KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/divider-reference.pdf" download aria-label="Download Divider Reference PDF">PDF</a></div>
-</article><article class="card" data-board="potentiometer reference create an adjustable voltage. j1 5 v input; j2 output; rv1 10k linear potentiometer" data-track="single">
+</article><article class="card" data-board="potentiometer reference create an adjustable voltage. j1 5 v input; j2 output; rv1 10k linear potentiometer the potentiometer divides the supply across its end terminals. its wiper moves between the two voltages and provides the adjustable output. analog electronics j1 5 v input j2 output rv1 10k linear potentiometer" data-track="single" data-level="Beginner" data-topics="Analog electronics">
 <a href="/boards/potentiometer-reference.html" class="card-main">
 <div class="preview"><img src="/previews/potentiometer-reference.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Potentiometer Reference</h3><p>Create an adjustable voltage.</p>
-<small>3 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 43.91 × 41.91 mm<br>3 parts · 7 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/potentiometer-reference.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/potentiometer-reference-kicad.zip" download aria-label="Download Potentiometer Reference KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/potentiometer-reference.pdf" download aria-label="Download Potentiometer Reference PDF">PDF</a></div>
-</article><article class="card" data-board="light sensor divider convert light changes into voltage changes. j1 5 v input; j2 output; r1 10k; ldr1 photoresistor" data-track="single">
+</article><article class="card" data-board="light sensor divider convert light changes into voltage changes. j1 5 v input; j2 output; r1 10k; ldr1 photoresistor as light increases, the photoresistor decreases in resistance. with the sensor on the supply side of the divider, the output rises. sensors j1 5 v input j2 output ldr1 photoresistor r1 10k" data-track="single" data-level="Beginner" data-topics="Sensors">
 <a href="/boards/light-sensor-divider.html" class="card-main">
 <div class="preview"><img src="/previews/light-sensor-divider.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Light Sensor Divider</h3><p>Convert light changes into voltage changes.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/light-sensor-divider.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/light-sensor-divider-kicad.zip" download aria-label="Download Light Sensor Divider KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/light-sensor-divider.pdf" download aria-label="Download Light Sensor Divider PDF">PDF</a></div>
-</article><article class="card" data-board="thermistor divider measure a change in temperature as a voltage. j1 5 v input; j2 output; r1 10k 1%; th1 10k ntc at 25 c" data-track="single">
+</article><article class="card" data-board="thermistor divider measure a change in temperature as a voltage. j1 5 v input; j2 output; r1 10k 1%; th1 10k ntc at 25 c as the ntc warms, its resistance falls. the divider midpoint falls because the ntc connects to ground. sensors j1 5 v input j2 output r1 10k 1% th1 10k ntc at 25 c" data-track="single" data-level="Beginner" data-topics="Sensors">
 <a href="/boards/thermistor-divider.html" class="card-main">
 <div class="preview"><img src="/previews/thermistor-divider.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Thermistor Divider</h3><p>Measure a change in temperature as a voltage.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/thermistor-divider.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/thermistor-divider-kicad.zip" download aria-label="Download Thermistor Divider KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/thermistor-divider.pdf" download aria-label="Download Thermistor Divider PDF">PDF</a></div>
-</article><article class="card" data-board="rc low-pass slow a voltage transition at an output node. j1 signal input 0-5 v; j2 output; r1 10k; c1 1uf nonpolar" data-track="single">
+</article><article class="card" data-board="rc low-pass slow a voltage transition at an output node. j1 signal input 0-5 v; j2 output; r1 10k; c1 1uf nonpolar r1 and c1 slow changes at the output. after a step, the output moves toward the input over a time scale of r × c. analog electronics c1 1uf nonpolar j1 signal input 0-5 v j2 output r1 10k" data-track="single" data-level="Beginner" data-topics="Analog electronics">
 <a href="/boards/rc-low-pass.html" class="card-main">
 <div class="preview"><img src="/previews/rc-low-pass.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>RC Low-pass</h3><p>Slow a voltage transition at an output node.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · signal input 0-5 V<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/rc-low-pass.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/rc-low-pass-kicad.zip" download aria-label="Download RC Low-pass KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/rc-low-pass.pdf" download aria-label="Download RC Low-pass PDF">PDF</a></div>
-</article><article class="card" data-board="rc high-pass observe a pulse at each signal transition. j1 signal input 0-2 v; j2 scope output; c1 100nf; r1 100k" data-track="single">
+</article><article class="card" data-board="rc high-pass observe a pulse at each signal transition. j1 signal input 0-2 v; j2 scope output; c1 100nf; r1 100k c1 passes changes in the input. r1 returns the output to ground after each transition, creating brief positive and negative pulses. analog electronics c1 100nf j1 signal input 0-2 v j2 scope output r1 100k" data-track="single" data-level="Beginner" data-topics="Analog electronics">
 <a href="/boards/rc-high-pass.html" class="card-main">
 <div class="preview"><img src="/previews/rc-high-pass.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>RC High-pass</h3><p>Observe a pulse at each signal transition.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · signal input 0-2 V<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/rc-high-pass.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/rc-high-pass-kicad.zip" download aria-label="Download RC High-pass KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/rc-high-pass.pdf" download aria-label="Download RC High-pass PDF">PDF</a></div>
-</article><article class="card" data-board="diode polarity protection explore the voltage drop of a series schottky diode. j1 5 v input; j2 output; d1 1n5819; r1 2.2k load" data-track="single">
+</article><article class="card" data-board="diode polarity protection explore the voltage drop of a series schottky diode. j1 5 v input; j2 output; d1 1n5819; r1 2.2k load d1 conducts when the supply has the correct polarity and blocks normal reverse current. r1 provides a small load to measure the forward drop. analog electronics power distribution d1 1n5819 j1 5 v input j2 output r1 2.2k load" data-track="single" data-level="Beginner" data-topics="Analog electronics,Power distribution">
 <a href="/boards/diode-polarity-protection.html" class="card-main">
 <div class="preview"><img src="/previews/diode-polarity-protection.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Diode Polarity Protection</h3><p>Explore the voltage drop of a series Schottky diode.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/diode-polarity-protection.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/diode-polarity-protection-kicad.zip" download aria-label="Download Diode Polarity Protection KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/diode-polarity-protection.pdf" download aria-label="Download Diode Polarity Protection PDF">PDF</a></div>
-</article><article class="card" data-board="dual-color indicator select between two leds with a changeover switch. j1 5 v input; sw1 spdt; r1/r2 1k; d1 red led; d2 green led" data-track="single">
+</article><article class="card" data-board="dual-color indicator select between two leds with a changeover switch. j1 5 v input; sw1 spdt; r1/r2 1k; d1 red led; d2 green led the selector connects 5 v to one led branch at a time. each branch has its own current-limiting resistor. led circuits d1 red led d2 green led j1 5 v input r1 1k r2 1k sw1 spdt" data-track="single" data-level="Intermediate" data-topics="LED circuits">
 <a href="/boards/dual-color-indicator.html" class="card-main">
 <div class="preview"><img src="/previews/dual-color-indicator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Dual-Color Indicator</h3><p>Select between two LEDs with a changeover switch.</p>
-<small>6 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 13 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/dual-color-indicator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/dual-color-indicator-kicad.zip" download aria-label="Download Dual-Color Indicator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/dual-color-indicator.pdf" download aria-label="Download Dual-Color Indicator PDF">PDF</a></div>
-</article><article class="card" data-board="continuity practice board trace known connections with a meter before using power. tp1-tp6 test pads; r1 1k" data-track="single">
+</article><article class="card" data-board="continuity practice board trace known connections with a meter before using power. tp1-tp6 test pads; r1 1k the three pairs demonstrate a direct copper connection, a resistive connection and an open circuit. this board is measured unpowered. testing and calibration r1 1k tp1 test pads tp2 test pads tp3 test pads tp4 test pads tp5 test pads tp6 test pads" data-track="single" data-level="Beginner" data-topics="Testing and calibration">
 <a href="/boards/continuity-practice-board.html" class="card-main">
 <div class="preview"><img src="/previews/continuity-practice-board.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Continuity Practice Board</h3><p>Trace known connections with a meter before using power.</p>
-<small>7 components &nbsp; · &nbsp; 5 nets</small></div></a>
+<small>Beginner · 61.595 × 61.595 mm<br>7 parts · 8 holes · Unpowered continuity<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/continuity-practice-board.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/continuity-practice-board-kicad.zip" download aria-label="Download Continuity Practice Board KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/continuity-practice-board.pdf" download aria-label="Download Continuity Practice Board PDF">PDF</a></div>
-</article><article class="card" data-board="reed switch indicator detect a magnet with a normally open reed contact. j1 5 v input; sw1 normally open reed; r1 1k; d1 led" data-track="single">
+</article><article class="card" data-board="reed switch indicator detect a magnet with a normally open reed contact. j1 5 v input; sw1 normally open reed; r1 1k; d1 led a nearby magnet closes the reed contact. current then flows through the resistor and led. led circuits sensors d1 led j1 5 v input r1 1k sw1 normally open reed" data-track="single" data-level="Beginner" data-topics="LED circuits,Sensors">
 <a href="/boards/reed-switch-indicator.html" class="card-main">
 <div class="preview"><img src="/previews/reed-switch-indicator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Reed Switch Indicator</h3><p>Detect a magnet with a normally open reed contact.</p>
-<small>4 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Beginner · 41.91 × 41.91 mm<br>4 parts · 8 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/reed-switch-indicator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/reed-switch-indicator-kicad.zip" download aria-label="Download Reed Switch Indicator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/reed-switch-indicator.pdf" download aria-label="Download Reed Switch Indicator PDF">PDF</a></div>
-</article><article class="card" data-board="open-drain pull-up adapter practice interfacing an open-drain output at 3.3 v. j1 3.3 v input; j2 open-drain input; j3 logic output; r1 4.7k" data-track="single">
+</article><article class="card" data-board="open-drain pull-up adapter practice interfacing an open-drain output at 3.3 v. j1 3.3 v input; j2 open-drain input; j3 logic output; r1 4.7k r1 pulls the signal up to 3.3 v when a connected device releases it. the device can pull the shared signal down to ground. digital logic communication j1 3.3 v input j2 open-drain input j3 logic output r1 4.7k" data-track="single" data-level="Intermediate" data-topics="Digital logic,Communication">
 <a href="/boards/open-drain-pull-up-adapter.html" class="card-main">
 <div class="preview"><img src="/previews/open-drain-pull-up-adapter.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Open-drain Pull-up Adapter</h3><p>Practice interfacing an open-drain output at 3.3 V.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Intermediate · 41.91 × 41.91 mm<br>4 parts · 8 holes · 3.3 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/open-drain-pull-up-adapter.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/open-drain-pull-up-adapter-kicad.zip" download aria-label="Download Open-drain Pull-up Adapter KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/open-drain-pull-up-adapter.pdf" download aria-label="Download Open-drain Pull-up Adapter PDF">PDF</a></div>
-</article><article class="card" data-board="led current comparison compare branches with different resistor values. j1 5 v input; r1 330 ohm; r2 1k; d1/d2 matched red leds" data-track="single">
+</article><article class="card" data-board="led current comparison compare branches with different resistor values. j1 5 v input; r1 330 ohm; r2 1k; d1/d2 matched red leds the two leds share a supply but have separate resistors. the branch with the lower resistance draws more current when the leds have similar forward voltages. led circuits testing and calibration d1 matched red leds d2 matched red leds j1 5 v input r1 330 ohm r2 1k" data-track="single" data-level="Beginner" data-topics="LED circuits,Testing and calibration">
 <a href="/boards/led-current-comparison.html" class="card-main">
 <div class="preview"><img src="/previews/led-current-comparison.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>LED Current Comparison</h3><p>Compare branches with different resistor values.</p>
-<small>5 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Beginner · 41.91 × 61.595 mm<br>5 parts · 10 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/led-current-comparison.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/led-current-comparison-kicad.zip" download aria-label="Download LED Current Comparison KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/led-current-comparison.pdf" download aria-label="Download LED Current Comparison PDF">PDF</a></div>
-</article><article class="card" data-board="push-button mosfet switch switch a small led load with a logic-level fet. j1 5 v input; sw1 normally open; q1 ao3400a with sot-23 footprint; r1 100k; r2 1k; d1 led" data-track="single">
+</article><article class="card" data-board="push-button mosfet switch switch a small led load with a logic-level fet. j1 5 v input; sw1 normally open; q1 ao3400a with sot-23 footprint; r1 100k; r2 1k; d1 led the button drives the mosfet gate high and turns on the led branch. r1 returns the gate low on release. led circuits d1 led j1 5 v input q1 ao3400a with sot-23 footprint r1 100k r2 1k sw1 normally open" data-track="single" data-level="Intermediate" data-topics="LED circuits">
 <a href="/boards/push-button-mosfet-switch.html" class="card-main">
 <div class="preview"><img src="/previews/push-button-mosfet-switch.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Push-button MOSFET Switch</h3><p>Switch a small LED load with a logic-level FET.</p>
-<small>6 components &nbsp; · &nbsp; 5 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 10 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/push-button-mosfet-switch.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/push-button-mosfet-switch-kicad.zip" download aria-label="Download Push-button MOSFET Switch KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/push-button-mosfet-switch.pdf" download aria-label="Download Push-button MOSFET Switch PDF">PDF</a></div>
-</article><article class="card" data-board="rc reservoir demonstrator watch a capacitor discharge through a known resistor. j1 5 v input; sw1 normally open; r1 1k; r2 10k; c1 100uf rated at least 10 v; j2 test header" data-track="single">
+</article><article class="card" data-board="rc reservoir demonstrator watch a capacitor discharge through a known resistor. j1 5 v input; sw1 normally open; r1 1k; r2 10k; c1 100uf rated at least 10 v; j2 test header press the button to charge c1 through r1. release it and c1 discharges through r2. the output follows the capacitor voltage. analog electronics c1 100uf rated at least 10 v j1 5 v input j2 test header r1 1k r2 10k sw1 normally open" data-track="single" data-level="Intermediate" data-topics="Analog electronics">
 <a href="/boards/rc-reservoir-demonstrator.html" class="card-main">
 <div class="preview"><img src="/previews/rc-reservoir-demonstrator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>RC Reservoir Demonstrator</h3><p>Watch a capacitor discharge through a known resistor.</p>
-<small>6 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 12 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/rc-reservoir-demonstrator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/rc-reservoir-demonstrator-kicad.zip" download aria-label="Download RC Reservoir Demonstrator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/rc-reservoir-demonstrator.pdf" download aria-label="Download RC Reservoir Demonstrator PDF">PDF</a></div>
-</article><article class="card" data-board="audio attenuator observe a passive line-level pad on a scope. j1 line input up to 1 vrms; j2 output; r1 10k; r2 3.3k" data-track="single">
+</article><article class="card" data-board="audio attenuator observe a passive line-level pad on a scope. j1 line input up to 1 vrms; j2 output; r1 10k; r2 3.3k r1 and r2 form an unloaded divider that reduces the signal amplitude to about one quarter. a lower output load changes the ratio. analog electronics j1 line input up to 1 vrms j2 output r1 10k r2 3.3k" data-track="single" data-level="Intermediate" data-topics="Analog electronics">
 <a href="/boards/audio-attenuator.html" class="card-main">
 <div class="preview"><img src="/previews/audio-attenuator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>Audio Attenuator</h3><p>Observe a passive line-level pad on a scope.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Intermediate · 41.91 × 41.91 mm<br>4 parts · 8 holes · line input up to 1 Vrms<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/audio-attenuator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/audio-attenuator-kicad.zip" download aria-label="Download Audio Attenuator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/audio-attenuator.pdf" download aria-label="Download Audio Attenuator PDF">PDF</a></div>
-</article><article class="card" data-board="trs breakout identify stereo tip, ring and sleeve on a passive breakout. j1 trs jack with verified datasheet pin mapping; j2 three-pin header" data-track="single">
+</article><article class="card" data-board="trs breakout identify stereo tip, ring and sleeve on a passive breakout. j1 trs jack with verified datasheet pin mapping; j2 three-pin header the three traces connect the jack’s tip, ring and sleeve separately to the output header. check the panel jack’s real terminal mapping before wiring it. communication j1 trs jack with verified datasheet pin mapping j2 three-pin header" data-track="single" data-level="Intermediate" data-topics="Communication">
 <a href="/boards/trs-breakout.html" class="card-main">
 <div class="preview"><img src="/previews/trs-breakout.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag single">Single-sided</span></div>
 <div class="card-copy"><h3>TRS Breakout</h3><p>Identify stereo tip, ring and sleeve on a passive breakout.</p>
-<small>2 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Intermediate · 41.91 × 22.225 mm<br>2 parts · 6 holes · Unpowered continuity<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/trs-breakout.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/trs-breakout-kicad.zip" download aria-label="Download TRS Breakout KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/trs-breakout.pdf" download aria-label="Download TRS Breakout PDF">PDF</a></div>
-</article><article class="card" data-board="two-layer registration coupon measure alignment and prove a layer transition. tp1-tp4 test pads; v1/v2 accessible wire stitch holes" data-track="double">
+</article><article class="card" data-board="two-layer registration coupon measure alignment and prove a layer transition. tp1-tp4 test pads; v1/v2 accessible wire stitch holes the loop travels across both copper faces. the v1 and v2 holes mark the required interconnects, and the two separate islands let you check isolation. testing and calibration tp1 test pads tp2 test pads tp3 test pads tp4 test pads v1 accessible wire stitch holes v2 accessible wire stitch holes" data-track="double" data-level="Intermediate" data-topics="Testing and calibration">
 <a href="/boards/two-layer-registration-coupon.html" class="card-main">
 <div class="preview"><img src="/previews/two-layer-registration-coupon.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Two-Layer Registration Coupon</h3><p>Measure alignment and prove a layer transition.</p>
-<small>6 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 6 holes · Unpowered continuity<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/two-layer-registration-coupon.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/two-layer-registration-coupon-kicad.zip" download aria-label="Download Two-Layer Registration Coupon KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/two-layer-registration-coupon.pdf" download aria-label="Download Two-Layer Registration Coupon PDF">PDF</a></div>
-</article><article class="card" data-board="power distribution breakout distribute 5 v to three low-current headers. j1 5 v input; j2-j4 outputs; c1 100nf; c2 10uf rated at least 10 v" data-track="double">
+</article><article class="card" data-board="power distribution breakout distribute 5 v to three low-current headers. j1 5 v input; j2-j4 outputs; c1 100nf; c2 10uf rated at least 10 v the input provides a common 5 v rail and return for the three outputs. the capacitors bypass fast changes and provide local charge. power distribution c1 100nf c2 10uf rated at least 10 v j1 5 v input j2 outputs j3 outputs j4 outputs" data-track="double" data-level="Intermediate" data-topics="Power distribution">
 <a href="/boards/power-distribution-breakout.html" class="card-main">
 <div class="preview"><img src="/previews/power-distribution-breakout.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Power Distribution Breakout</h3><p>Distribute 5 V to three low-current headers.</p>
-<small>6 components &nbsp; · &nbsp; 2 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 12 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/power-distribution-breakout.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/power-distribution-breakout-kicad.zip" download aria-label="Download Power Distribution Breakout KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/power-distribution-breakout.pdf" download aria-label="Download Power Distribution Breakout PDF">PDF</a></div>
-</article><article class="card" data-board="dual divider reference compare independent 2.5 v and roughly 1.65 v references. j1 5 v input; j2 two-output header; r1/r2 10k; r3 20k; r4 10k" data-track="double">
+</article><article class="card" data-board="dual divider reference compare independent 2.5 v and roughly 1.65 v references. j1 5 v input; j2 two-output header; r1/r2 10k; r3 20k; r4 10k two separate resistor pairs share a supply. their tap voltages are set independently by each pair’s ratio. analog electronics testing and calibration j1 5 v input j2 two-output header r1 10k r2 10k r3 20k r4 10k" data-track="double" data-level="Intermediate" data-topics="Analog electronics,Testing and calibration">
 <a href="/boards/dual-divider-reference.html" class="card-main">
 <div class="preview"><img src="/previews/dual-divider-reference.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Dual Divider Reference</h3><p>Compare independent 2.5 V and roughly 1.65 V references.</p>
-<small>6 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 13 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/dual-divider-reference.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/dual-divider-reference-kicad.zip" download aria-label="Download Dual Divider Reference KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/dual-divider-reference.pdf" download aria-label="Download Dual Divider Reference PDF">PDF</a></div>
-</article><article class="card" data-board="inverting logic probe invert a 5 v logic signal and check its output state. u1 sn74hc14 dip-14; j1 5 v input; j2 signal input; j3 signal output; c1 100nf; r1 100k" data-track="double">
+</article><article class="card" data-board="inverting logic probe invert a 5 v logic signal and check its output state. u1 sn74hc14 dip-14; j1 5 v input; j2 signal input; j3 signal output; c1 100nf; r1 100k one 74hc14 gate inverts the input. its schmitt-trigger thresholds make the output transition cleanly as the input crosses the switching level. digital logic c1 100nf j1 5 v input j2 signal input j3 signal output r1 100k u1 sn74hc14 dip-14" data-track="double" data-level="Intermediate" data-topics="Digital logic">
 <a href="/boards/inverting-logic-probe.html" class="card-main">
 <div class="preview"><img src="/previews/inverting-logic-probe.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Inverting Logic Probe</h3><p>Invert a 5 V logic signal and check its output state.</p>
-<small>6 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Intermediate · 61.595 × 41.91 mm<br>6 parts · 24 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/inverting-logic-probe.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/inverting-logic-probe-kicad.zip" download aria-label="Download Inverting Logic Probe KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/inverting-logic-probe.pdf" download aria-label="Download Inverting Logic Probe PDF">PDF</a></div>
-</article><article class="card" data-board="schmitt rc button turn a slow-changing rc input into a clean logic edge. u1 sn74hc14 dip-14; j1 5 v input; j2 scope header; sw1 normally open; r1 100k; r2 1k; c1 100nf; c2 100nf" data-track="double">
+</article><article class="card" data-board="schmitt rc button turn a slow-changing rc input into a clean logic edge. u1 sn74hc14 dip-14; j1 5 v input; j2 scope header; sw1 normally open; r1 100k; r2 1k; c1 100nf; c2 100nf the button and rc network make a slowly changing input voltage. the schmitt gate turns that ramp into a sharp digital transition. digital logic c1 100nf c2 100nf j1 5 v input j2 scope header r1 100k r2 1k sw1 normally open u1 sn74hc14 dip-14" data-track="double" data-level="Intermediate" data-topics="Digital logic">
 <a href="/boards/schmitt-rc-button.html" class="card-main">
 <div class="preview"><img src="/previews/schmitt-rc-button.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Schmitt RC Button</h3><p>Turn a slow-changing RC input into a clean logic edge.</p>
-<small>8 components &nbsp; · &nbsp; 5 nets</small></div></a>
+<small>Intermediate · 61.595 × 61.595 mm<br>8 parts · 28 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/schmitt-rc-button.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/schmitt-rc-button-kicad.zip" download aria-label="Download Schmitt RC Button KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/schmitt-rc-button.pdf" download aria-label="Download Schmitt RC Button PDF">PDF</a></div>
-</article><article class="card" data-board="555 pulse generator generate a repeating slow square wave. u1 ne555 dip-8; j1 5 v input; j2 output; r1 10k; r2 68k; c1 10uf; c2 10nf; c3 100nf" data-track="double">
+</article><article class="card" data-board="555 pulse generator generate a repeating slow square wave. u1 ne555 dip-8; j1 5 v input; j2 output; r1 10k; r2 68k; c1 10uf; c2 10nf; c3 100nf the timing capacitor repeatedly charges through r1 and r2 and discharges through r2 and the timer’s discharge pin. u1 changes its output at the timer thresholds. analog electronics digital logic c1 10uf c2 10nf c3 100nf j1 5 v input j2 output r1 10k r2 68k u1 ne555 dip-8" data-track="double" data-level="Intermediate" data-topics="Analog electronics,Digital logic">
 <a href="/boards/555-pulse-generator.html" class="card-main">
 <div class="preview"><img src="/previews/555-pulse-generator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>555 Pulse Generator</h3><p>Generate a repeating slow square wave.</p>
-<small>8 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Intermediate · 61.595 × 61.595 mm<br>8 parts · 22 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/555-pulse-generator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/555-pulse-generator-kicad.zip" download aria-label="Download 555 Pulse Generator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/555-pulse-generator.pdf" download aria-label="Download 555 Pulse Generator PDF">PDF</a></div>
-</article><article class="card" data-board="buffer for analog sensors isolate a potentiometer from an external load. u1 mcp6002 dip-8; j1 5 v input; j2 output; rv1 10k; c1 100nf" data-track="double">
+</article><article class="card" data-board="buffer for analog sensors isolate a potentiometer from an external load. u1 mcp6002 dip-8; j1 5 v input; j2 output; rv1 10k; c1 100nf the potentiometer sets a voltage. negative feedback makes the op-amp output follow that voltage while supplying current to the output load. sensors analog electronics c1 100nf j1 5 v input j2 output rv1 10k u1 mcp6002 dip-8" data-track="double" data-level="Intermediate" data-topics="Sensors,Analog electronics">
 <a href="/boards/buffer-for-analog-sensors.html" class="card-main">
 <div class="preview"><img src="/previews/buffer-for-analog-sensors.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Buffer for Analog Sensors</h3><p>Isolate a potentiometer from an external load.</p>
-<small>5 components &nbsp; · &nbsp; 5 nets</small></div></a>
+<small>Intermediate · 41.91 × 61.595 mm<br>5 parts · 17 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/buffer-for-analog-sensors.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/buffer-for-analog-sensors-kicad.zip" download aria-label="Download Buffer for Analog Sensors KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/buffer-for-analog-sensors.pdf" download aria-label="Download Buffer for Analog Sensors PDF">PDF</a></div>
-</article><article class="card" data-board="non-inverting amplifier measure an op-amp gain of two about ground at dc. u1 mcp6002 dip-8; j1 5 v input; j2 dc input 0.2-2.0 v; j3 output; r1/r2/r3 10k; c1 100nf" data-track="double">
+</article><article class="card" data-board="non-inverting amplifier measure an op-amp gain of two about ground at dc. u1 mcp6002 dip-8; j1 5 v input; j2 dc input 0.2-2.0 v; j3 output; r1/r2/r3 10k; c1 100nf feedback makes the op-amp hold its inverting input near the signal voltage. equal feedback resistors make the output approximately twice the input within the usable range. analog electronics c1 100nf j1 5 v input j2 dc input 0.2-2.0 v j3 output r1 10k r2 10k r3 10k u1 mcp6002 dip-8" data-track="double" data-level="Advanced" data-topics="Analog electronics">
 <a href="/boards/non-inverting-amplifier.html" class="card-main">
 <div class="preview"><img src="/previews/non-inverting-amplifier.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Non-inverting Amplifier</h3><p>Measure an op-amp gain of two about ground at DC.</p>
-<small>8 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Advanced · 61.595 × 61.595 mm<br>8 parts · 22 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/non-inverting-amplifier.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/non-inverting-amplifier-kicad.zip" download aria-label="Download Non-inverting Amplifier KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/non-inverting-amplifier.pdf" download aria-label="Download Non-inverting Amplifier PDF">PDF</a></div>
-</article><article class="card" data-board="potentiometer threshold comparator turn an adjustable threshold into an open-collector logic output. u1 lm393 dip-8; j1 5 v input; j2 signal; j3 output; rv1 10k; r1/r2 10k; c1 100nf" data-track="double">
+</article><article class="card" data-board="potentiometer threshold comparator turn an adjustable threshold into an open-collector logic output. u1 lm393 dip-8; j1 5 v input; j2 signal; j3 output; rv1 10k; r1/r2 10k; c1 100nf the lm393 compares the input to the potentiometer reference. its open-collector output pulls low below the reference and releases the output above it. sensors analog electronics c1 100nf j1 5 v input j2 signal j3 output r1 10k r2 10k rv1 10k u1 lm393 dip-8" data-track="double" data-level="Advanced" data-topics="Sensors,Analog electronics">
 <a href="/boards/potentiometer-threshold-comparator.html" class="card-main">
 <div class="preview"><img src="/previews/potentiometer-threshold-comparator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Potentiometer Threshold Comparator</h3><p>Turn an adjustable threshold into an open-collector logic output.</p>
-<small>8 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Advanced · 61.595 × 61.595 mm<br>8 parts · 23 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/potentiometer-threshold-comparator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/potentiometer-threshold-comparator-kicad.zip" download aria-label="Download Potentiometer Threshold Comparator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/potentiometer-threshold-comparator.pdf" download aria-label="Download Potentiometer Threshold Comparator PDF">PDF</a></div>
-</article><article class="card" data-board="i2c pull-up breakout route an externally driven short 3.3 v i2c bus. j1 3.3 v controller header; j2 device header; r1/r2 4.7k; c1 100nf" data-track="double">
+</article><article class="card" data-board="i2c pull-up breakout route an externally driven short 3.3 v i2c bus. j1 3.3 v controller header; j2 device header; r1/r2 4.7k; c1 100nf the board carries sda and scl between headers. the resistors pull both bus lines high while the controller and device can pull them low. communication c1 100nf j1 3.3 v controller header j2 device header r1 4.7k r2 4.7k" data-track="double" data-level="Advanced" data-topics="Communication">
 <a href="/boards/i2c-pull-up-breakout.html" class="card-main">
 <div class="preview"><img src="/previews/i2c-pull-up-breakout.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>I2C Pull-up Breakout</h3><p>Route an externally driven short 3.3 V I2C bus.</p>
-<small>5 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Advanced · 41.91 × 61.595 mm<br>5 parts · 14 holes · 3.3 V controller header<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/i2c-pull-up-breakout.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/i2c-pull-up-breakout-kicad.zip" download aria-label="Download I2C Pull-up Breakout KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/i2c-pull-up-breakout.pdf" download aria-label="Download I2C Pull-up Breakout PDF">PDF</a></div>
-</article><article class="card" data-board="spi header adapter map four 3.3 v spi lines and power between connectors. j1 controller header; j2 device header; r1-r3 33 ohm jump links; c1 100nf" data-track="double">
+</article><article class="card" data-board="spi header adapter map four 3.3 v spi lines and power between connectors. j1 controller header; j2 device header; r1-r3 33 ohm jump links; c1 100nf clock, mosi and chip select cross series resistors on their way to the peripheral. miso returns directly to the controller. communication c1 100nf j1 controller header j2 device header r1 33 ohm jump links r2 33 ohm jump links r3 33 ohm jump links" data-track="double" data-level="Advanced" data-topics="Communication">
 <a href="/boards/spi-header-adapter.html" class="card-main">
 <div class="preview"><img src="/previews/spi-header-adapter.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>SPI Header Adapter</h3><p>Map four 3.3 V SPI lines and power between connectors.</p>
-<small>6 components &nbsp; · &nbsp; 9 nets</small></div></a>
+<small>Advanced · 61.595 × 41.91 mm<br>6 parts · 20 holes · controller header<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/spi-header-adapter.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/spi-header-adapter-kicad.zip" download aria-label="Download SPI Header Adapter KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/spi-header-adapter.pdf" download aria-label="Download SPI Header Adapter PDF">PDF</a></div>
-</article><article class="card" data-board="uart crossover adapter cross transmit and receive for two compatible 3.3 v uarts. j1 and j2 three-pin uart headers; tp1/tp2 pads" data-track="double">
+</article><article class="card" data-board="uart crossover adapter cross transmit and receive for two compatible 3.3 v uarts. j1 and j2 three-pin uart headers; tp1/tp2 pads each transmitter reaches the opposite receiver, and both sides share ground. the test points provide access to the two directions. communication j1 three-pin uart headers j2 three-pin uart headers tp1 pads tp2 pads" data-track="double" data-level="Advanced" data-topics="Communication">
 <a href="/boards/uart-crossover-adapter.html" class="card-main">
 <div class="preview"><img src="/previews/uart-crossover-adapter.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>UART Crossover Adapter</h3><p>Cross transmit and receive for two compatible 3.3 V UARTs.</p>
-<small>4 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Advanced · 41.91 × 41.91 mm<br>4 parts · 8 holes · three-pin UART headers<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/uart-crossover-adapter.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/uart-crossover-adapter-kicad.zip" download aria-label="Download UART Crossover Adapter KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/uart-crossover-adapter.pdf" download aria-label="Download UART Crossover Adapter PDF">PDF</a></div>
-</article><article class="card" data-board="pwm led input observe led duty cycle using a mosfet and an external pwm source. q1 ao3400a; j1 5 v supply; j2 0-5 v pwm input; r1 100 ohm; r2 100k; r3 470 ohm; d1 red led" data-track="double">
+</article><article class="card" data-board="pwm led input observe led duty cycle using a mosfet and an external pwm source. q1 ao3400a; j1 5 v supply; j2 0-5 v pwm input; r1 100 ohm; r2 100k; r3 470 ohm; d1 red led pwm repeatedly drives the mosfet gate. the led branch turns on with each high pulse, so increasing duty cycle raises average led current. led circuits digital logic d1 red led j1 5 v supply j2 0-5 v pwm input q1 ao3400a r1 100 ohm r2 100k r3 470 ohm" data-track="double" data-level="Intermediate" data-topics="LED circuits,Digital logic">
 <a href="/boards/pwm-led-input.html" class="card-main">
 <div class="preview"><img src="/previews/pwm-led-input.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>PWM LED Input</h3><p>Observe LED duty cycle using a MOSFET and an external PWM source.</p>
-<small>7 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Intermediate · 61.595 × 61.595 mm<br>7 parts · 12 holes · 5 V supply<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/pwm-led-input.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/pwm-led-input-kicad.zip" download aria-label="Download PWM LED Input KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/pwm-led-input.pdf" download aria-label="Download PWM LED Input PDF">PDF</a></div>
-</article><article class="card" data-board="two-channel mosfet leds independently control two low-current led branches. j1 5 v input; j2 two 0-5 v logic inputs; q1/q2 ao3400a; r1/r2 100k; r3/r4 470 ohm; d1/d2 red leds" data-track="double">
+</article><article class="card" data-board="two-channel mosfet leds independently control two low-current led branches. j1 5 v input; j2 two 0-5 v logic inputs; q1/q2 ao3400a; r1/r2 100k; r3/r4 470 ohm; d1/d2 red leds each input drives a separate low-side mosfet and led branch. the two channels share supply and ground. led circuits digital logic d1 red leds d2 red leds j1 5 v input j2 two 0-5 v logic inputs q1 ao3400a q2 ao3400a r1 100k r2 100k r3 470 ohm r4 470 ohm" data-track="double" data-level="Advanced" data-topics="LED circuits,Digital logic">
 <a href="/boards/two-channel-mosfet-leds.html" class="card-main">
 <div class="preview"><img src="/previews/two-channel-mosfet-leds.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Two-Channel MOSFET LEDs</h3><p>Independently control two low-current LED branches.</p>
-<small>10 components &nbsp; · &nbsp; 8 nets</small></div></a>
+<small>Advanced · 61.595 × 81.28 mm<br>10 parts · 17 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/two-channel-mosfet-leds.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/two-channel-mosfet-leds-kicad.zip" download aria-label="Download Two-Channel MOSFET LEDs KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/two-channel-mosfet-leds.pdf" download aria-label="Download Two-Channel MOSFET LEDs PDF">PDF</a></div>
-</article><article class="card" data-board="selectable rc filter compare two cutoff frequencies in one footprint. j1 signal input; j2 output; sw1 spdt; r1/r2 10k; c1 10nf; c2 100nf" data-track="double">
+</article><article class="card" data-board="selectable rc filter compare two cutoff frequencies in one footprint. j1 signal input; j2 output; sw1 spdt; r1/r2 10k; c1 10nf; c2 100nf the two rc branches use different capacitors. the switch selects the fast or slow branch for the output. analog electronics c1 10nf c2 100nf j1 signal input j2 output r1 10k r2 10k sw1 spdt" data-track="double" data-level="Intermediate" data-topics="Analog electronics">
 <a href="/boards/selectable-rc-filter.html" class="card-main">
 <div class="preview"><img src="/previews/selectable-rc-filter.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Selectable RC Filter</h3><p>Compare two cutoff frequencies in one footprint.</p>
-<small>7 components &nbsp; · &nbsp; 5 nets</small></div></a>
+<small>Intermediate · 61.595 × 61.595 mm<br>7 parts · 15 holes · signal input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/selectable-rc-filter.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/selectable-rc-filter-kicad.zip" download aria-label="Download Selectable RC Filter KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/selectable-rc-filter.pdf" download aria-label="Download Selectable RC Filter PDF">PDF</a></div>
-</article><article class="card" data-board="dual rail decoupling coupon compare rail ripple at two points before and after local bypass. j1 5 v input; r1 22 ohm; j2 low-current test header; c1 100nf; c2 10uf; sw1 spst; tp1/tp2 test pads" data-track="double">
+</article><article class="card" data-board="dual rail decoupling coupon compare rail ripple at two points before and after local bypass. j1 5 v input; r1 22 ohm; j2 low-current test header; c1 100nf; c2 10uf; sw1 spst; tp1/tp2 test pads r1 separates the input rail from the local test rail. c1 stays across the local rail, and the switch adds c2 so you can compare ripple under the same load. analog electronics power distribution testing and calibration c1 100nf c2 10uf j1 5 v input j2 low-current test header r1 22 ohm sw1 spst tp1 test pads tp2 test pads" data-track="double" data-level="Advanced" data-topics="Analog electronics,Power distribution,Testing and calibration">
 <a href="/boards/dual-rail-decoupling-coupon.html" class="card-main">
 <div class="preview"><img src="/previews/dual-rail-decoupling-coupon.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Dual Rail Decoupling Coupon</h3><p>Compare rail ripple at two points before and after local bypass.</p>
-<small>8 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Advanced · 61.595 × 61.595 mm<br>8 parts · 14 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/dual-rail-decoupling-coupon.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/dual-rail-decoupling-coupon-kicad.zip" download aria-label="Download Dual Rail Decoupling Coupon KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/dual-rail-decoupling-coupon.pdf" download aria-label="Download Dual Rail Decoupling Coupon PDF">PDF</a></div>
-</article><article class="card" data-board="voltage and current test fixture measure current using a series shunt and separate sense points. j1 5 v input; j2 resistive test load output; r1 10 ohm 1%; tp1/tp2 sense pads" data-track="double">
+</article><article class="card" data-board="voltage and current test fixture measure current using a series shunt and separate sense points. j1 5 v input; j2 resistive test load output; r1 10 ohm 1%; tp1/tp2 sense pads load current flows through the shunt. two separate sense connections measure its voltage drop, which you divide by 10 ω to calculate current. power distribution testing and calibration j1 5 v input j2 resistive test load output r1 10 ohm 1% tp1 sense pads tp2 sense pads" data-track="double" data-level="Advanced" data-topics="Power distribution,Testing and calibration">
 <a href="/boards/voltage-and-current-test-fixture.html" class="card-main">
 <div class="preview"><img src="/previews/voltage-and-current-test-fixture.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Voltage and Current Test Fixture</h3><p>Measure current using a series shunt and separate sense points.</p>
-<small>5 components &nbsp; · &nbsp; 3 nets</small></div></a>
+<small>Advanced · 41.91 × 61.595 mm<br>5 parts · 8 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/voltage-and-current-test-fixture.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/voltage-and-current-test-fixture-kicad.zip" download aria-label="Download Voltage and Current Test Fixture KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/voltage-and-current-test-fixture.pdf" download aria-label="Download Voltage and Current Test Fixture PDF">PDF</a></div>
-</article><article class="card" data-board="passive stereo summing board combine two line-level inputs into one high-impedance measurement node. j1 left input; j2 right input; j3 mono output; r1/r2 10k; r3 100k" data-track="double">
+</article><article class="card" data-board="passive stereo summing board combine two line-level inputs into one high-impedance measurement node. j1 left input; j2 right input; j3 mono output; r1/r2 10k; r3 100k two equal resistors feed left and right into the same high-impedance output. the separate series paths keep the sources from being wired directly together. analog electronics j1 left input j2 right input j3 mono output r1 10k r2 10k r3 100k" data-track="double" data-level="Advanced" data-topics="Analog electronics">
 <a href="/boards/passive-stereo-summing-board.html" class="card-main">
 <div class="preview"><img src="/previews/passive-stereo-summing-board.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Passive Stereo Summing Board</h3><p>Combine two line-level inputs into one high-impedance measurement node.</p>
-<small>6 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Advanced · 61.595 × 41.91 mm<br>6 parts · 12 holes · left input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/passive-stereo-summing-board.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/passive-stereo-summing-board-kicad.zip" download aria-label="Download Passive Stereo Summing Board KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/passive-stereo-summing-board.pdf" download aria-label="Download Passive Stereo Summing Board PDF">PDF</a></div>
-</article><article class="card" data-board="led logic and indicator show high only when both compatible 5 v inputs are high. u1 sn74hc08 dip-14; j1 5 v input; j2 dual logic input; r1/r2 100k; r3 2.2k; d1 red led; c1 100nf" data-track="double">
+</article><article class="card" data-board="led logic and indicator show high only when both compatible 5 v inputs are high. u1 sn74hc08 dip-14; j1 5 v input; j2 dual logic input; r1/r2 100k; r3 2.2k; d1 red led; c1 100nf the 74hc08 output rises only when both inputs are high. its output drives the led through a resistor. led circuits digital logic c1 100nf d1 red led j1 5 v input j2 dual logic input r1 100k r2 100k r3 2.2k u1 sn74hc08 dip-14" data-track="double" data-level="Advanced" data-topics="LED circuits,Digital logic">
 <a href="/boards/led-logic-and-indicator.html" class="card-main">
 <div class="preview"><img src="/previews/led-logic-and-indicator.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>LED Logic AND Indicator</h3><p>Show high only when both compatible 5 V inputs are high.</p>
-<small>8 components &nbsp; · &nbsp; 6 nets</small></div></a>
+<small>Advanced · 61.595 × 61.595 mm<br>8 parts · 29 holes · 5 V input<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/led-logic-and-indicator.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/led-logic-and-indicator-kicad.zip" download aria-label="Download LED Logic AND Indicator KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/led-logic-and-indicator.pdf" download aria-label="Download LED Logic AND Indicator PDF">PDF</a></div>
-</article><article class="card" data-board="sensor input protection fixture explore a schottky clamp for a current-limited test signal. j1 bench signal; j2 protected test output; j3 3.3 v rail; r1 10k; r2 1k rail bleed; d1/d2 bat85; c1 10nf" data-track="double">
+</article><article class="card" data-board="sensor input protection fixture explore a schottky clamp for a current-limited test signal. j1 bench signal; j2 protected test output; j3 3.3 v rail; r1 10k; r2 1k rail bleed; d1/d2 bat85; c1 10nf the series resistor limits input current. schottky diodes conduct toward the supply or ground when the output goes beyond the rail range by a forward drop. sensors analog electronics c1 10nf d1 bat85 d2 bat85 j1 bench signal j2 protected test output j3 3.3 v rail r1 10k r2 1k rail bleed" data-track="double" data-level="Advanced" data-topics="Sensors,Analog electronics">
 <a href="/boards/sensor-input-protection-fixture.html" class="card-main">
 <div class="preview"><img src="/previews/sensor-input-protection-fixture.svg" alt="" loading="lazy" width="320" height="204">
 <span class="tag double">Double-sided</span></div>
 <div class="card-copy"><h3>Sensor Input Protection Fixture</h3><p>Explore a Schottky clamp for a current-limited test signal.</p>
-<small>8 components &nbsp; · &nbsp; 4 nets</small></div></a>
+<small>Advanced · 61.595 × 61.595 mm<br>8 parts · 16 holes · bench signal<br>PCB checks passed · CAM geometry verified</small></div></a>
 <div class="card-actions"><a class="open" href="/boards/sensor-input-protection-fixture.html">Open board <span aria-hidden="true">↗</span></a>
 <a href="/downloads/kicad/sensor-input-protection-fixture-kicad.zip" download aria-label="Download Sensor Input Protection Fixture KiCad and CAM build kit">Build kit ↓</a>
 <a href="/downloads/boards/sensor-input-protection-fixture.pdf" download aria-label="Download Sensor Input Protection Fixture PDF">PDF</a></div>
 </article></div>
 <p class="fine">Illustrations show component placement and routing. Verify footprints and machining settings with your lab operator before fabrication. Physical testing is pending.</p>
-</section></main><footer><div class="wrap">Semiconductor PCB Lab · LPKF ProtoMat S64 &amp; KiCad</div></footer></body></html>
+</section></main><footer><div class="wrap"><strong>FAU Semiconductor Virtual PCB Laboratory</strong><br>Professor María Mercedes Larrondo-Petrie, Ph.D. · Faculty Advisor and Project Lead<br>Arun Kumar Gharami · Ph.D. Researcher and Platform Developer<br>Florida Atlantic University · College of Engineering and Computer Science · Department of Electrical Engineering and Computer Science</div></footer></body></html>

@@ -1,3 +1,8 @@
+FAU Semiconductor Virtual PCB Laboratory
+Professor María Mercedes Larrondo-Petrie, Ph.D. · Faculty Advisor and Project Lead
+Arun Kumar Gharami · Ph.D. Researcher and Platform Developer
+Florida Atlantic University · College of Engineering and Computer Science · Department of Electrical Engineering and Computer Science
+
 # PCB prototype lab record
 
 | Item | Entry |
