@@ -141,6 +141,7 @@ async function electricalDrawing(root){
   img.fetchPriority='low';img.alt='Electrical schematic exported from KiCad. Select parts by reference below.';
   img.src='/circuits/'+slug+'.svg';art.append(img);
   await img.decode();
+  art.style.setProperty("--ratio",String(img.naturalWidth/img.naturalHeight));
   for(const [ref,[x,y,w,h]] of Object.entries(areas)){
     const b=document.createElement('button');b.dataset.ref=ref;
     b.setAttribute('aria-label','Inspect schematic symbol '+ref);
@@ -182,4 +183,31 @@ function fabricationMap(data){
   }
   const full=document.createElement('button');full.textContent='Inspect in studio ↑';full.dataset.open='overlay';
   panel.append(full);
+}
+
+function pinPurpose(part,pad){
+  const label=pad.name;
+  const roles={
+    GND:'Return and voltage reference.',VSS:'Negative supply or return.',VCC:'Positive supply. Confirm polarity and bypass connections.',VDD:'Positive supply. Check the bypass capacitor.',
+    TRIG:'The timer sets its output when this input falls below the lower threshold.',
+    THRES:'The upper threshold ends the charging interval.',CTRL:'Sets the internal threshold reference. C2 filters this pin.',
+    DISCH:'Internal transistor pulls the discharge node low during the off interval.',
+    RESET:'Active low. Keep high for normal timing.',OUT:'Driven output. Observe with a high-impedance probe.',
+    K:'Cathode. Match the marked end or LED flat side.',A:'Anode. Check forward polarity.',
+    B:'Base. Input current controls conduction.',C:'Collector. Carries the switched load current.',E:'Emitter. Returns current to the reference.',
+    S:'Source. Verify the transistor terminal order.',D:'Drain. Connects to the switched load.',G:'Gate. Voltage relative to the source controls conduction.'
+  };
+  if(!pad.net)return 'Unused pin. Keep this pad isolated as drawn.';
+  if(/^U/.test(part.ref)){
+    if(roles[label])return roles[label];
+    if(/^IN/.test(label))return (label.endsWith('-')?'Inverting':'Non-inverting')+' input. Check the signal against the allowed input range.';
+    if(/^OUT|^\dY/.test(label))return 'Signal output. Compare against the expected input state.';
+    if(/^\d[AB]/.test(label))return 'Logic input. Confirm a defined high or low voltage.';
+  }
+  if(/^Q/.test(part.ref)&&roles[label])return roles[label];
+  if(/^D/.test(part.ref)&&['A','K'].includes(label))return roles[label];
+  if(/^C/.test(part.ref)&&['+','-'].includes(label))return label==='+'?'Positive capacitor terminal.':'Negative capacitor terminal.';
+  if(pad.net==='GND')return roles.GND;
+  if(/^J/.test(part.ref))return 'External connection. Check cable order against the numbered contact.';
+  return 'Follow '+pad.net+' to the other highlighted pads. Check continuity to the same net with power removed.';
 }

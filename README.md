@@ -1,64 +1,55 @@
-# Semiconductor PCB Lab
+# FAU Semiconductor Virtual PCB Laboratory
 
-A first single-sided PCB for Arun Kumar Gharami’s lab work with Professor María Mercedes Larrondo-Petrie. The board demonstrates an onsemi 2N3904 NPN low-side switch. A shunt at J2 enables a red LED powered from a regulated 5 V input at J1.
+Professor María Mercedes Larrondo-Petrie, Ph.D. · Faculty Advisor and Project Lead  
+Arun Kumar Gharami · Ph.D. Researcher and Platform Developer  
+Florida Atlantic University · College of Engineering and Computer Science · Department of Electrical Engineering and Computer Science
 
-## Design files
+[Open the laboratory](https://semiconductor-pcb-design.vercel.app/) · [First circuit](https://semiconductor-pcb-design.vercel.app/boards/2n3904-transistor-switch.html) · [Downloads](https://semiconductor-pcb-design.vercel.app/downloads.html) · [Engineering ledger](docs/engineering-review.md)
 
-- `hardware/transistor-switch.kicad_pro` opens in KiCad 10 with the standard symbol and footprint libraries.
-- The 40 × 32 mm layout uses 0.80 mm B.Cu traces, no vias, and through-hole parts. Components mount on the blank face, with joints on the copper face.
-- `hardware/cam/` carries the bottom artwork, outline, combined Excellon drill file and the CircuitPro import map. Review the drill sizes against the actual parts.
-- `docs/` includes the rule-check reports, drill report and reusable lab record.
-- `site/` is a static illustrated guide with the schematic, board views, six fabrication steps, equipment notes, and downloadable design kit.
+This research and teaching project connects an editable KiCad design with the steps a student takes to prepare a supervised prototype. It includes 20 single-sided boards and 20 double-sided boards. Each lesson has its own 8- or 9-page manual and project archive.
 
-## Reproduce the checks and exports
+## First session
 
-Run from the repository root using KiCad 10.
+1. Open the 2N3904 switch. Select Q1 and trace BASE, COL and GND in the studio. VCC is the 5 V rail.
+2. Close the virtual J2 shunt. Predict the LED current, check the assumed drops, and record the prediction separately from actual measurements.
+3. Review the schematic, board and corresponding CAM files. Print the fit sheet at 100% and check the 20 mm bar and real parts.
+4. Follow the 16 stages with a trained operator. Have the operator approve the exact material, tool selection, orientation and trial coupon using the installed S64 procedure. A drill hole alone creates no connection between faces.
+5. Export the lab record and keep a backup of local progress. Checklist entries are self-reports. Clearing site data removes saved work.
 
-```sh
-kicad-cli sch erc --exit-code-violations -o docs/erc.txt hardware/transistor-switch.kicad_sch
-kicad-cli pcb drc --schematic-parity --exit-code-violations -o docs/drc.txt hardware/transistor-switch.kicad_pcb
-kicad-cli pcb export gerbers --no-x2 --no-netlist --disable-aperture-macros --layers B.Cu,Edge.Cuts -o hardware/cam/ hardware/transistor-switch.kicad_pcb
-kicad-cli pcb export drill --generate-report --report-path docs/drill-report.txt -o hardware/cam/ hardware/transistor-switch.kicad_pcb
-kicad-cli sch export pdf -o site/downloads/transistor-switch-schematic.pdf hardware/transistor-switch.kicad_sch
-```
+## What has been checked
 
-Open the Gerber and drill files together in KiCad Gerber Viewer. For future board revisions update both the KiCad source and the website's drawings, PDF and ZIP before committing. Log the operator, setup, coupon and results with the Git commit. This revision passed KiCad ERC, PCB DRC and schematic parity. CircuitPro import, fabrication and bench testing are pending.
+See [the audit](docs/audit.md) and [the per-design ledger](docs/engineering-review.md). KiCad checks, CAM geometry checks and physical testing have separate meanings. The distributed kits are ready for educational review. CircuitPro import, stocked-part fit, physical fabrication and bench tests remain pending.
 
-## Run the guide
+The virtual bench uses analytical examples for the transistor switch, indicator, divider, RC filters, NE555 and AND gate. Other designs offer guided predictions and bare-board continuity exercises. No external instrument is connected. WebGL parts illustrate assembly using actual pad positions and approximate bodies. The original 2D drawings remain available without WebGL.
 
-`python3 -m http.server 8000 --directory site` serves the guide at `http://localhost:8000`. Vercel uses the repository's `vercel.json` to publish the static `site` directory. The project contains no lab photos or student records.
+## Source and build
 
-## PCB design library
-
-The homepage provides 20 single-sided and 20 double-sided KiCad design exercises
-and a supervised LPKF ProtoMat S64 workflow. Each lesson includes a parts list,
-pin connections, layout guidance, expected bench results, and a printable PDF.
-Every lesson also links to an editable KiCad 10 project with a routed PCB.
-All 40 build kits include the original routed KiCad project, a START-HERE file,
-layout sheets, a schematic, rule-check reports and a cam/ directory with
-Gerber copper, outline and metric Excellon data for operator review. Rebuild them with KiCad 10 installed,
-including the standard footprint libraries and the `pcbnew` Python module.
+Vercel serves the static site directory. No npm runtime, database or account is required. To inspect the application locally, serve the directory over HTTP.
 
 ```sh
-/usr/bin/python3 curriculum/build_kicad.py
+python -m http.server 8080 --directory site
 ```
 
-Edit the lesson content in `curriculum/boards.txt` and `curriculum/workflow.txt`.
-Run `python curriculum/build.py` with ReportLab, PyMuPDF and KiCad CLI 10 installed to regenerate the
-static lessons and PDFs.
+The source of each distributed design is the editable project inside its ZIP. The original starter hardware is also retained in the hardware directory. The course descriptions and teaching notes live in curriculum/boards.txt and curriculum/circuit-behavior.txt. Make board edits on a branch. Keep one matching schematic, project and layout in each kit. Preserve the KiCad netlist and symbol library.
 
-## Interactive PCB viewer
-
-The lesson viewer presents the board outline, pad positions, component references,
-and copper tracks exported from the distributed KiCad layouts. Each component
-links to its connected nets, and the assembly, front and mirrored back views
-provide different perspectives on the same layout. Every KiCad ZIP includes a
-component guide with the same circuit overview and pin connections.
-
-Edit the explanations in `curriculum/circuit-behavior.txt`. After rebuilding
-the KiCad packages, regenerate viewer data and refresh the guides.
+For a complete build use KiCad 10 with its standard libraries, the system Python with pcbnew, and a Python environment with ReportLab and PyMuPDF. Run from the repository root.
 
 ```sh
 /usr/bin/python3 curriculum/build_viewers.py
 python curriculum/build.py
+python tests/review.py
+python tests/verify.py
+mkdir -p /tmp/pcb-revisions
+node tests/drafts.cjs /tmp/pcb-revisions
+/usr/bin/python3 tests/check_drafts.py /tmp/pcb-revisions
 ```
+
+Use Node 24 for the draft tests. The Chromium workflow exercises the site at six viewport sizes and stores screenshots. For a text-only interface rebuild use `PYTHONPATH=curriculum python -c 'from build import build_site; build_site()'`.
+
+The generator in curriculum/build_kicad.py creates initial routed designs. Run it with a separate output directory for new experiments. The optional refresh.py migration replaces generated lesson schematics and normalizes collinear segments. Preserve hand-edited projects separately before using either generator. Rebuild all derived files after any CAD change.
+
+## Student drafts
+
+The placement editor snaps movements to 0.5 mm, rotates footprints about KiCad anchors, checks approximate bounding boxes and retains pad nets. It exports a board without routes. The RC and timer experiments can also export a matching project and schematic with revised values. The original ZIP always contains the original routed layout.
+
+Open a copy in KiCad. Confirm package, pin mapping and mechanical clearance. Reroute, run ERC and DRC with schematic parity, then regenerate Gerbers and Excellon in the same coordinate system and review the new job with the operator. Never combine original manufacturing outputs with a draft.

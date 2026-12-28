@@ -1,6 +1,7 @@
 """Engineering review ledger. Distances are in mm, lengths sum segments on both layers."""
 import sys
 from math import hypot
+from itertools import combinations
 from pathlib import Path
 sys.path.insert(0,'curriculum')
 from build import BOARDS
@@ -15,6 +16,12 @@ for b in BOARDS:
     tracks=d['tracks']
     assert len(set((tuple(sorted([(x,y),(a,c)])),s,n) for x,y,a,c,w,s,n in tracks))==len(tracks)
     assert all((x,y)!=(a,c) for x,y,a,c,*_ in tracks)
+    assert {net for net,_ in b.nets}=={pad['net'] for part in parts for pad in part['pads'] if pad['net']}
+    for p,q in combinations(tracks,2):
+        if p[4:]!=q[4:]: continue
+        for i,j in [(0,1),(1,0)]:
+            if p[i]==p[i+2]==q[i]==q[i+2]:
+                assert min(max(p[j],p[j+2]),max(q[j],q[j+2]))<=max(min(p[j],p[j+2]),min(q[j],q[j+2])),(b.slug,p,q)
     assert {t[5] for t in tracks}==({'back','front'} if b.two_layers else {'back'})
     ring=min((min(p['size'])-max(p['hole']))/2 for p in holes)
     assert ring>0

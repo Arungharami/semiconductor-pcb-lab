@@ -225,17 +225,27 @@ function update() {
   const part = board.parts.find(item => item.ref === selectedPart);
   crossProbe(part);
   partTitle.textContent = part ? `${part.ref} · ${part.value}` : "Select a component";
-  partRole.textContent = part?.role ?? "Choose a part by reference or click its footprint on the board.";
+  partRole.textContent = part?.ref.startsWith('U') ? board.summary : part?.role ?? "Choose a part by reference or click its footprint on the board.";
   footprint.textContent = part ? `${part.footprint} · ${part.side === "front" ? "Front placement" : "Back placement"}` : "";
   pinRows.replaceChildren();
   viewer.querySelector("#pcb-pin-table").hidden = !part;
 
+  let explanation=viewer.querySelector('#pin-use');
+  if(!explanation){
+    explanation=document.createElement('div');
+    explanation.id='pin-use';
+    viewer.querySelector('#pcb-pin-table').after(explanation);
+  }
+  explanation.textContent='';
   const byPin = new Map(part?.pads.map(pad => [pad.pin, pad]));
   for (const pad of byPin.values()) {
     const row = pinRows.insertRow();
     const number = row.insertCell();
     number.textContent = pad.name && pad.name !== pad.pin ? `${pad.pin} · ${pad.name}` : pad.pin;
     const connection = row.insertCell();
+    const note=document.createElement('div');
+    note.textContent=pad.pin+' · '+pinPurpose(part,pad);
+    if(!selectedNet||selectedNet===pad.net)explanation.append(note);
 
     if (layer === "drills") number.textContent += pad.hole[0] ? " · Ø" + pad.hole[0] + " mm" : " · SMD";
     if (pad.net) {

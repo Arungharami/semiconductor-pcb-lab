@@ -134,3 +134,6 @@ textarea{display:block;width:100%;resize:vertical;margin:6px 0}
 .fab-grid td button[aria-pressed=true]{color:white}
 #drawing-scroll{margin-top:9px}
 #drawing-scroll img{min-height:100px}
+#drawing-scroll:not(.large) .circuit-art{max-width:calc(362px * var(--ratio,1.15));margin-inline:auto}
+#drawing-scroll img{min-height:0}
+#pin-use{padding:10px 0;color:var(--muted);font-size:.85rem}
